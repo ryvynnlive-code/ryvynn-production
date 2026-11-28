@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { authedJsonHeaders } from '@/lib/authed-fetch';
 
 type VoiceJournalState = 'idle' | 'listening' | 'saving' | 'done' | 'error';
 
@@ -34,20 +35,17 @@ export function VoiceJournalButton() {
   }, []);
 
   const saveEntry = useCallback(async (text: string) => {
-    if (!text.trim()) { setState('idle'); return; }
+    if (!text.trim() || !user) { setState('idle'); return; }
     setState('saving');
-    const userId = user?.id || 'anonymous';
     try {
-      let content = text;
-      if (user) {
-        const { encrypt } = await import('@/lib/encryption');
-        const key = `ryvynn-journal-${user.id}`;
-        content = await encrypt(text, key);
-      }
+      const { encrypt } = await import('@/lib/encryption');
+      const headers = await authedJsonHeaders();
+      if (!headers) throw new Error('Sign in is required.');
+      const content = await encrypt(text, `ryvynn-journal-${user.id}`);
       const res = await fetch('/api/journal', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId, encryptedContent: content }),
+        headers,
+        body: JSON.stringify({ encryptedContent: content }),
       });
       if (!res.ok) throw new Error('Save failed');
       setState('done');
