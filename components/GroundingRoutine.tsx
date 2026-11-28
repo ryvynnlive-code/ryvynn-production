@@ -208,7 +208,7 @@ export function GroundingRoutine({ level, onComplete, onExit }: GroundingRoutine
             onClick={onComplete}
             className="w-full py-4 bg-gradient-to-r from-[#00D9FF] to-[#8B5CF6] text-black font-bold rounded-2xl hover:scale-[1.02] transition-transform"
           >
-            Back to RYVYNN
+            Back to NXX
           </button>
         </div>
       )}
