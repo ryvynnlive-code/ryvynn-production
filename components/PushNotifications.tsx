@@ -65,7 +65,7 @@ export function PushNotifications() {
 
       // Send a welcome notification immediately
       if (Notification.permission === 'granted') {
-        new Notification('🔥 RYVYNN', {
+        new Notification('🔥 NXX', {
           body: "You're in. We'll remind you when something real happens on the Wall.",
           icon: '/assets/dual-flame-logo.png',
           badge: '/assets/dual-flame-logo.png',
@@ -88,7 +88,7 @@ export function PushNotifications() {
     if (typeof window === 'undefined') return;
     (window as Window & { ryvynnNotify?: (msg: string) => void }).ryvynnNotify = (msg: string) => {
       if (Notification.permission === 'granted') {
-        new Notification('🔥 RYVYNN', {
+        new Notification('🔥 NXX', {
           body: msg,
           icon: '/assets/dual-flame-logo.png',
         });

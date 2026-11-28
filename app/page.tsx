@@ -7,7 +7,7 @@ import ThemeToggle from '@/components/ThemeToggle';
 import { useI18n } from '@/contexts/I18nContext';
 
 /* ============================================================
-   RYVYNN.LIVE — The Sanctuary
+   NXX — The Sanctuary
    Merges: RyvynnApp.jsx soul + Next.js Guardian Council
    Background: #050510 — cathedral at 3 AM
    Fonts: Cinzel (headlines) + Lora (body)
@@ -213,10 +213,10 @@ function AgeGate({ onChoose }: { onChoose: (tier: string) => void }) {
       justifyContent: 'center', padding: 24, textAlign: 'center',
     }}>
       <div style={{ width: 64, height: 64, position: 'relative', marginBottom: 32, filter: 'drop-shadow(0 0 20px rgba(139,92,246,0.6))' }}>
-        <Image src="/assets/dual-flame-logo.png" alt="RYVYNN" fill style={{ objectFit: 'contain' }} />
+        <Image src="/assets/dual-flame-logo.png" alt="NXX" fill style={{ objectFit: 'contain' }} />
       </div>
       <p style={{ fontFamily: "'Cinzel',serif", fontSize: 11, letterSpacing: '0.2em', color: '#8B5CF6', marginBottom: 20 }}>
-        RYVYNN.LIVE
+        NXX
       </p>
       <h1 style={{ fontFamily: "'Cinzel',serif", fontSize: 'clamp(1.6rem,5vw,2.4rem)', color: '#f1f5f9', marginBottom: 16, fontWeight: 400, lineHeight: 1.2 }}>
         Before you enter.
@@ -444,7 +444,7 @@ function WritingMoment({
           <>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
               <div>
-                <p style={{ fontFamily: "'Cinzel',serif", fontSize: 11, letterSpacing: '0.15em', color: '#8B5CF6', marginBottom: 4 }}>{isEs ? 'RYVYNN — ESPACIO PRIVADO' : 'RYVYNN — PRIVATE SPACE'}</p>
+                <p style={{ fontFamily: "'Cinzel',serif", fontSize: 11, letterSpacing: '0.15em', color: '#8B5CF6', marginBottom: 4 }}>{isEs ? 'NXX — ESPACIO PRIVADO' : 'NXX — PRIVATE SPACE'}</p>
                 <p style={{ fontFamily: "'Lora',Georgia,serif", fontSize: 13, color: '#475569' }}>{timeMsg}</p>
               </div>
               <button onClick={onClose} style={{ background: 'none', border: 'none', color: '#334155', fontSize: 24, cursor: 'pointer', lineHeight: 1 }}>×</button>
@@ -638,7 +638,7 @@ function WritingMoment({
               </div>
             )}
             <div style={{ textAlign: 'center', marginTop: 24 }}>
-              <button onClick={onClose} style={{ padding: '12px 28px', borderRadius: 10, background: 'linear-gradient(135deg,#8B5CF6,#00D9FF)', border: 'none', color: '#fff', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: "'Lora',Georgia,serif" }}>{isEs ? 'Volver a RYVYNN' : 'Back to Ryvynn'}</button>
+              <button onClick={onClose} style={{ padding: '12px 28px', borderRadius: 10, background: 'linear-gradient(135deg,#8B5CF6,#00D9FF)', border: 'none', color: '#fff', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: "'Lora',Georgia,serif" }}>{isEs ? 'Volver a NXX' : 'Back to NXX'}</button>
             </div>
           </div>
         )}
@@ -663,9 +663,9 @@ function Nav({ presence, bookmarkCount, onWrite }: { presence: number; bookmarkC
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ width: 36, height: 36, position: 'relative', filter: 'drop-shadow(0 0 10px rgba(139,92,246,0.5))' }}>
-          <Image src="/assets/dual-flame-logo.png" alt="RYVYNN" fill style={{ objectFit: 'contain' }} />
+          <Image src="/assets/dual-flame-logo.png" alt="NXX" fill style={{ objectFit: 'contain' }} />
         </div>
-        <span style={{ fontFamily: "'Cinzel',serif", fontSize: 15, letterSpacing: '0.12em', color: '#e2e8f0' }}>RYVYNN</span>
+        <span style={{ fontFamily: "'Cinzel',serif", fontSize: 15, letterSpacing: '0.12em', color: '#e2e8f0' }}>NXX</span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
         {presence > 0 && (
@@ -1083,14 +1083,14 @@ function Mission() {
       </div>
       <h2 style={{ fontFamily: "'Cinzel',serif", fontSize: 'clamp(1.8rem,4vw,2.8rem)', color: '#f1f5f9', margin: '0 0 48px', fontWeight: 400 }}>A reason to exist.</h2>
       <div style={{ textAlign: 'left', fontFamily: "'Lora',Georgia,serif", fontSize: 'clamp(1rem,2.5vw,1.1rem)', color: '#64748b', lineHeight: 1.95 }}>
-        <p>Ryvynn exists for the person who has nowhere else to say it.</p>
+        <p>NXX exists for the person who has nowhere else to say it.</p>
         <p style={{ marginTop: 28 }}>For the addict trying one more day.<br />For the kid who feels invisible.<br />For the parent barely holding it together.<br />For the person grieving, ashamed, angry, numb, or tired of pretending.</p>
         <p style={{ marginTop: 28 }}>This is not therapy.<br />This is not emergency care.</p>
         <p style={{ marginTop: 28, color: '#e2e8f0', fontWeight: 600 }}>This is a place to say the thing before it eats you alive.</p>
       </div>
       <div style={{ borderTop: '1px solid rgba(139,92,246,0.1)', paddingTop: 40, marginTop: 48 }}>
         <p style={{ fontFamily: "'Lora',Georgia,serif", color: '#475569', fontSize: 14, lineHeight: 1.9, maxWidth: 540, margin: '0 auto' }}>
-          Built by NEXXT GEN INNOVATIONS LLC — operating as RYVYNN and AONIXX. Free at the core. Always. Crisis access is never paywalled.
+          Built by NEXXT GEN INNOVATIONS LLC. Free at the core. Always. Crisis access is never paywalled.
         </p>
       </div>
     </section>
@@ -1157,7 +1157,7 @@ function Footer() {
       <div style={{ width: 32, height: 32, position: 'relative', margin: '0 auto 16px' }}>
         <Image src="/assets/dual-flame-logo.png" alt="" fill style={{ objectFit: 'contain' }} />
       </div>
-      <p style={{ fontFamily: "'Cinzel',serif", fontSize: 13, color: '#e2e8f0', letterSpacing: '0.15em', marginBottom: 8 }}>RYVYNN.LIVE</p>
+      <p style={{ fontFamily: "'Cinzel',serif", fontSize: 13, color: '#e2e8f0', letterSpacing: '0.15em', marginBottom: 8 }}>NXX</p>
       <p style={{ fontFamily: "'Lora',Georgia,serif", fontSize: 13, color: '#334155', marginBottom: 6 }}>Free at the core.</p>
       <p style={{ fontFamily: "'Lora',Georgia,serif", fontSize: 12, color: '#1e293b', marginBottom: 32 }}>Anonymous support for the moments people usually face alone.</p>
       <div style={{ display: 'flex', justifyContent: 'center', gap: 20, flexWrap: 'wrap', marginBottom: 32 }}>
@@ -1165,7 +1165,7 @@ function Footer() {
         <Link href="/sign-up" style={{ fontFamily: "'Lora',Georgia,serif", fontSize: 12, color: '#334155', textDecoration: 'none' }}>Anonymous account</Link>
         <Link href="/crisis" style={{ fontFamily: "'Lora',Georgia,serif", fontSize: 12, color: '#334155', textDecoration: 'none' }}>Crisis resources</Link>
       </div>
-      <p style={{ fontFamily: "'Lora',Georgia,serif", fontSize: 10, color: '#1e293b', letterSpacing: '0.05em' }}>NEXXT GEN INNOVATIONS LLC · Operating as RYVYNN and AONIXX · Tucson, AZ</p>
+      <p style={{ fontFamily: "'Lora',Georgia,serif", fontSize: 10, color: '#1e293b', letterSpacing: '0.05em' }}>NEXXT GEN INNOVATIONS LLC · Tucson, AZ</p>
     </footer>
   );
 }
@@ -1226,7 +1226,7 @@ function Hero({ onSay, presence }: { onSay: () => void; presence: number }) {
           position: 'absolute', inset: 0, zIndex: 2,
           animation: 'flameBreathe 4.2s ease-in-out infinite',
         }}>
-          <Image src="/assets/dual-flame-logo.png" alt="RYVYNN" fill style={{ objectFit: 'contain' }} priority />
+          <Image src="/assets/dual-flame-logo.png" alt="NXX" fill style={{ objectFit: 'contain' }} priority />
         </div>
       </div>
 
@@ -1285,7 +1285,7 @@ function Hero({ onSay, presence }: { onSay: () => void; presence: number }) {
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'center', gap: 'clamp(16px,5vw,40px)', flexWrap: 'wrap' }}>
-        {['Anonymous', 'No surveillance', 'Free to start', 'Crisis always free'].map(t => (
+        {['Anonymous', 'No surveillance', 'Free core access', 'Crisis always free'].map(t => (
           <span key={t} style={{ fontFamily: "'Lora',Georgia,serif", fontSize: 12, color: '#1e293b', display: 'flex', alignItems: 'center', gap: 7 }}>
             <span style={{ color: '#8B5CF6', fontSize: 10 }}>✦</span>{t}
           </span>

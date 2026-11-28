@@ -21,37 +21,24 @@ import { PushNotifications } from "@/components/PushNotifications";
 export const metadata: Metadata = {
   metadataBase: new URL("https://ryvynn.live"),
   title: {
-    default: "RYVYNN — You're not alone right now.",
-    template: "%s | RYVYNN",
+    default: "NXX — You're not alone right now.",
+    template: "%s | NXX",
   },
-  description:
-    "Say what's on your mind. Anonymous by default — no real name, no surveillance. Free to start. Crisis support always free.",
+  description: "NXX is an AI companion from NEXXT GEN INNOVATIONS LLC.",
   robots: { index: true, follow: true },
-  keywords: [
-    "anonymous mental health",
-    "private AI support",
-    "no login therapy",
-    "crisis support free",
-    "mental wellness anonymous",
-    "zero surveillance AI",
-    "anxiety help",
-    "depression support anonymous",
-    "free crisis line",
-    "emotional support AI",
-  ],
   openGraph: {
     type: "website",
     url: "https://ryvynn.live",
-    siteName: "RYVYNN",
-    title: "RYVYNN — You're not alone right now.",
+    siteName: "NXX",
+    title: "NXX — You're not alone right now.",
     description:
-      "Say what's on your mind. Anonymous by default — no real name, no surveillance. Free to start.",
-    images: [{ url: "/assets/dual-flame-logo.png", width: 512, height: 512, alt: "RYVYNN" }],
+      "An AI companion from NEXXT GEN INNOVATIONS LLC.",
+    images: [{ url: "/assets/dual-flame-logo.png", width: 512, height: 512, alt: "NXX" }],
   },
   twitter: {
     card: "summary",
-    title: "RYVYNN — Anonymous AI support that forgets on purpose.",
-    description: "Anonymous by default. No surveillance. Just say what you need to say.",
+    title: "NXX | AI companion",
+    description: "An AI companion from NEXXT GEN INNOVATIONS LLC.",
     images: ["/assets/dual-flame-logo.png"],
   },
   icons: {
