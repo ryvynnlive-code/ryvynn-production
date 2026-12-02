@@ -1,0 +1,17 @@
+name: NXX publication policy
+on:
+  pull_request:
+  push:
+    branches:
+      - feature/nxx-humanity-architecture-20261201
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/nxx-publication-policy.test.mjs
