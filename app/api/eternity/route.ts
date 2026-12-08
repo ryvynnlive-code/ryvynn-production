@@ -1,35 +1,39 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthenticatedUserId } from '@/lib/auth-server';
 
-const supabaseUrl = 'https://iofkxyljwemnnbwzcrke.supabase.co';
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://iofkxyljwemnnbwzcrke.supabase.co';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-if (!supabaseServiceKey) {
-  console.error('CRITICAL: SUPABASE_SERVICE_ROLE_KEY env var not set');
+function getServiceClient() {
+  if (!supabaseServiceKey) {
+    throw new Error('SUPABASE_SERVICE_ROLE_KEY is not configured');
+  }
+  return createClient(supabaseUrl, supabaseServiceKey);
 }
 
 // CREATE eternity message
 export async function POST(req: NextRequest) {
   try {
-    if (!supabaseServiceKey) {
-      return NextResponse.json({ error: 'Service configuration error' }, { status: 503 });
+    const authenticatedUserId = await getAuthenticatedUserId(req);
+    if (!authenticatedUserId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    const { userId, encryptedMessage, triggerCondition, recipientInfo } = await req.json();
 
-    if (!userId || !encryptedMessage) {
+    const { encryptedMessage, triggerCondition, recipientInfo } = await req.json();
+    if (!encryptedMessage) {
       return NextResponse.json(
-        { error: 'userId and encryptedMessage required' },
+        { error: 'encryptedMessage required' },
         { status: 400 }
       );
     }
 
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const supabase = getServiceClient();
 
-    // Create eternity message
     const { data, error } = await supabase
       .from('eternity_messages')
       .insert({
-        user_id: userId,
+        user_id: authenticatedUserId,
         encrypted_message: encryptedMessage,
         trigger_condition: triggerCondition || 'death',
         recipient_info: recipientInfo || null,
@@ -42,9 +46,8 @@ export async function POST(req: NextRequest) {
       throw error;
     }
 
-    // Award 5 soul tokens for creating eternity message
     const { error: tokenError } = await supabase.rpc('award_tokens', {
-      user_uuid: userId,
+      user_uuid: authenticatedUserId,
       amount: 5,
       transaction_type: 'eternity_create',
       description: 'Eternity message created',
@@ -57,9 +60,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       message: data,
       tokensEarned: 5,
-      message_text: 'Eternity message secured. +5 🔥 tokens',
+      message_text: 'Eternity message secured. +5 tokens',
     });
-
   } catch (error) {
     console.error('Eternity POST error:', error);
     return NextResponse.json(
@@ -72,29 +74,22 @@ export async function POST(req: NextRequest) {
 // READ eternity messages
 export async function GET(req: NextRequest) {
   try {
-    if (!supabaseServiceKey) {
-      return NextResponse.json({ error: 'Service configuration error' }, { status: 503 });
+    const authenticatedUserId = await getAuthenticatedUserId(req);
+    if (!authenticatedUserId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
+
     const { searchParams } = new URL(req.url);
-    const userId = searchParams.get('userId');
     const messageId = searchParams.get('messageId');
 
-    if (!userId) {
-      return NextResponse.json(
-        { error: 'userId required' },
-        { status: 400 }
-      );
-    }
+    const supabase = getServiceClient();
 
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
-
-    // Get single message
     if (messageId) {
       const { data, error } = await supabase
         .from('eternity_messages')
         .select('*')
         .eq('id', messageId)
-        .eq('user_id', userId)
+        .eq('user_id', authenticatedUserId)
         .single();
 
       if (error) {
@@ -104,11 +99,10 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ message: data });
     }
 
-    // Get all messages for user
     const { data, error } = await supabase
       .from('eternity_messages')
       .select('*')
-      .eq('user_id', userId)
+      .eq('user_id', authenticatedUserId)
       .order('created_at', { ascending: false });
 
     if (error) {
@@ -116,7 +110,6 @@ export async function GET(req: NextRequest) {
     }
 
     return NextResponse.json({ messages: data || [] });
-
   } catch (error) {
     console.error('Eternity GET error:', error);
     return NextResponse.json(
@@ -129,21 +122,22 @@ export async function GET(req: NextRequest) {
 // UPDATE eternity message
 export async function PUT(req: NextRequest) {
   try {
-    if (!supabaseServiceKey) {
-      return NextResponse.json({ error: 'Service configuration error' }, { status: 503 });
+    const authenticatedUserId = await getAuthenticatedUserId(req);
+    if (!authenticatedUserId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    const { userId, messageId, encryptedMessage, triggerCondition, recipientInfo, status } = await req.json();
 
-    if (!userId || !messageId) {
+    const { messageId, encryptedMessage, triggerCondition, recipientInfo, status } = await req.json();
+    if (!messageId) {
       return NextResponse.json(
-        { error: 'userId and messageId required' },
+        { error: 'messageId required' },
         { status: 400 }
       );
     }
 
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const supabase = getServiceClient();
 
-    const updateData: any = {};
+    const updateData: Record<string, unknown> = {};
     if (encryptedMessage) updateData.encrypted_message = encryptedMessage;
     if (triggerCondition) updateData.trigger_condition = triggerCondition;
     if (recipientInfo) updateData.recipient_info = recipientInfo;
@@ -153,7 +147,7 @@ export async function PUT(req: NextRequest) {
       .from('eternity_messages')
       .update(updateData)
       .eq('id', messageId)
-      .eq('user_id', userId)
+      .eq('user_id', authenticatedUserId)
       .select()
       .single();
 
@@ -165,7 +159,6 @@ export async function PUT(req: NextRequest) {
       message: data,
       message_text: 'Eternity message updated',
     });
-
   } catch (error) {
     console.error('Eternity PUT error:', error);
     return NextResponse.json(
@@ -175,31 +168,31 @@ export async function PUT(req: NextRequest) {
   }
 }
 
-// DELETE eternity message
+// DELETE (cancel) eternity message
 export async function DELETE(req: NextRequest) {
   try {
-    if (!supabaseServiceKey) {
-      return NextResponse.json({ error: 'Service configuration error' }, { status: 503 });
+    const authenticatedUserId = await getAuthenticatedUserId(req);
+    if (!authenticatedUserId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
+
     const { searchParams } = new URL(req.url);
-    const userId = searchParams.get('userId');
     const messageId = searchParams.get('messageId');
 
-    if (!userId || !messageId) {
+    if (!messageId) {
       return NextResponse.json(
-        { error: 'userId and messageId required' },
+        { error: 'messageId required' },
         { status: 400 }
       );
     }
 
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const supabase = getServiceClient();
 
-    // Update status to 'cancelled' instead of deleting (for audit trail)
     const { error } = await supabase
       .from('eternity_messages')
       .update({ status: 'cancelled' })
       .eq('id', messageId)
-      .eq('user_id', userId);
+      .eq('user_id', authenticatedUserId);
 
     if (error) {
       throw error;
@@ -208,7 +201,6 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({
       message: 'Eternity message cancelled',
     });
-
   } catch (error) {
     console.error('Eternity DELETE error:', error);
     return NextResponse.json(
