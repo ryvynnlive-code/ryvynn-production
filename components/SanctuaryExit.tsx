@@ -44,45 +44,54 @@ export default function SanctuaryExit({ userId, isPlusUser = false, onComplete, 
 
   if (done) {
     return (
-      <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-6">
-        <div className="text-center max-w-md">
-          <div className="text-6xl mb-6">✨</div>
-          <p className="text-xl text-white/90 leading-relaxed">{reflection || 'The space has been released.'}</p>
-          <p className="mt-8 text-sm text-white/50">You are free.</p>
-        </div>
-      </div>
-    )
-  }
-
-  if (loading) {
-    return (
-      <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="text-4xl animate-pulse mb-4">🔮</div>
-          <p className="text-white/70">Preparing the release...</p>
+      <div className="fixed inset-0 bg-black/95 z-[100] flex items-center justify-center p-6">
+        <div className="text-center max-w-lg">
+          <div className="text-7xl mb-8 opacity-80">✨</div>
+          <p className="text-2xl text-white/90 font-light leading-relaxed tracking-wide">
+            {reflection || 'The space has been released.'}
+          </p>
+          <p className="mt-12 text-sm text-white/40 tracking-widest uppercase">You are free</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-6">
-      <div className="bg-zinc-900/90 border border-white/10 rounded-2xl p-8 max-w-md w-full text-center">
-        <div className="text-5xl mb-6">🔮</div>
-        <h2 className="text-2xl font-light text-white mb-4">Release this space</h2>
-        <p className="text-white/70 leading-relaxed mb-6">{reflection}</p>
-        <p className="text-sm text-white/50 mb-8">This session and all encrypted traces will be permanently erased.</p>
-        <div className="flex flex-col gap-3">
+    <div className="fixed inset-0 bg-black/90 z-[100] flex items-center justify-center p-6 backdrop-blur-sm">
+      <div className="relative bg-zinc-950 border border-zinc-800 rounded-3xl p-10 max-w-md w-full text-center shadow-2xl">
+        <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-5xl">🔮</div>
+        
+        <div className="mt-6 mb-8">
+          <h2 className="text-2xl font-light text-white tracking-wide mb-4">Release this space</h2>
+          {loading ? (
+            <p className="text-zinc-500 text-sm animate-pulse">Preparing the release…</p>
+          ) : (
+            <p className="text-zinc-400 leading-relaxed text-sm">{reflection}</p>
+          )}
+        </div>
+
+        <div className="w-px h-8 bg-zinc-800 mx-auto" />
+
+        {/* Actions */}
+        <div className="space-y-5">
+          <p className="text-zinc-600 text-xs">
+            This session and all encrypted traces will be permanently erased.
+          </p>
+
           <button
             onClick={handleRelease}
-            disabled={purging}
-            className="w-full py-3 rounded-full bg-white text-black font-medium hover:bg-white/90 disabled:opacity-50"
+            disabled={purging || loading}
+            className="group relative w-full py-4 bg-transparent border border-zinc-800 hover:border-zinc-500 rounded-full transition-all duration-700 overflow-hidden disabled:opacity-40"
           >
-            {purging ? 'Releasing...' : 'Release everything'}
+            <span className="relative z-10 text-zinc-400 group-hover:text-white transition-colors duration-500 text-sm tracking-wide">
+              {purging ? 'Releasing…' : 'Release & Close Space'}
+            </span>
+            <div className="absolute inset-0 bg-white/5 translate-y-full group-hover:translate-y-0 transition-transform duration-[1500ms]" />
           </button>
+
           <button
             onClick={onCancel}
-            className="w-full py-3 rounded-full border border-white/20 text-white/80 hover:bg-white/5"
+            className="text-zinc-600 text-xs hover:text-zinc-400 transition-colors"
           >
             Wait, keep this session
           </button>
