@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthenticatedUserId } from '@/lib/auth-server';
 
-const supabaseUrl = 'https://iofkxyljwemnnbwzcrke.supabase.co';
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://iofkxyljwemnnbwzcrke.supabase.co';
 
 function getSupabase() {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -9,7 +10,7 @@ function getSupabase() {
   return createClient(supabaseUrl, key);
 }
 
-// ── Simple risk detection (no external call needed) ──────────────────────────
+// ── Simple risk detection (no external call needed) ────────────────────────────────────────────────────
 const HIGH_RISK = /\b(suicide|kill myself|want to die|end it all|unalive|better off dead|self.harm|overdose|cutting myself)\b/i;
 const MED_RISK  = /\b(don.t want to be here|tired of everything|nothing matters|i give up|can.t do this anymore)\b/i;
 
@@ -19,10 +20,10 @@ function detectRisk(text: string): { level: 'low' | 'medium' | 'high'; allowWall
   return { level: 'low', allowWall: true };
 }
 
-// ── POST — share a message to the wall ───────────────────────────────────────
+// ── POST — share a message to the wall ───────────────────────────────────────────────
 export async function POST(req: NextRequest) {
   try {
-    const { userId, confession, transformation, isAnonymous = true } = await req.json();
+    const { confession, transformation, isAnonymous = true } = await req.json();
 
     if (!confession) {
       return NextResponse.json({ error: 'content required' }, { status: 400 });
@@ -40,12 +41,14 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    const authenticatedUserId = await getAuthenticatedUserId(req);
+
     const supabase = getSupabase();
 
     const { data, error } = await supabase
       .from('wall_entries')
       .insert({
-        user_id: isAnonymous ? null : userId,
+        user_id: (isAnonymous || !authenticatedUserId) ? null : authenticatedUserId,
         confession: text,
         transformation: text,
         is_anonymous: true,
@@ -56,28 +59,30 @@ export async function POST(req: NextRequest) {
 
     if (error) throw error;
 
-    // Award 3 soul tokens for sharing (logged-in users)
-    if (userId) {
+    // Award 3 soul tokens only for verified authenticated users
+    let tokensEarned = 0;
+    if (authenticatedUserId) {
       try {
         await supabase.rpc('award_tokens', {
-          user_uuid: userId,
+          user_uuid: authenticatedUserId,
           amount: 3,
           transaction_type: 'confession',
           description: 'Shared to the wall',
         });
+        tokensEarned = 3;
       } catch (tokenErr) {
         console.error('[wall] token award:', tokenErr);
       }
     }
 
-    return NextResponse.json({ success: true, entryId: data.id, tokensEarned: userId ? 3 : 0 });
+    return NextResponse.json({ success: true, entryId: data.id, tokensEarned });
   } catch (e) {
     console.error('[wall POST]', e);
     return NextResponse.json({ error: 'Failed to share' }, { status: 500 });
   }
 }
 
-// ── GET — paginated wall entries ─────────────────────────────────────────────
+// ── GET — paginated wall entries ─────────────────────────────────────────────────────
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
@@ -117,7 +122,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
-// ── PUT — "this helped me feel less alone" ───────────────────────────────────
+// ── PUT — "this helped me feel less alone" ───────────────────────────────────────────
 export async function PUT(req: NextRequest) {
   try {
     const { entryId } = await req.json();
