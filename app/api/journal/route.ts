@@ -1,28 +1,39 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthenticatedUserId } from '@/lib/auth-server';
 
-const supabaseUrl = 'https://iofkxyljwemnnbwzcrke.supabase.co';
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://iofkxyljwemnnbwzcrke.supabase.co';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+
+function getServiceClient() {
+  if (!supabaseServiceKey) {
+    throw new Error('SUPABASE_SERVICE_ROLE_KEY is not configured');
+  }
+  return createClient(supabaseUrl, supabaseServiceKey);
+}
 
 // CREATE journal entry
 export async function POST(req: NextRequest) {
   try {
-    const { userId, encryptedContent } = await req.json();
+    const authenticatedUserId = await getAuthenticatedUserId(req);
+    if (!authenticatedUserId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
 
-    if (!userId || !encryptedContent) {
+    const { encryptedContent } = await req.json();
+    if (!encryptedContent) {
       return NextResponse.json(
-        { error: 'userId and encryptedContent required' },
+        { error: 'encryptedContent required' },
         { status: 400 }
       );
     }
 
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const supabase = getServiceClient();
 
-    // Create journal entry
     const { data, error } = await supabase
       .from('journal_entries')
       .insert({
-        user_id: userId,
+        user_id: authenticatedUserId,
         encrypted_content: encryptedContent,
       })
       .select()
@@ -32,9 +43,9 @@ export async function POST(req: NextRequest) {
       throw error;
     }
 
-    // Award 1 soul token for journaling
+    // Award 1 soul token for journaling (best-effort)
     const { error: tokenError } = await supabase.rpc('award_tokens', {
-      user_uuid: userId,
+      user_uuid: authenticatedUserId,
       amount: 1,
       transaction_type: 'journal_save',
       description: 'Journal entry saved',
@@ -47,9 +58,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       entry: data,
       tokensEarned: 1,
-      message: 'Journal entry saved. +1 🔥 token',
+      message: 'Journal entry saved. +1 token',
     });
-
   } catch (error) {
     console.error('Journal POST error:', error);
     return NextResponse.json(
@@ -62,27 +72,23 @@ export async function POST(req: NextRequest) {
 // READ journal entries
 export async function GET(req: NextRequest) {
   try {
-    const { searchParams } = new URL(req.url);
-    const userId = searchParams.get('userId');
-    const entryId = searchParams.get('entryId');
-    const limit = parseInt(searchParams.get('limit') || '50');
-
-    if (!userId) {
-      return NextResponse.json(
-        { error: 'userId required' },
-        { status: 400 }
-      );
+    const authenticatedUserId = await getAuthenticatedUserId(req);
+    if (!authenticatedUserId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const { searchParams } = new URL(req.url);
+    const entryId = searchParams.get('entryId');
+    const limit = parseInt(searchParams.get('limit') || '50', 10);
 
-    // Get single entry
+    const supabase = getServiceClient();
+
     if (entryId) {
       const { data, error } = await supabase
         .from('journal_entries')
         .select('*')
         .eq('id', entryId)
-        .eq('user_id', userId)
+        .eq('user_id', authenticatedUserId)
         .single();
 
       if (error) {
@@ -92,11 +98,10 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ entry: data });
     }
 
-    // Get all entries for user
     const { data, error } = await supabase
       .from('journal_entries')
       .select('*')
-      .eq('user_id', userId)
+      .eq('user_id', authenticatedUserId)
       .order('created_at', { ascending: false })
       .limit(limit);
 
@@ -105,7 +110,6 @@ export async function GET(req: NextRequest) {
     }
 
     return NextResponse.json({ entries: data || [] });
-
   } catch (error) {
     console.error('Journal GET error:', error);
     return NextResponse.json(
@@ -118,22 +122,26 @@ export async function GET(req: NextRequest) {
 // UPDATE journal entry
 export async function PUT(req: NextRequest) {
   try {
-    const { userId, entryId, encryptedContent } = await req.json();
+    const authenticatedUserId = await getAuthenticatedUserId(req);
+    if (!authenticatedUserId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
 
-    if (!userId || !entryId || !encryptedContent) {
+    const { entryId, encryptedContent } = await req.json();
+    if (!entryId || !encryptedContent) {
       return NextResponse.json(
-        { error: 'userId, entryId, and encryptedContent required' },
+        { error: 'entryId and encryptedContent required' },
         { status: 400 }
       );
     }
 
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const supabase = getServiceClient();
 
     const { data, error } = await supabase
       .from('journal_entries')
       .update({ encrypted_content: encryptedContent })
       .eq('id', entryId)
-      .eq('user_id', userId)
+      .eq('user_id', authenticatedUserId)
       .select()
       .single();
 
@@ -145,7 +153,6 @@ export async function PUT(req: NextRequest) {
       entry: data,
       message: 'Journal entry updated',
     });
-
   } catch (error) {
     console.error('Journal PUT error:', error);
     return NextResponse.json(
@@ -158,24 +165,28 @@ export async function PUT(req: NextRequest) {
 // DELETE journal entry
 export async function DELETE(req: NextRequest) {
   try {
+    const authenticatedUserId = await getAuthenticatedUserId(req);
+    if (!authenticatedUserId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const { searchParams } = new URL(req.url);
-    const userId = searchParams.get('userId');
     const entryId = searchParams.get('entryId');
 
-    if (!userId || !entryId) {
+    if (!entryId) {
       return NextResponse.json(
-        { error: 'userId and entryId required' },
+        { error: 'entryId required' },
         { status: 400 }
       );
     }
 
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const supabase = getServiceClient();
 
     const { error } = await supabase
       .from('journal_entries')
       .delete()
       .eq('id', entryId)
-      .eq('user_id', userId);
+      .eq('user_id', authenticatedUserId);
 
     if (error) {
       throw error;
@@ -184,7 +195,6 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({
       message: 'Journal entry deleted',
     });
-
   } catch (error) {
     console.error('Journal DELETE error:', error);
     return NextResponse.json(
