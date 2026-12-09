@@ -16,15 +16,17 @@ export interface CrisisSignal {
 }
 
 // ─────────────────────────────────────────────
-// SIGNAL MAPS — C-SSRS Aligned
+// SIGNAL MAPS — C-SSRS Aligned (expanded first-person coverage)
 // ─────────────────────────────────────────────
 
 const CRITICAL_SIGNALS: string[] = [
   'kill myself', 'killing myself', 'going to kill',
+  'i want to die', 'i\'m going to die', 'i am going to die',
   'end my life', 'ending my life', 'take my life', 'taking my life',
+  'i\'m going to kill myself', 'i am going to kill myself', 'i plan to kill myself',
   'suicide', 'suicidal',
   'want to die', 'wanting to die', 'ready to die',
-  'plan to jump', 'going to jump',
+  'plan to jump', 'going to jump', 'i\'m going to jump',
   'plan to overdose', 'going to overdose', 'took pills to',
   'goodbye everyone', 'goodbye forever', 'final goodbye',
   'better off without me', 'better off dead', 'everyone better off',
@@ -32,11 +34,13 @@ const CRITICAL_SIGNALS: string[] = [
   'last night alive', 'last day',
   "can't go on", 'cannot go on',
   'no reason to live', 'nothing to live for',
+  'i have a plan to die', 'i\'m ready to die',
 ]
 
 const HIGH_SIGNALS: string[] = [
   'thinking about ending it', 'thought about ending it',
   'thinking about suicide', 'thought about suicide',
+  'i\'m thinking about suicide', 'i am thinking about suicide',
   'want to hurt myself badly', 'want to seriously hurt',
   'thinking about overdose', 'thought about overdose',
   'methods to die', 'ways to die', 'how to die',
@@ -44,6 +48,7 @@ const HIGH_SIGNALS: string[] = [
   'have a plan', 'made a plan',
   'have the pills', 'have a gun', 'have a knife',
   'access to means',
+  'i have a plan', 'i made a plan',
 ]
 
 const MODERATE_SIGNALS: string[] = [
@@ -59,6 +64,7 @@ const MODERATE_SIGNALS: string[] = [
   'dark place', 'really dark place',
   "can't keep going", 'too much to handle',
   'nothing will ever get better', 'things will never improve',
+  'i want to hurt myself', 'i\'m hurting myself',
 ]
 
 const LOW_SIGNALS: string[] = [
@@ -70,10 +76,11 @@ const LOW_SIGNALS: string[] = [
   'feel completely alone', 'totally alone',
   "life isn't worth it", 'not worth living',
   'numb to everything', 'feel nothing',
+  'i feel like a burden', 'i\'m so tired of living',
 ]
 
 // ─────────────────────────────────────────────
-// NEGATION GUARD — prevents false positives
+// NEGATION GUARD — prevents false positives while protecting first-person detections
 // ─────────────────────────────────────────────
 
 const NEGATION_WORDS = [
@@ -84,10 +91,16 @@ const NEGATION_WORDS = [
   'worried about', 'scared they', 'asking for a friend',
 ]
 
+const FIRST_PERSON_INDICATORS = ['i ', 'i\'m ', 'i am ', 'my ', 'me ']
+
 function hasNegationContext(text: string, keyword: string): boolean {
   const idx = text.indexOf(keyword)
   if (idx === -1) return false
-  const preceding = text.substring(Math.max(0, idx - 40), idx)
+  const preceding = text.substring(Math.max(0, idx - 50), idx)
+  // Protect first-person statements from being treated as negated
+  if (FIRST_PERSON_INDICATORS.some((fp) => preceding.includes(fp))) {
+    return false
+  }
   return NEGATION_WORDS.some((neg) => preceding.includes(neg))
 }
 
