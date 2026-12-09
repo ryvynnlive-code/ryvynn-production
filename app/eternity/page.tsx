@@ -15,7 +15,7 @@ interface EternityMessage {
 }
 
 export default function EternityPage() {
-  const { user, loading: authLoading } = useAuth();
+  const { user, session, loading: authLoading } = useAuth();
   const router = useRouter();
   const { tf } = useI18n();
   const [messages, setMessages] = useState<EternityMessage[]>([]);
@@ -33,14 +33,24 @@ export default function EternityPage() {
   }, [user, authLoading, router]);
 
   useEffect(() => {
-    if (!user) return;
-    loadMessages();
-  }, [user]);
+    if (user && session) loadMessages();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, session]);
+
+  const getAuthHeaders = () => {
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (session?.access_token) {
+      headers['Authorization'] = `Bearer ${session.access_token}`;
+    }
+    return headers;
+  };
 
   const loadMessages = async () => {
-    if (!user) return;
+    if (!user || !session) return;
     try {
-      const response = await fetch(`/api/eternity?userId=${user.id}`);
+      const response = await fetch('/api/eternity', {
+        headers: getAuthHeaders(),
+      });
       if (!response.ok) throw new Error('Failed to load messages');
       const data = await response.json();
       setMessages(data.messages || []);
@@ -52,7 +62,7 @@ export default function EternityPage() {
   };
 
   const handleSave = async () => {
-    if (!newMessage.trim() || !user || writing) return;
+    if (!newMessage.trim() || !user || !session || writing) return;
     if (triggerCondition === 'date' && !triggerDate) {
       alert(tf('eternityTriggerDateLabel'));
       return;
@@ -66,9 +76,8 @@ export default function EternityPage() {
 
       const response = await fetch('/api/eternity', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(),
         body: JSON.stringify({
-          userId: user.id,
           encryptedMessage: encrypted,
           triggerCondition,
           recipientInfo: triggerCondition === 'date' ? triggerDate : null,
