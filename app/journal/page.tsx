@@ -14,7 +14,7 @@ interface JournalEntry {
 }
 
 export default function JournalPage() {
-  const { user, loading: authLoading } = useAuth();
+  const { user, session, loading: authLoading } = useAuth();
   const { tf } = useI18n();
   const router = useRouter();
   const [entries, setEntries] = useState<JournalEntry[]>([]);
@@ -44,14 +44,24 @@ export default function JournalPage() {
   }, [user, authLoading, router]);
 
   useEffect(() => {
-    if (user) loadEntries();
+    if (user && session) loadEntries();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
+  }, [user, session]);
+
+  const getAuthHeaders = () => {
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (session?.access_token) {
+      headers['Authorization'] = `Bearer ${session.access_token}`;
+    }
+    return headers;
+  };
 
   const loadEntries = async () => {
-    if (!user) return;
+    if (!user || !session) return;
     try {
-      const res = await fetch(`/api/journal?userId=${user.id}`);
+      const res = await fetch('/api/journal', {
+        headers: getAuthHeaders(),
+      });
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
       setEntries(data.entries || []);
@@ -105,15 +115,15 @@ export default function JournalPage() {
   }, [isSpeakingEntry]);
 
   const handleSave = async () => {
-    if (!newEntry.trim() || !user || writing) return;
+    if (!newEntry.trim() || !user || !session || writing) return;
     setWriting(true);
     try {
       const key = `ryvynn-journal-${user.id}`;
       const encrypted = await encrypt(newEntry, key);
       const res = await fetch('/api/journal', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id, encryptedContent: encrypted }),
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ encryptedContent: encrypted }),
       });
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
