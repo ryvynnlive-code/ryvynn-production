@@ -5,8 +5,26 @@ import { useAuth } from '@/contexts/AuthContext';
 
 type VoiceJournalState = 'idle' | 'listening' | 'saving' | 'done' | 'error';
 
+const PASSPHRASE_KEY = 'nxx-private-passphrase';
+
+function getOrSetPassphrase(): string | null {
+  if (typeof window === 'undefined') return null;
+  let pass = localStorage.getItem(PASSPHRASE_KEY);
+  if (!pass) {
+    pass = window.prompt(
+      'Set a private passphrase for journal encryption.\n\nStays only on this device. Server never sees it.'
+    );
+    if (pass && pass.trim().length >= 8) {
+      localStorage.setItem(PASSPHRASE_KEY, pass.trim());
+      return pass.trim();
+    }
+    return null;
+  }
+  return pass;
+}
+
 export function VoiceJournalButton() {
-  const { user } = useAuth();
+  const { user, session } = useAuth();
   const [state, setState] = useState<VoiceJournalState>('idle');
   const [transcript, setTranscript] = useState('');
   const [expanded, setExpanded] = useState(false);
@@ -36,18 +54,26 @@ export function VoiceJournalButton() {
   const saveEntry = useCallback(async (text: string) => {
     if (!text.trim()) { setState('idle'); return; }
     setState('saving');
-    const userId = user?.id || 'anonymous';
     try {
       let content = text;
       if (user) {
+        const passphrase = getOrSetPassphrase();
+        if (!passphrase) {
+          setState('error');
+          setTimeout(() => setState('idle'), 2000);
+          return;
+        }
         const { encrypt } = await import('@/lib/encryption');
-        const key = `ryvynn-journal-${user.id}`;
-        content = await encrypt(text, key);
+        content = await encrypt(text, passphrase);
+      }
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
       }
       const res = await fetch('/api/journal', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId, encryptedContent: content }),
+        headers,
+        body: JSON.stringify({ encryptedContent: content }),
       });
       if (!res.ok) throw new Error('Save failed');
       setState('done');
@@ -56,7 +82,7 @@ export function VoiceJournalButton() {
       setState('error');
       setTimeout(() => setState('idle'), 2000);
     }
-  }, [user]);
+  }, [user, session]);
 
   const startListening = useCallback(() => {
     if (!supported || typeof window === 'undefined') return;
@@ -125,7 +151,7 @@ export function VoiceJournalButton() {
           <p className="text-xs text-ryvynn-cyan font-bold mb-1">
             {isLateNight ? "🌙 Can't sleep?" : '📓 Quick Journal'}
           </p>
-          <p className="text-gray-300 text-xs">Tap mic, speak freely. Auto-saves encrypted.</p>
+          <p className="text-gray-300 text-xs">Tap mic, speak freely. Auto-saves encrypted with device passphrase.</p>
           <button
             onClick={startListening}
             className="mt-2 w-full py-1.5 bg-gradient-to-r from-ryvynn-cyan to-ryvynn-purple rounded-lg text-white text-xs font-bold hover:opacity-90 transition-all"
