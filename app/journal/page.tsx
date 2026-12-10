@@ -13,6 +13,24 @@ interface JournalEntry {
   updated_at: string;
 }
 
+const PASSPHRASE_KEY = 'nxx-private-passphrase';
+
+function getOrSetPassphrase(): string | null {
+  if (typeof window === 'undefined') return null;
+  let pass = localStorage.getItem(PASSPHRASE_KEY);
+  if (!pass) {
+    pass = window.prompt(
+      'Set a private passphrase for your journal encryption.\n\nThis stays only on this device. Server never sees it. Choose something strong and memorable — it cannot be recovered if lost.'
+    );
+    if (pass && pass.trim().length >= 8) {
+      localStorage.setItem(PASSPHRASE_KEY, pass.trim());
+      return pass.trim();
+    }
+    return null;
+  }
+  return pass;
+}
+
 export default function JournalPage() {
   const { user, session, loading: authLoading } = useAuth();
   const { tf } = useI18n();
@@ -116,10 +134,14 @@ export default function JournalPage() {
 
   const handleSave = async () => {
     if (!newEntry.trim() || !user || !session || writing) return;
+    const passphrase = getOrSetPassphrase();
+    if (!passphrase) {
+      alert('A passphrase is required to encrypt your entry. It stays only on this device.');
+      return;
+    }
     setWriting(true);
     try {
-      const key = `ryvynn-journal-${user.id}`;
-      const encrypted = await encrypt(newEntry, key);
+      const encrypted = await encrypt(newEntry, passphrase);
       const res = await fetch('/api/journal', {
         method: 'POST',
         headers: getAuthHeaders(),
@@ -144,14 +166,27 @@ export default function JournalPage() {
 
   const handleViewEntry = async (entry: JournalEntry) => {
     if (!user) return;
+    const passphrase = getOrSetPassphrase();
+    if (!passphrase) {
+      setDecryptedContent('Passphrase required to decrypt.');
+      setSelectedEntry(entry);
+      return;
+    }
     try {
-      const key = `ryvynn-journal-${user.id}`;
-      const decrypted = await decrypt(entry.encrypted_content, key);
+      let decrypted = await decrypt(entry.encrypted_content, passphrase);
       setDecryptedContent(decrypted);
       setSelectedEntry(entry);
     } catch {
-      setDecryptedContent('Unable to decrypt entry.');
-      setSelectedEntry(entry);
+      // Fallback to legacy user-id key for existing entries
+      try {
+        const legacyKey = `ryvynn-journal-${user.id}`;
+        const decrypted = await decrypt(entry.encrypted_content, legacyKey);
+        setDecryptedContent(decrypted + '\n\n[Note: decrypted with legacy key. Re-save to use your new passphrase.]');
+        setSelectedEntry(entry);
+      } catch {
+        setDecryptedContent('Unable to decrypt entry. Check your passphrase.');
+        setSelectedEntry(entry);
+      }
     }
   };
 
@@ -231,7 +266,7 @@ export default function JournalPage() {
 
               <div className="mt-4 p-3 bg-ryvynn-cyan/10 border border-ryvynn-cyan/30 rounded-lg">
                 <p className="text-xs text-gray-400 flex items-center gap-2">
-                  <span>🔒</span><span>{tf('journalClientNote')}</span>
+                  <span>🔒</span><span>Encrypted with your device-only passphrase. Server never receives the key.</span>
                 </p>
               </div>
             </div>
@@ -308,10 +343,10 @@ export default function JournalPage() {
         <div className="mt-6 p-4 bg-gray-900/30 border border-gray-800 rounded-xl">
           <h3 className="font-bold text-ryvynn-cyan mb-2">{tf('journalEncryptionTitle')}</h3>
           <ul className="text-sm text-gray-400 space-y-1">
-            <li>• {tf('journalPrivacyBullet1')}</li>
-            <li>• {tf('journalPrivacyBullet2')}</li>
-            <li>• {tf('journalPrivacyBullet3')}</li>
-            <li>• {tf('journalPrivacyBullet4')}</li>
+            <li>• Device-only passphrase encryption (AES-256-GCM + PBKDF2)</li>
+            <li>• Server never receives or stores your encryption key</li>
+            <li>• Passphrase lives only in this browser's localStorage</li>
+            <li>• Legacy entries may still decrypt with prior method</li>
             {voiceSupported && <li>• 🎤 Voice dictation — speak entries hands-free</li>}
             {voiceSupported && <li>• 🔊 Read any entry aloud — tap the speaker icon</li>}
           </ul>

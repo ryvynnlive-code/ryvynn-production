@@ -14,6 +14,24 @@ interface EternityMessage {
   created_at: string;
 }
 
+const PASSPHRASE_KEY = 'nxx-private-passphrase';
+
+function getOrSetPassphrase(): string | null {
+  if (typeof window === 'undefined') return null;
+  let pass = localStorage.getItem(PASSPHRASE_KEY);
+  if (!pass) {
+    pass = window.prompt(
+      'Set a private passphrase for your Eternity messages.\n\nThis stays only on this device. Server never sees it. Choose something strong and memorable — it cannot be recovered if lost.'
+    );
+    if (pass && pass.trim().length >= 8) {
+      localStorage.setItem(PASSPHRASE_KEY, pass.trim());
+      return pass.trim();
+    }
+    return null;
+  }
+  return pass;
+}
+
 export default function EternityPage() {
   const { user, session, loading: authLoading } = useAuth();
   const router = useRouter();
@@ -67,12 +85,16 @@ export default function EternityPage() {
       alert(tf('eternityTriggerDateLabel'));
       return;
     }
+    const passphrase = getOrSetPassphrase();
+    if (!passphrase) {
+      alert('A passphrase is required to seal your message. It stays only on this device.');
+      return;
+    }
 
     setWriting(true);
 
     try {
-      const encryptionKey = `ryvynn-eternity-${user.id}`;
-      const encrypted = await encrypt(newMessage, encryptionKey);
+      const encrypted = await encrypt(newMessage, passphrase);
 
       const response = await fetch('/api/eternity', {
         method: 'POST',
@@ -182,7 +204,7 @@ export default function EternityPage() {
               <div className="mt-4 p-3 bg-ryvynn-purple/10 border border-ryvynn-purple/30 rounded-lg">
                 <p className="text-xs text-gray-400 flex items-center gap-2">
                   <span>🔒</span>
-                  <span>{tf('eternityPrivacyNote')}</span>
+                  <span>Sealed with your device-only passphrase. Server never receives the key.</span>
                 </p>
               </div>
             </div>
@@ -266,7 +288,7 @@ export default function EternityPage() {
             <span className="text-3xl">🔐</span>
             <div>
               <h3 className="font-bold text-ryvynn-purple mb-1">{tf('eternityZeroTitle')}</h3>
-              <p className="text-sm text-gray-400">{tf('eternityZeroDesc')}</p>
+              <p className="text-sm text-gray-400">Messages sealed with a device-only passphrase. Server never receives encryption material.</p>
             </div>
           </div>
         </div>
