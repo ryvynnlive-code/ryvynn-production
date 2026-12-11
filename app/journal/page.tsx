@@ -132,6 +132,63 @@ export default function JournalPage() {
     window.speechSynthesis.speak(utt);
   }, [isSpeakingEntry]);
 
+const BURN_PASSPHRASE_KEY = 'nxx-burn-passphrase';
+
+function getOrSetBurnPassphrase(): string | null {
+  if (typeof window === 'undefined') return null;
+  let pass = localStorage.getItem(BURN_PASSPHRASE_KEY);
+  if (!pass) {
+    pass = window.prompt(
+      'Set a separate BURN PASSPHRASE.\n\nThis is used only to confirm permanent deletion of all journal entries.\nIt stays only on this device and is never sent to the server.\nChoose something you will remember — lost passphrases cannot recover the burn confirmation.'
+    );
+    if (pass && pass.trim().length >= 6) {
+      localStorage.setItem(BURN_PASSPHRASE_KEY, pass.trim());
+      return pass.trim();
+    }
+    return null;
+  }
+  return pass;
+}
+
+  const handleBurnJournal = async () => {
+    if (!user || !session) return;
+    const burnPass = getOrSetBurnPassphrase();
+    if (!burnPass) {
+      alert('Burn passcode is required to proceed.');
+      return;
+    }
+    const confirm1 = window.confirm(
+      'WARNING: This will permanently delete ALL journal entries for your account.\n\nThis action cannot be undone. Continue?'
+    );
+    if (!confirm1) return;
+    const entered = window.prompt('Enter your burn passphrase to confirm:');
+    if (entered !== burnPass) {
+      alert('Burn passphrase incorrect. Burn cancelled.');
+      return;
+    }
+    const confirm2 = window.confirm('Final confirmation: burn all entries now?');
+    if (!confirm2) return;
+
+    try {
+      const res = await fetch('/api/journal/burn', {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ confirmed: true }),
+      });
+      if (!res.ok) throw new Error('Burn failed');
+      const data = await res.json();
+      setEntries([]);
+      setSelectedEntry(null);
+      setDecryptedContent('');
+      alert(`Burn complete. ${data.deletedCount || 0} entries permanently removed.`);
+      // Optionally clear local passphrase storage
+      // localStorage.removeItem(PASSPHRASE_KEY);
+    } catch (e) {
+      console.error(e);
+      alert('Burn failed. Please try again or contact support.');
+    }
+  };
+
   const handleSave = async () => {
     if (!newEntry.trim() || !user || !session || writing) return;
     const passphrase = getOrSetPassphrase();
@@ -268,6 +325,22 @@ export default function JournalPage() {
                 <p className="text-xs text-gray-400 flex items-center gap-2">
                   <span>🔒</span><span>Encrypted with your device-only passphrase. Server never receives the key.</span>
                 </p>
+              </div>
+
+              {/* Burn Journal Zone */}
+              <div className="mt-6 pt-6 border-t border-red-900/50">
+                <h3 className="text-lg font-bold text-red-400 mb-2 flex items-center gap-2">
+                  <span>🔥</span> Burn Journal
+                </h3>
+                <p className="text-xs text-gray-500 mb-3">
+                  Permanently delete all entries. Requires a separate burn passcode (set once, device-only). This cannot be undone.
+                </p>
+                <button
+                  onClick={handleBurnJournal}
+                  className="w-full py-3 bg-red-950 border-2 border-red-700 text-red-300 rounded-xl font-bold hover:bg-red-900 hover:border-red-500 transition-all"
+                >
+                  Initiate Burn
+                </button>
               </div>
             </div>
           </div>
