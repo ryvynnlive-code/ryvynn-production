@@ -31,6 +31,7 @@ export const RYVYNN_FEATURES = {
       transformationRequest: 1,
       eternityMessage: 10,
       advancedJournal: 1,
+      improvementLog: 1,
     },
   },
   
@@ -57,6 +58,13 @@ export const RYVYNN_FEATURES = {
     transformationSide: 'ai-responses',
     comments: false, // AI-only responses
     voting: false,
+  },
+
+  // Improvement Log
+  improvementLog: {
+    encryption: 'client-side',
+    storage: 'ciphertext-only',
+    alwaysFree: true,
   },
   
   // Privacy Architecture
