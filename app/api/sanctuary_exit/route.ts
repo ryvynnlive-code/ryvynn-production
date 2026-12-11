@@ -9,6 +9,9 @@ if (!supabaseServiceKey) {
   console.error('CRITICAL: SUPABASE_SERVICE_ROLE_KEY not set');
 }
 
+// The reflection is random per request; never serve a cached copy.
+export const dynamic = 'force-dynamic';
+
 function getServiceClient() {
   return createClient(supabaseUrl, supabaseServiceKey, {
     auth: { autoRefreshToken: false, persistSession: false },
@@ -16,10 +19,8 @@ function getServiceClient() {
 }
 
 // GET — generate the parting reflection (in-memory only, never stored)
-export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url);
-  const sessionSummary = searchParams.get('summary') || 'a session';
-
+// Takes no input: nothing from the request reaches the AI prompt.
+export async function GET() {
   const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
   
   const fallbacks = [
@@ -48,7 +49,7 @@ export async function GET(req: NextRequest) {
         max_tokens: 80,
         messages: [{
           role: 'user',
-          content: `The user is ending their NxX session and choosing to delete all data. Generate a 2-sentence "Parting Reflection." Do not give advice. Simply mirror the space they held. Make it feel like a whisper. Keep it under 40 words total. No quotes needed. Context: ${sessionSummary}`
+          content: `The user is ending their NxX session and choosing to delete all data. Generate a 2-sentence "Parting Reflection." Do not give advice. Simply mirror the space they held. Make it feel like a whisper. Keep it under 40 words total. No quotes needed.`
         }],
       }),
     });
@@ -74,29 +75,41 @@ export async function DELETE(req: NextRequest) {
     // Derive Plus status server-side — never trust client flag
     const plus = await isPlusUser(user.id);
 
-    const supabase = getServiceClient();
-    const deleted: string[] = [];
-
-    // 1. Purge guardian conversations
-    const { error: e1 } = await supabase.from('guardian_conversations').delete().eq('user_id', user.id);
-    if (!e1) deleted.push('guardian_conversations');
-
-    // 2. Purge journal entries
-    const { error: e2 } = await supabase.from('journal_entries').delete().eq('user_id', user.id);
-    if (!e2) deleted.push('journal_entries');
-
-    // 3. Free users: purge wall entries too
-    if (!plus) {
-      const { error: e3 } = await supabase.from('wall_entries').delete().eq('user_id', user.id);
-      if (!e3) deleted.push('wall_entries');
+    if (!supabaseServiceKey) {
+      return NextResponse.json({ error: 'Service configuration error' }, { status: 503 });
     }
 
-    // 4. Purge token transactions
-    const { error: e4 } = await supabase.from('token_transactions').delete().eq('user_id', user.id);
-    if (!e4) deleted.push('token_transactions');
+    const supabase = getServiceClient();
 
-    return NextResponse.json({ 
-      success: true, 
+    // Free users also lose wall entries; Plus users keep them.
+    const tables = ['guardian_conversations', 'journal_entries', ...(plus ? [] : ['wall_entries']), 'token_transactions'];
+
+    const deleted: string[] = [];
+    const failed: string[] = [];
+
+    for (const table of tables) {
+      const { error } = await supabase.from(table).delete().eq('user_id', user.id);
+      if (!error) {
+        deleted.push(table);
+      } else if (error.code === '42P01' || error.code === 'PGRST205') {
+        // Table does not exist (e.g. guardian chats are now ephemeral): nothing stored, nothing to erase.
+        deleted.push(table);
+      } else {
+        console.error(`Purge failed for ${table}:`, error.code);
+        failed.push(table);
+      }
+    }
+
+    // Never report success unless every delete succeeded.
+    if (failed.length > 0) {
+      return NextResponse.json(
+        { success: false, purged: deleted, failed, error: 'Purge incomplete' },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
       purged: deleted,
       message: 'The space has been released. You are free.'
     });

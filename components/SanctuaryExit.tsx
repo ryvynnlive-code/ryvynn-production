@@ -15,6 +15,7 @@ export default function SanctuaryExit({ userId, isPlusUser = false, onComplete, 
   const [loading, setLoading] = useState(true)
   const [purging, setPurging] = useState(false)
   const [done, setDone] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     fetch('/api/sanctuary_exit')
@@ -24,18 +25,37 @@ export default function SanctuaryExit({ userId, isPlusUser = false, onComplete, 
   }, [])
 
   const handleRelease = async () => {
+    setError(null)
+
+    // Never tell someone their data is gone unless the server confirmed it.
+    if (!session?.access_token) {
+      setError('Your sign-in has expired, so nothing was erased. Please sign in again and retry.')
+      return
+    }
+
     setPurging(true)
+    let ok = false
     try {
-      await fetch('/api/sanctuary_exit', {
+      const res = await fetch('/api/sanctuary_exit', {
         method: 'DELETE',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
-          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+          Authorization: `Bearer ${session.access_token}`,
         },
         body: JSON.stringify({}), // Server derives user and Plus status from verified session
       })
-    } catch (e) { /* silent */ }
-    
+      const data = await res.json().catch(() => null)
+      ok = res.ok && data?.success === true
+    } catch {
+      ok = false
+    }
+
+    if (!ok) {
+      setPurging(false)
+      setError('Something went wrong and your data was not fully erased. Please try again.')
+      return
+    }
+
     setDone(true)
     setTimeout(() => {
       onComplete()
@@ -77,6 +97,12 @@ export default function SanctuaryExit({ userId, isPlusUser = false, onComplete, 
           <p className="text-zinc-600 text-xs">
             This session and all encrypted traces will be permanently erased.
           </p>
+
+          {error && (
+            <p role="alert" className="text-red-400 text-xs">
+              {error}
+            </p>
+          )}
 
           <button
             onClick={handleRelease}
