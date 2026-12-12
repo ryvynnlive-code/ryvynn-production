@@ -12,25 +12,24 @@ const stats = [
 ]
 
 const facts = [
-  'RYVYNN is a privacy-first AI mental wellness platform — the "anti-surveillance" alternative to BetterHelp.',
+  'NxX is a privacy-first AI mental wellness platform — the "anti-surveillance" alternative to traditional therapy apps.',
   'Zero data retention architecture: raw confessions are transformed into metaphors via AES-256-GCM encryption before any storage.',
   'Crisis detection routes users to 988 Suicide & Crisis Lifeline and Crisis Text Line automatically — no delay.',
   'SAM.gov registered (UEI: D3LQANCP1LEG) | CAGE: HY002 | EIN: 93-4340064.',
-  'Pursuing $500K seed round at $3.5M SAFE cap with 20% discount.',
-  'Tesla 3-6-9 numerology pricing: Free → $3.69 → $12.12 → $36.90 → $369/yr → $936 therapist license.',
+  'Core access is free. Optional donations support the mission without granting entitlements.',
   'Soul Token economy funds real-world charitable crisis intervention.',
-  'Built on Next.js 15, Supabase + RLS, Stripe, Anthropic Claude API.',
+  'Built on Next.js 15, Supabase + RLS, Stripe (for optional support), Anthropic Claude API.',
 ]
 
 const brand = [
-  { label: 'Platform Name', value: 'RYVYNN' },
-  { label: 'Legal Entity', value: 'Nexxt Gen Innovations LLC' },
+  { label: 'Platform Name', value: 'NxX' },
+  { label: 'Legal Entity', value: 'NEXXT GEN INNOVATIONS LLC' },
   { label: 'Mission', value: 'From Our Darkest Hours to Our Brightest Days' },
   { label: 'Founded', value: '2024' },
   { label: 'Headquarters', value: 'Arizona, USA' },
   { label: 'Press Contact', value: 'ryvynn@zohomail.com' },
   { label: 'Investor Contact', value: 'ryvynn@zohomail.com' },
-  { label: 'Website', value: 'ryvynn.live' },
+  { label: 'Website', value: 'ryvynn.live (migrating to NxX domain)' },
 ]
 
 export default function PressPage() {
@@ -43,7 +42,7 @@ export default function PressPage() {
             📰 Press & Media
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-cyan-400 via-violet-400 to-yellow-300 bg-clip-text text-transparent">
-            RYVYNN Newsroom
+            NxX Newsroom
           </h1>
           <p className="text-xl text-zinc-300 leading-relaxed">
             Resources for journalists, investors, and media covering AI, mental
@@ -133,18 +132,17 @@ export default function PressPage() {
       {/* Boilerplate */}
       <section className="py-16 px-6">
         <div className="max-w-3xl mx-auto bg-zinc-900 border border-zinc-800 rounded-2xl p-8">
-          <h2 className="text-xl font-bold text-white mb-4">About RYVYNN — Standard Boilerplate</h2>
+          <h2 className="text-xl font-bold text-white mb-4">About NxX — Standard Boilerplate</h2>
           <p className="text-zinc-300 text-sm leading-relaxed">
-            RYVYNN is a privacy-first AI mental wellness platform built for the 73% of
+            NxX is a privacy-first AI mental wellness platform built for the 73% of
             people who avoid traditional therapy due to stigma, cost, and surveillance
-            concerns. Operating under Nexxt Gen Innovations LLC (EIN: 93-4340064),
-            RYVYNN offers anonymous confession transformation, AI guardian coaching, crisis
+            concerns. Operating under NEXXT GEN INNOVATIONS LLC (EIN: 93-4340064),
+            NxX offers anonymous confession transformation, AI guardian coaching, crisis
             intervention routing, Soul Token gamification, and encrypted digital legacy
-            messaging — all on a zero-data-retention architecture. The platform targets
-            the $280B global mental health market and is pursuing a $500K seed round
-            alongside a $1.275M federal grant pipeline spanning NIH SBIR, NSF PDaSP, and
-            SAMHSA. Founded by a solo founder who has invested 2,800+ development hours
-            and $500K+ in sweat equity. Mission: From Our Darkest Hours to Our Brightest Days.
+            messaging — all on a zero-data-retention architecture. Core access is free.
+            The platform targets the $280B global mental health market. Founded by a solo founder
+            who has invested 2,800+ development hours and $500K+ in sweat equity.
+            Mission: From Our Darkest Hours to Our Brightest Days.
           </p>
         </div>
       </section>
