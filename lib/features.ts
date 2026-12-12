@@ -1,7 +1,7 @@
-// RYVYNN Complete Feature Set - Dark Architecture
+// NxX Complete Feature Set - Dark Architecture
 // Every feature, zero fluff
 
-export const RYVYNN_FEATURES = {
+export const NXX_FEATURES = {
   // Core Crisis System
   crisisDetection: {
     tiers: ['baseline', 'heightened', 'active', 'critical'] as const,
@@ -76,5 +76,5 @@ export const RYVYNN_FEATURES = {
   },
 } as const;
 
-export type CrisisTier = typeof RYVYNN_FEATURES.crisisDetection.tiers[number];
-export type Persona = typeof RYVYNN_FEATURES.confessionEngine.personas[number];
+export type CrisisTier = typeof NXX_FEATURES.crisisDetection.tiers[number];
+export type Persona = typeof NXX_FEATURES.confessionEngine.personas[number];
