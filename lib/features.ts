@@ -66,6 +66,15 @@ export const NXX_FEATURES = {
     voting: false,
   },
 
+  // Private Voice Journal
+  voiceJournal: {
+    input: 'speech-to-text',
+    confirmation: 'text-to-speech-playback',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    oneButton: true,
+  },
+
   // Improvement Log
   improvementLog: {
     encryption: 'client-side',
