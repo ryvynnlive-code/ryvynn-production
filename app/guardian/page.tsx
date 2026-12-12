@@ -37,6 +37,7 @@ export default function GuardianPage() {
   const [voiceSupported, setVoiceSupported]  = useState(false);
   const [transcript,     setTranscript]      = useState('');
   const [isSpeaking,     setIsSpeaking]      = useState(false);
+  const [selectedModel,  setSelectedModel]   = useState('council-groq');
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -48,6 +49,20 @@ export default function GuardianPage() {
     const hasSynth     = typeof window !== 'undefined' && 'speechSynthesis' in window;
     setVoiceSupported(hasSpeechRec && hasSynth);
   }, []);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('nxx-guardian-model');
+      if (saved && ['council-groq', 'fast-llama', 'gemini-balanced', 'claude-deep'].includes(saved)) {
+        setSelectedModel(saved);
+      }
+    } catch { /* ignore */ }
+  }, []);
+
+  const handleModelChange = (model: string) => {
+    setSelectedModel(model);
+    try { localStorage.setItem('nxx-guardian-model', model); } catch { /* ignore */ }
+  };
 
   useEffect(() => { messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
 
@@ -113,6 +128,7 @@ export default function GuardianPage() {
           emotionalDepth,
           // Pass last 10 messages as session context — not stored, just gives Gemini memory within this tab session
           sessionHistory: messages.slice(-10).map(m => ({ role: m.role, content: m.content })),
+          modelPreference: selectedModel,
         }),
       });
       if (!res.ok) throw new Error('Failed');
@@ -132,7 +148,7 @@ export default function GuardianPage() {
       setLoading(false);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, user, voiceMode, speak, tf, persona, language, emotionalDepth, messageCount, showPlusNudge, showReturnHook]);
+  }, [loading, user, voiceMode, speak, tf, persona, language, emotionalDepth, messageCount, showPlusNudge, showReturnHook, selectedModel]);
 
   function clearSession() {
     setMessages([]); setMessageCount(0); setShowPlusNudge(false); setLastInput(''); setTranscript('');
@@ -182,6 +198,17 @@ export default function GuardianPage() {
               <p className="text-gray-400 text-sm">{tf('guardianSubtitle')} • Persona: {persona}</p>
             </div>
             <div className="flex items-center gap-3">
+              <select
+                value={selectedModel}
+                onChange={(e) => handleModelChange(e.target.value)}
+                className="bg-gray-900 border border-gray-700 text-gray-300 text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-ryvynn-purple"
+                title="Guardian model preference (stored only on this device)"
+              >
+                <option value="council-groq">Council (Groq)</option>
+                <option value="fast-llama">Fast Llama</option>
+                <option value="gemini-balanced">Gemini Balanced</option>
+                <option value="claude-deep">Claude Deep</option>
+              </select>
               <BurnClearButton onClear={clearSession} />
               {voiceSupported && (
                 <button onClick={toggleVoice} className={`flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm transition-all border-2 ${voiceMode ? 'bg-ryvynn-purple/20 border-ryvynn-purple text-ryvynn-purple shadow-[0_0_15px_rgba(139,92,246,0.4)]' : 'bg-gray-900 border-gray-700 text-gray-400 hover:border-ryvynn-purple hover:text-ryvynn-purple'}`}>

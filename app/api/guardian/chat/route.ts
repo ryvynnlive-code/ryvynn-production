@@ -11,6 +11,85 @@ const GROQ_MODELS = [
   'mixtral-8x7b-32768',
 ];
 
+// ============================================================
+// MULTI-MODEL ROUTING — client preference (never stored)
+// ============================================================
+const VALID_MODELS = ['council-groq', 'fast-llama', 'gemini-balanced', 'claude-deep'] as const;
+type ModelPreference = typeof VALID_MODELS[number];
+
+async function callGemini(apiKey: string, systemPrompt: string, messages: Array<{role: string; content: string}>, maxTokens = 180): Promise<string | null> {
+  try {
+    const contents = messages.map(m => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content }],
+    }));
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents,
+        generationConfig: { maxOutputTokens: maxTokens, temperature: 0.75 },
+      }),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || null;
+  } catch {
+    return null;
+  }
+}
+
+async function callClaude(apiKey: string, systemPrompt: string, messages: Array<{role: string; content: string}>, maxTokens = 200): Promise<string | null> {
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+      },
+      body: JSON.stringify({
+        model: 'claude-3-5-sonnet-20241022',
+        max_tokens: maxTokens,
+        system: systemPrompt,
+        messages: messages.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content })),
+        temperature: 0.7,
+      }),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data.content?.[0]?.text || null;
+  } catch {
+    return null;
+  }
+}
+
+async function callFastLlama(apiKey: string, systemPrompt: string, messages: Array<{role: string; content: string}>): Promise<string | null> {
+  // Prefer smaller/faster models for low latency
+  const FAST_MODELS = ['llama-3.1-8b-instant', 'llama-3.1-70b-versatile', ...GROQ_MODELS];
+  for (const model of FAST_MODELS) {
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'system', content: systemPrompt }, ...messages],
+          max_tokens: 160,
+          temperature: 0.75,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const text = data.choices?.[0]?.message?.content;
+        if (text) return text;
+      }
+    } catch { /* continue */ }
+  }
+  return null;
+}
+
 const GUARDIAN_OPENING_MESSAGE = `I'm not here to label what you're feeling or put it in a box. Dark times are real. Hard times are real. Yours is not smaller or less valid than anyone else's.
 
 I'm just here. No checklist. No alarm. Just here.
@@ -328,6 +407,7 @@ export async function POST(req: NextRequest) {
       persona = 'neutral',
       emotionalDepth = false,
       sessionHistory = [],
+      modelPreference = 'council-groq',
     } = await req.json();
 
     if (!message) {
@@ -394,23 +474,38 @@ export async function POST(req: NextRequest) {
 
     let aiResponse: string;
     let councilResult: CouncilResult | null = null;
+    const preference: ModelPreference = VALID_MODELS.includes(modelPreference as any) ? modelPreference as ModelPreference : 'council-groq';
+
+    const msgsForSingle = [
+      ...history.map((h) => ({ role: h.role === 'assistant' ? 'assistant' : 'user', content: h.content })),
+      { role: 'user', content: message },
+    ];
 
     try {
-      const councilPromise = runGuardianCouncil(GROQ_API_KEY, systemPrompt, geminiContents, isCrisis, isES);
-      const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error('Council timeout')), 20000)
-      );
-      councilResult = await Promise.race([councilPromise, timeoutPromise]);
-      aiResponse = councilResult.finalResponse;
-      // EPHEMERAL: no per-agent evaluations or synthesis metadata are persisted.
-    } catch (councilErr) {
-      console.error('[Council v3] failed, falling back to single Groq call:', councilErr);
-      const msgs = [
-        ...history.map((h) => ({ role: h.role === 'assistant' ? 'assistant' : 'user', content: h.content })),
-        { role: 'user', content: message },
-      ];
-      const fallback = await callGroq(GROQ_API_KEY, systemPrompt, msgs, 180, emotionalDepth ? 0.9 : 0.82);
+      if (preference === 'council-groq') {
+        const councilPromise = runGuardianCouncil(GROQ_API_KEY, systemPrompt, geminiContents, isCrisis, isES);
+        const timeoutPromise = new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error('Council timeout')), 20000)
+        );
+        councilResult = await Promise.race([councilPromise, timeoutPromise]);
+        aiResponse = councilResult.finalResponse;
+      } else if (preference === 'fast-llama') {
+        aiResponse = (await callFastLlama(GROQ_API_KEY, systemPrompt, msgsForSingle)) || "I hear you — I'm here with you.";
+      } else if (preference === 'gemini-balanced') {
+        const geminiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY;
+        aiResponse = (geminiKey ? await callGemini(geminiKey, systemPrompt, msgsForSingle) : null) || (await callFastLlama(GROQ_API_KEY, systemPrompt, msgsForSingle)) || "I hear you — I'm here with you.";
+      } else if (preference === 'claude-deep') {
+        const claudeKey = process.env.ANTHROPIC_API_KEY;
+        aiResponse = (claudeKey ? await callClaude(claudeKey, systemPrompt, msgsForSingle) : null) || (await callFastLlama(GROQ_API_KEY, systemPrompt, msgsForSingle)) || "I hear you — I'm here with you.";
+      } else {
+        // fallback
+        aiResponse = (await callGroq(GROQ_API_KEY, systemPrompt, msgsForSingle, 180, emotionalDepth ? 0.9 : 0.82)) || "I hear you — I'm here with you.";
+      }
+    } catch (err) {
+      console.error(`[Guardian] ${preference} failed, falling back:`, err);
+      const fallback = await callGroq(GROQ_API_KEY, systemPrompt, msgsForSingle, 180, emotionalDepth ? 0.9 : 0.82);
       aiResponse = fallback || "I hear you — I'm here with you.\n\n**If you're in crisis**: Call or text **988** (24/7, free, confidential).";
+      councilResult = null;
     }
 
     // EPHEMERAL: the exchange is not written anywhere server-side.
