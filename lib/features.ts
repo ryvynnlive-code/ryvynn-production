@@ -49,6 +49,12 @@ export const NXX_FEATURES = {
     availability: '24/7',
     memory: 'conversation-scoped',
     crisis: 'always-active',
+    multiModel: {
+      enabled: true,
+      options: ['council-groq', 'fast-llama', 'gemini-balanced', 'claude-deep'] as const,
+      default: 'council-groq',
+      clientSidePreference: true, // stored in localStorage only
+    },
   },
   
   // The Wall (50/50)
@@ -87,3 +93,4 @@ export const NXX_FEATURES = {
 
 export type CrisisTier = typeof NXX_FEATURES.crisisDetection.tiers[number];
 export type Persona = typeof NXX_FEATURES.confessionEngine.personas[number];
+export type GuardianModel = typeof NXX_FEATURES.guardian.multiModel.options[number];
