@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
 
     const prompts: Record<string, string> = {
       transform: isES
-        ? `Eres el transformador de sombras de RYVYNN. Tu única tarea: transformar esta confesión en un milagro — una reflexión poética que reconoce el dolor real y lo convierte en luz sin minimizarlo.
+        ? `Eres el transformador de sombras de NxX. Tu única tarea: transformar esta confesión en un milagro — una reflexión poética que reconoce el dolor real y lo convierte en luz sin minimizarlo.
 
 Confesión: "${confession}"
 
@@ -25,7 +25,7 @@ Responde con 3-4 oraciones que:
 3. Apuntan hacia la luz sin forzar optimismo
 
 Sin consejos clínicos. Sin clichés. Solo transformación pura y honesta.`
-        : `You are RYVYNN's shadow transformer. Your only task: transform this confession into a miracle — a poetic reflection that acknowledges real pain and turns it toward light without minimizing it.
+        : `You are NxX's shadow transformer. Your only task: transform this confession into a miracle — a poetic reflection that acknowledges real pain and turns it toward light without minimizing it.
 
 Confession: "${confession}"
 
@@ -37,13 +37,13 @@ Respond with 3-4 sentences that:
 No clinical advice. No clichés. Pure, honest transformation only.`,
 
       raw: isES
-        ? `Eres el guardián de sombras de RYVYNN. Alguien compartió: "${confession}"
+        ? `Eres el guardián de sombras de NxX. Alguien compartió: "${confession}"
 
 Responde con exactamente 3 cosas:
 1. Una oración reconociendo su sombra con honestidad cruda (sin suavizar)
 2. Una metáfora que capture la esencia de su oscuridad (máximo 50 palabras)
 3. Una pregunta que los haga enfrentarla más profundamente`
-        : `You are RYVYNN's shadow keeper. Someone shared: "${confession}"
+        : `You are NxX's shadow keeper. Someone shared: "${confession}"
 
 Respond with exactly 3 things:
 1. One sentence acknowledging their shadow with raw honesty (no softening)

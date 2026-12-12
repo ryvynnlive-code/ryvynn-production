@@ -1,4 +1,4 @@
-// Shared Web Speech API type declarations for RYVYNN
+// Shared Web Speech API type declarations for NxX
 // Referenced by all voice-enabled components
 
 interface ISpeechRecognition extends EventTarget {

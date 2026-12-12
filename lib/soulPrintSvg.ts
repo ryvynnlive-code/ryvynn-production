@@ -357,7 +357,7 @@ export function buildSoulPrintSvg(p: SoulPrintParams): string {
     ${inner}
   </g>
   <circle cx="${CX}" cy="${CY}" r="232" fill="none" stroke="${`hsl(${p.primaryHsl[0]},${p.primaryHsl[1]}%,${p.primaryHsl[2]}%)`}" stroke-width="0.4" opacity="0.18" />
-  <text x="${CX}" y="492" text-anchor="middle" font-family="monospace" font-size="7" fill="white" opacity="0.12" letter-spacing="3">RYVYNN \u00B7 SOUL PRINT \u00B7 EPHEMERAL</text>
+  <text x="${CX}" y="492" text-anchor="middle" font-family="monospace" font-size="7" fill="white" opacity="0.12" letter-spacing="3">NxX \u00B7 SOUL PRINT \u00B7 EPHEMERAL</text>
 </svg>`
 }
 

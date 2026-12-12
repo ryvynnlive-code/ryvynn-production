@@ -33,9 +33,9 @@ export async function POST(req: NextRequest) {
     formBody.append('line_items[0][price_data][currency]', 'usd');
     formBody.append('line_items[0][price_data][unit_amount]', String(cents));
     formBody.append('line_items[0][price_data][product_data][name]',
-      isRecurring ? 'RYVYNN Monthly Support' : 'RYVYNN Donation');
+      isRecurring ? 'NxX Monthly Support' : 'NxX Donation');
     formBody.append('line_items[0][price_data][product_data][description]',
-      'Keeps RYVYNN free and anonymous for everyone who needs it.');
+      'Keeps NxX free and anonymous for everyone who needs it.');
     if (isRecurring) {
       formBody.append('line_items[0][price_data][recurring][interval]', 'month');
     }

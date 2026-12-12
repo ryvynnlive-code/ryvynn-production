@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 
 export const metadata: Metadata = {
-  title: 'Evidence-Informed Design | RYVYNN',
+  title: 'Evidence-Informed Design | NxX',
   description:
-    'RYVYNN is built on clinical frameworks including C-SSRS crisis detection, trauma-informed AI design, AES-256-GCM encryption, and a zero-surveillance architecture. Free crisis access. Always.',
+    'NxX is built on clinical frameworks including C-SSRS crisis detection, trauma-informed AI design, AES-256-GCM encryption, and a zero-surveillance architecture. Free crisis access. Always.',
   keywords: [
     'evidence-informed mental health app',
     'C-SSRS crisis detection',
@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     'encrypted journal app',
     'anonymous mental wellness',
     'free crisis support app',
-    'RYVYNN research',
+    'NxX research',
     'mental health app legitimacy',
     'privacy-first wellness',
   ],
   openGraph: {
-    title: 'RYVYNN — Evidence-Informed Mental Wellness Framework',
+    title: 'NxX — Evidence-Informed Mental Wellness Framework',
     description:
       'Built on C-SSRS, van der Kolk, Gabor Maté, and Polyvagal Theory. AES-256-GCM encrypted. Zero surveillance. Free crisis access forever.',
     url: 'https://ryvynn.live/research',
@@ -30,13 +30,13 @@ const frameworks = [
   {
     title: 'Columbia Suicide Severity Rating Scale (C-SSRS)',
     org: 'Columbia University Medical Center',
-    desc: 'RYVYNN\'s Guardian AI uses C-SSRS-aligned language detection to identify escalating crisis signals in real time, routing users to human crisis resources (988 Lifeline) when thresholds are met — regardless of subscription tier.',
+    desc: 'NxX\'s Guardian AI uses C-SSRS-aligned language detection to identify escalating crisis signals in real time, routing users to human crisis resources (988 Lifeline) when thresholds are met — regardless of subscription tier.',
     icon: '🧠',
   },
   {
     title: 'Trauma-Informed Design',
     org: 'Bessel van der Kolk — The Body Keeps the Score',
-    desc: 'Product architecture follows the principle that trauma is stored in the body and activated by surveillance environments. RYVYNN eliminates surveillance-by-design: no ad tracking, no behavioral data sold, no third-party profiling.',
+    desc: 'Product architecture follows the principle that trauma is stored in the body and activated by surveillance environments. NxX eliminates surveillance-by-design: no ad tracking, no behavioral data sold, no third-party profiling.',
     icon: '🫀',
   },
   {
@@ -54,7 +54,7 @@ const frameworks = [
   {
     title: 'Connection as Root of Mental Health',
     org: 'Johann Hari — Lost Connections',
-    desc: 'RYVYNN\'s confession/miracle wall and community architecture are designed around the evidence that disconnection — not brain chemistry imbalance — is the primary driver of depression and anxiety.',
+    desc: 'NxX\'s confession/miracle wall and community architecture are designed around the evidence that disconnection — not brain chemistry imbalance — is the primary driver of depression and anxiety.',
     icon: '🔗',
   },
   {
@@ -104,9 +104,9 @@ const registrations = [
   { label: 'DUNS', value: 'Verified' },
   { label: 'Legal Entity', value: 'NEXXT GEN INNOVATIONS LLC' },
   { label: 'DBA', value: 'AONIXX' },
-  { label: 'Sub-Brand', value: 'RYVYNN' },
+  { label: 'Sub-Brand', value: 'NxX' },
   { label: 'Domain', value: 'ryvynn.live (active, deployed)' },
-  { label: 'Foundation EIN', value: 'RYVYNN Foundation — EIN Registered' },
+  { label: 'Foundation EIN', value: 'NxX Foundation — EIN Registered' },
 ];
 
 export default function ResearchPage() {
@@ -119,7 +119,7 @@ export default function ResearchPage() {
           <div className="mb-6 flex justify-center">
             <Image
               src="/assets/dual-flame-logo.png"
-              alt="RYVYNN Dual Flame"
+              alt="NxX Dual Flame"
               width={72}
               height={72}
               priority
@@ -129,7 +129,7 @@ export default function ResearchPage() {
             Evidence-Informed Design
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-gray-300">
-            RYVYNN is not a clinical tool and does not provide therapy. It is a
+            NxX is not a clinical tool and does not provide therapy. It is a
             <strong className="text-cyan-400"> privacy-first AI companion</strong> built on
             peer-reviewed clinical frameworks, zero-surveillance architecture, and a permanent
             commitment to free crisis access for anyone who needs it.
@@ -200,7 +200,7 @@ export default function ResearchPage() {
             </h2>
             <p className="text-gray-300 leading-relaxed">
               No paywall. No subscription. No account required. Anyone in crisis can access
-              RYVYNN&apos;s Guardian AI in crisis mode and receive immediate routing to the{' '}
+              NxX&apos;s Guardian AI in crisis mode and receive immediate routing to the{' '}
               <strong className="text-white">988 Suicide & Crisis Lifeline</strong> at any time,
               from any device. This policy is locked into the platform&apos;s founding charter and
               cannot be changed by pricing decisions.
@@ -229,13 +229,13 @@ export default function ResearchPage() {
           <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-widest text-purple-400">
             Origin
           </h2>
-          <h3 className="mb-10 text-center text-3xl font-bold text-white">Why RYVYNN Exists</h3>
+          <h3 className="mb-10 text-center text-3xl font-bold text-white">Why NxX Exists</h3>
           <blockquote className="rounded-2xl border border-purple-500/30 bg-purple-950/10 p-8">
             <p className="text-gray-300 leading-relaxed text-lg italic">
-              &ldquo;RYVYNN was built from the inside of the darkness it&apos;s designed to help
+              &ldquo;NxX was built from the inside of the darkness it&apos;s designed to help
               people survive. I came from HVAC and plumbing trades. I learned to code entirely
               through AI assistance, from an Android phone, with no funding, no team, and no
-              runway. Every design decision in RYVYNN is filtered through one question: would this
+              runway. Every design decision in NxX is filtered through one question: would this
               have helped me when I had nothing left? If the answer is no, it doesn&apos;t ship.&rdquo;
             </p>
             <footer className="mt-6 text-sm text-purple-400 font-semibold">
@@ -243,7 +243,7 @@ export default function ResearchPage() {
             </footer>
           </blockquote>
           <p className="mt-8 text-gray-400 leading-relaxed text-center">
-            RYVYNN is not built from a boardroom. It is built from 2,700+ documented hours of
+            NxX is not built from a boardroom. It is built from 2,700+ documented hours of
             sweat equity, shaped by personal survival, and governed by a founding philosophy that
             every generation of struggling people deserves access to the accumulated knowledge of
             everyone who made it through their darkness.
@@ -272,7 +272,7 @@ export default function ResearchPage() {
             ))}
           </div>
           <p className="mt-8 text-center text-sm text-gray-600">
-            RYVYNN is a sub-brand of AONIXX, a DBA of NEXXT GEN INNOVATIONS LLC.
+            NxX is a sub-brand of AONIXX, a DBA of NEXXT GEN INNOVATIONS LLC.
             All intellectual property owned by NEXXT GEN INNOVATIONS LLC.
           </p>
         </div>
@@ -282,11 +282,11 @@ export default function ResearchPage() {
       <section className="border-t border-white/10 bg-black px-6 py-12">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs text-gray-600 leading-relaxed">
-            RYVYNN is not a medical device, licensed therapy service, or clinical treatment
+            NxX is not a medical device, licensed therapy service, or clinical treatment
             platform. It does not diagnose, treat, cure, or prevent any mental health condition.
             If you are experiencing a mental health emergency, call{' '}
             <strong className="text-white">988</strong> (US Suicide & Crisis Lifeline) or your
-            local emergency number immediately. RYVYNN's AI features are supplemental support
+            local emergency number immediately. NxX's AI features are supplemental support
             tools, not replacements for licensed mental health professionals.
           </p>
         </div>

@@ -135,8 +135,8 @@ function DonateBlock() {
         </p>
         <p style={{ fontSize: 13.5, color: 'var(--dim)', lineHeight: 1.65, marginBottom: 18 }}>
           {es
-            ? 'RYVYNN es gratis y anónimo — y siempre lo será. Las donaciones cubren los servidores y mantienen al Guardián despierto para la próxima persona en crisis.'
-            : 'RYVYNN is free and anonymous — and always will be. Donations cover the servers and keep the Guardian awake for the next person in crisis.'}
+            ? 'NxX es gratis y anónimo — y siempre lo será. Las donaciones cubren los servidores y mantienen al Guardián despierto para la próxima persona en crisis.'
+            : 'NxX is free and anonymous — and always will be. Donations cover the servers and keep the Guardian awake for the next person in crisis.'}
         </p>
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>

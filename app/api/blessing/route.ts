@@ -52,7 +52,7 @@ function pickRandom(lang: string) {
 
 async function writeBlessing(apiKey: string, text: string, isES: boolean): Promise<string | null> {
   const prompt =
-    `You are the Dual Flame — a calm, loving presence at RYVYNN, a sanctuary for people in pain.
+    `You are the Dual Flame — a calm, loving presence at NxX, a sanctuary for people in pain.
 Someone just told you what they are carrying. Write them a blessing in response.
 
 RULES:

@@ -31,30 +31,30 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const entry = await getEntry(id);
-  if (!entry) return { title: 'Transformation Not Found | RYVYNN' };
+  if (!entry) return { title: 'Transformation Not Found | NxX' };
 
   const confessionSnip =
     entry.confession.length > 80
       ? entry.confession.slice(0, 80) + '...'
       : entry.confession;
 
-  const description = `"${confessionSnip}" — See the transformation on RYVYNN's anonymous miracle wall.`;
+  const description = `"${confessionSnip}" — See the transformation on NxX's anonymous miracle wall.`;
 
   return {
-    title: 'A Darkness Became Light | RYVYNN',
+    title: 'A Darkness Became Light | NxX',
     description,
     robots: { index: true, follow: true },
     openGraph: {
       type: 'article',
       url: `https://ryvynn.live/wall/${id}`,
-      siteName: 'RYVYNN',
+      siteName: 'NxX',
       title: 'Someone turned their darkness into light',
       description,
-      images: [{ url: '/assets/dual-flame-logo.png', width: 512, height: 512, alt: 'RYVYNN Dual Flame' }],
+      images: [{ url: '/assets/dual-flame-logo.png', width: 512, height: 512, alt: 'NxX Dual Flame' }],
     },
     twitter: {
       card: 'summary',
-      title: 'Someone turned their darkness into light — RYVYNN',
+      title: 'Someone turned their darkness into light — NxX',
       description,
       images: ['/assets/dual-flame-logo.png'],
     },

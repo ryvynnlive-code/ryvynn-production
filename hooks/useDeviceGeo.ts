@@ -24,7 +24,7 @@ function reverseGeocode(lat: number, lon: number): Promise<{ country: string; re
   // Use nominatim — free, no API key, returns country/state only
   return fetch(
     `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&zoom=5&addressdetails=1`,
-    { headers: { 'Accept-Language': 'en', 'User-Agent': 'RYVYNN-Crisis-Support/1.0' } }
+    { headers: { 'Accept-Language': 'en', 'User-Agent': 'NxX-Crisis-Support/1.0' } }
   )
     .then(r => r.json())
     .then(d => ({
@@ -78,7 +78,7 @@ export function useDeviceGeo(): DeviceGeo {
 
 /**
  * Get country-specific crisis resources.
- * Extend this list as RYVYNN expands globally.
+ * Extend this list as NxX expands globally.
  */
 export function getCrisisResourcesByCountry(country: string | null): Array<{
   name: string;

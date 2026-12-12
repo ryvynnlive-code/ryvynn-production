@@ -45,7 +45,7 @@ export function MiracleReveal({ miracle, loading, persona, onSessionClose }: Mir
   if (loading) {
     return (
       <div className="bg-gradient-to-br from-[#00D9FF]/5 to-[#8B5CF6]/5 border border-[#00D9FF]/20 rounded-2xl rounded-tl-sm p-5">
-        <p className="text-[#00D9FF]/60 text-xs mb-2">RYVYNN</p>
+        <p className="text-[#00D9FF]/60 text-xs mb-2">NxX</p>
         <div className="flex gap-1 items-center h-6">
           {[0, 150, 300].map((delay) => (
             <div
@@ -62,7 +62,7 @@ export function MiracleReveal({ miracle, loading, persona, onSessionClose }: Mir
   return (
     <div className="space-y-0">
       <div className="relative bg-gradient-to-br from-[#00D9FF]/8 to-[#8B5CF6]/8 border border-[#00D9FF]/20 rounded-2xl rounded-tl-sm p-5">
-        <p className="text-[#00D9FF]/60 text-xs mb-3">RYVYNN</p>
+        <p className="text-[#00D9FF]/60 text-xs mb-3">NxX</p>
 
         {/* Blurred content */}
         <div
@@ -135,7 +135,7 @@ export function MiracleDemoCarousel() {
 
       {/* Miracle bubble */}
       <div className="mr-auto max-w-sm relative bg-gradient-to-br from-[#00D9FF]/8 to-[#8B5CF6]/8 border border-[#00D9FF]/20 rounded-2xl rounded-tl-sm p-4">
-        <p className="text-[#00D9FF]/60 text-xs mb-3">RYVYNN</p>
+        <p className="text-[#00D9FF]/60 text-xs mb-3">NxX</p>
         <div className={`space-y-2 transition-all duration-700 ${!revealed ? 'blur-sm select-none' : ''}`}>
           {beats.map((beat, i) => (
             <p key={i} className={`text-sm leading-relaxed ${i === 0 ? 'text-gray-300 italic' : i === beats.length - 1 ? 'text-[#00D9FF]' : 'text-white'}`}>

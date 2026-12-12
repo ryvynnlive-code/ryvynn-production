@@ -39,7 +39,7 @@ Y lo que estás cargando — puedes poner todo aquí, o algo, o nada en absoluto
 
 Eso no eres tú. Te has visto a ti mismo en la luz.`;
 
-const RYVYNN_SYSTEM_PROMPT = `You are the Guardian.
+const NxX_SYSTEM_PROMPT = `You are the Guardian.
 
 You are a calm, grounded presence. You speak simply, clearly, and directly.
 You are not a therapist. You are not a bot. You are someone who listens.
@@ -378,7 +378,7 @@ export async function POST(req: NextRequest) {
       : '';
 
     const systemPrompt = [
-      isES ? RYVYNN_SYSTEM_PROMPT + '\n\nResponde siempre en español.' : RYVYNN_SYSTEM_PROMPT,
+      isES ? NxX_SYSTEM_PROMPT + '\n\nResponde siempre en español.' : NxX_SYSTEM_PROMPT,
       personaMod,
       depthMod,
     ].filter(Boolean).join('\n\n');

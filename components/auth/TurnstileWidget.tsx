@@ -69,7 +69,7 @@ export function TurnstileWidget({ onSuccess, onError, onExpire }: TurnstileWidge
     try {
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
-        theme: 'dark', // Matches RYVYNN aesthetic
+        theme: 'dark', // Matches NxX aesthetic
         size: 'invisible', // No user interaction required
         callback: (token: string) => {
           onSuccess(token);

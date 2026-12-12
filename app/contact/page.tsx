@@ -2,8 +2,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact RYVYNN',
-  description: 'Reach out to RYVYNN — anonymous support, partnerships, press, or feedback.',
+  title: 'Contact NxX',
+  description: 'Reach out to NxX — anonymous support, partnerships, press, or feedback.',
 };
 
 export default function ContactPage() {
@@ -16,7 +16,7 @@ export default function ContactPage() {
           <Link href="/">
             <img
               src="/assets/dual-flame-logo.png"
-              alt="RYVYNN"
+              alt="NxX"
               className="w-14 h-14 mx-auto mb-4 drop-shadow-[0_0_20px_rgba(0,217,255,0.5)]"
             />
           </Link>
@@ -80,7 +80,7 @@ export default function ContactPage() {
 
         <div className="mt-8 text-center">
           <Link href="/" className="text-xs text-gray-600 hover:text-gray-400 transition-colors">
-            ← Back to RYVYNN
+            ← Back to NxX
           </Link>
         </div>
 

@@ -160,7 +160,7 @@ export default function ReferralPage() {
           <p className="text-zinc-300 leading-relaxed">
             A portion of every premium upgrade triggered by a referral is
             directed to crisis intervention organizations. When you bring someone
-            to RYVYNN, you're not just helping them — you're helping fund the
+            to NxX, you're not just helping them — you're helping fund the
             entire ecosystem of healing.
           </p>
         </div>

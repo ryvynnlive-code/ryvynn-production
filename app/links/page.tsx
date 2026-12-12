@@ -2,8 +2,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'RYVYNN — Links',
-  description: 'Every RYVYNN link in one place. Privacy-first mental wellness platform.',
+  title: 'NxX — Links',
+  description: 'Every NxX link in one place. Privacy-first mental wellness platform.',
 };
 
 const LINKS_DATA = [
@@ -50,12 +50,12 @@ export default function LinksPage() {
           <Link href="/">
             <img
               src="/assets/dual-flame-logo.png"
-              alt="RYVYNN"
+              alt="NxX"
               className="w-16 h-16 mx-auto mb-4 drop-shadow-[0_0_28px_rgba(0,217,255,0.7)]"
             />
           </Link>
           <h1 className="text-2xl font-bold bg-gradient-to-r from-ryvynn-cyan to-ryvynn-purple bg-clip-text text-transparent">
-            RYVYNN
+            NxX
           </h1>
           <p className="text-gray-500 text-sm mt-1">Privacy-first mental wellness · Free forever for crisis</p>
         </div>
@@ -91,7 +91,7 @@ export default function LinksPage() {
         {/* Footer */}
         <div className="mt-12 text-center">
           <p className="text-gray-700 text-xs">
-            NEXXT GEN INNOVATIONS LLC · RYVYNN · Tucson, AZ
+            NEXXT GEN INNOVATIONS LLC · NxX · Tucson, AZ
           </p>
           <p className="text-gray-700 text-xs mt-1">
             ryvynn.live · hello@ryvynn.live

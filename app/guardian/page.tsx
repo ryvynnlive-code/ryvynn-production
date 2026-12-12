@@ -200,7 +200,7 @@ export default function GuardianPage() {
             <div className="h-[460px] overflow-y-auto p-5 space-y-4">
               {messages.length === 0 && (
                 <div className="text-center text-gray-500 py-12">
-                  <img src="/assets/dual-flame-logo.png" alt="RYVYNN" className="w-14 h-14 object-contain mx-auto mb-4 opacity-40" />
+                  <img src="/assets/dual-flame-logo.png" alt="NxX" className="w-14 h-14 object-contain mx-auto mb-4 opacity-40" />
                   <p className="text-lg">{tf('guardianReady')}</p>
                   <p className="text-sm mt-2">{tf('guardianEmpty')}</p>
                   {voiceMode && <p className="text-sm mt-3 text-ryvynn-purple font-bold animate-pulse">🎤 Voice mode active — tap the mic to speak</p>}
@@ -370,7 +370,7 @@ function ReturnHook({ onDismiss }: { onDismiss: () => void }) {
       // Schedule a gentle reminder via setTimeout (tab must stay open)
       // Real push requires VAPID — this is the no-setup version
       localStorage.setItem('ryvynn-return-reminder', '1');
-      new Notification('RYVYNN', {
+      new Notification('NxX', {
         body: 'Guardian is here whenever you need it. Nothing saved. Always private.',
         icon: '/assets/dual-flame-logo.png',
       });

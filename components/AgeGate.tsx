@@ -106,7 +106,7 @@ export function AgeGate({ onVerified, onSkip, required = false }: AgeGateProps) 
           <div className="text-3xl mb-3">🔥</div>
           <h2 className="text-white font-bold text-lg mb-2">Before you enter</h2>
           <p className="text-gray-400 text-sm mb-6 leading-relaxed">
-            RYVYNN contains raw, unfiltered human pain. Some of it is heavy.
+            NxX contains raw, unfiltered human pain. Some of it is heavy.
             We need to know your age to show you the right version.
           </p>
           

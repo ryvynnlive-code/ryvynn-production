@@ -93,7 +93,7 @@ export function GuardianWrapper({ children, lastInput, onLevelChange }: Guardian
         />
         <img
           src="/assets/dual-flame-logo.png"
-          alt="RYVYNN"
+          alt="NxX"
           className="absolute inset-0 w-full h-full object-contain opacity-60"
           style={{ filter: 'hue-rotate(200deg) brightness(1.4)' }}
         />
@@ -143,7 +143,7 @@ export function GuardianWrapper({ children, lastInput, onLevelChange }: Guardian
           onClick={() => { setLevel('none'); setShowGrounding(false); tracker.reset() }}
           className="text-white/30 text-sm hover:text-white/60 underline underline-offset-4 transition-colors pt-2"
         >
-          I&apos;m safe now — take me back to RYVYNN
+          I&apos;m safe now — take me back to NxX
         </button>
       </div>
 

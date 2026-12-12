@@ -1,5 +1,5 @@
 /**
- * Client-side encryption utilities for RYVYNN
+ * Client-side encryption utilities for NxX
  * AES-256-GCM with PBKDF2 key derivation
  */
 

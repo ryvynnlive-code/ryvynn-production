@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
 <div style="max-width:560px;margin:0 auto;padding:48px 24px;">
   <div style="text-align:center;margin-bottom:36px;">
     <div style="font-size:42px;margin-bottom:12px;">🔥</div>
-    <h1 style="color:#00D9FF;font-size:22px;font-weight:700;letter-spacing:3px;margin:0;">RYVYNN</h1>
+    <h1 style="color:#00D9FF;font-size:22px;font-weight:700;letter-spacing:3px;margin:0;">NxX</h1>
     <p style="color:#636e84;font-size:11px;letter-spacing:2px;margin:8px 0 0;">FROM OUR DARKEST HOURS TO OUR BRIGHTEST DAYS</p>
   </div>
   <div style="background:rgba(0,201,232,.04);border:1px solid rgba(0,201,232,.15);border-radius:16px;padding:32px;margin-bottom:24px;">
@@ -64,9 +64,9 @@ export async function POST(req: NextRequest) {
 </body></html>`;
 
       await resend.emails.send({
-        from: 'RYVYNN <noreply@ryvynn.live>',
+        from: 'NxX <noreply@ryvynn.live>',
         to: email,
-        subject: "You're on the founding member list — RYVYNN",
+        subject: "You're on the founding member list — NxX",
         html,
       });
     }

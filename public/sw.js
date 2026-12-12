@@ -1,4 +1,4 @@
-// RYVYNN Service Worker — Push Notifications + Offline Shell
+// NxX Service Worker — Push Notifications + Offline Shell
 const CACHE = 'ryvynn-v1';
 
 self.addEventListener('install', (e) => {
@@ -14,7 +14,7 @@ self.addEventListener('activate', () => self.clients.claim());
 
 self.addEventListener('push', (e) => {
   const data = e.data?.json() || {};
-  const title = data.title || '🔥 RYVYNN';
+  const title = data.title || '🔥 NxX';
   const body = data.body || 'Something real just happened on the Wall.';
   e.waitUntil(
     self.registration.showNotification(title, {

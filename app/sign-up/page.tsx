@@ -70,7 +70,7 @@ export default function SignUpPage() {
           <Link href="/">
             <img
               src="/assets/dual-flame-logo.png"
-              alt="RYVYNN"
+              alt="NxX"
               className="w-14 h-14 mx-auto mb-4 drop-shadow-[0_0_20px_rgba(0,217,255,0.5)]"
             />
           </Link>
@@ -204,7 +204,7 @@ export default function SignUpPage() {
         {/* Soft support */}
         <div className="mt-8 text-center">
           <p className="text-gray-600 text-xs">
-            {es ? 'RYVYNN es gratis.' : 'RYVYNN is free.'}{' '}
+            {es ? 'NxX es gratis.' : 'NxX is free.'}{' '}
             <Link href="/pricing" className="text-gray-500 hover:text-white transition-colors underline underline-offset-2">
               {es ? 'Apoya la misión' : 'Support the mission'}
             </Link>

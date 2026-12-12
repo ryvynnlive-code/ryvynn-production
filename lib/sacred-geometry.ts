@@ -1,5 +1,5 @@
 /**
- * RYVYNN SACRED GEOMETRY
+ * NxX SACRED GEOMETRY
  * 
  * Using Golden Ratio (φ = 1.618) and Dual Flame symbolism
  * for spacing, sizing, and visual harmony.

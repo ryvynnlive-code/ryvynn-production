@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Compliance & Legal Standing | RYVYNN',
+  title: 'Compliance & Legal Standing | NxX',
   description:
-    'RYVYNN legal and regulatory assessment. Zero-surveillance architecture, HIPAA analysis, FTC alignment, state AI disclosure compliance, and data privacy standing as of April 2026.',
+    'NxX legal and regulatory assessment. Zero-surveillance architecture, HIPAA analysis, FTC alignment, state AI disclosure compliance, and data privacy standing as of April 2026.',
   openGraph: {
-    title: 'RYVYNN — Compliance & Legal Standing',
+    title: 'NxX — Compliance & Legal Standing',
     description:
       'Zero-retention architecture. No PHI generated. No accounts. No tracking. Privacy-first by design.',
     url: 'https://ryvynn.live/compliance',
@@ -54,7 +54,7 @@ const riskItems = [
     area: 'Trademark / IP',
     status: 'IN PROGRESS',
     color: 'blue',
-    detail: 'USPTO filing active. All IP held by NEXXT GEN INNOVATIONS LLC. DBAs: AONIXX · RYVYNN.',
+    detail: 'USPTO filing active. All IP held by NEXXT GEN INNOVATIONS LLC. DBAs: AONIXX · NxX.',
   },
   {
     area: 'Privacy Policy / ToS',
@@ -70,7 +70,7 @@ const actions = [
     priority: 'CRITICAL',
     title: 'AI Disclosure at Chat Entry',
     body:
-      'Add a one-line notice immediately before or at Guardian chat open: "RYVYNN is an AI companion — not a human therapist or licensed provider." California SB 942, New York AI transparency guidance, and FTC deceptive-practices doctrine all require this. It takes 15 minutes to ship. Every day without it is live exposure.',
+      'Add a one-line notice immediately before or at Guardian chat open: "NxX is an AI companion — not a human therapist or licensed provider." California SB 942, New York AI transparency guidance, and FTC deceptive-practices doctrine all require this. It takes 15 minutes to ship. Every day without it is live exposure.',
   },
   {
     num: '02',
@@ -91,7 +91,7 @@ const actions = [
     priority: 'HIGH',
     title: 'Crisis Protocol Documentation',
     body:
-      'RYVYNN\'s C-SSRS-aligned Guardian detection is a legal and ethical asset. Document it formally: what signals trigger escalation, what the AI says, what human resource (988) is surfaced, and how this is tested. This record supports both regulatory inquiries and future grant/contract applications (SAMHSA, VA, HHS). Keep it current with every Guardian model update.',
+      'NxX\'s C-SSRS-aligned Guardian detection is a legal and ethical asset. Document it formally: what signals trigger escalation, what the AI says, what human resource (988) is surfaced, and how this is tested. This record supports both regulatory inquiries and future grant/contract applications (SAMHSA, VA, HHS). Keep it current with every Guardian model update.',
   },
   {
     num: '05',
@@ -105,7 +105,7 @@ const actions = [
     priority: 'MEDIUM',
     title: 'IP Ownership Clarity — Foundation Licensing',
     body:
-      'All intellectual property — code, brand, product, and content — is owned by NEXXT GEN INNOVATIONS LLC. The company operates under two registered DBAs: AONIXX (umbrella brand) and RYVYNN (consumer-facing brand). Both are styled in all capitals. Correct legal attribution: NEXXT GEN INNOVATIONS LLC, operating as AONIXX and RYVYNN. The RYVYNN Foundation, when formed, must license from the LLC — not hold or co-own IP. This protects equity value and government contract eligibility.',
+      'All intellectual property — code, brand, product, and content — is owned by NEXXT GEN INNOVATIONS LLC. The company operates under two registered DBAs: AONIXX (umbrella brand) and NxX (consumer-facing brand). Both are styled in all capitals. Correct legal attribution: NEXXT GEN INNOVATIONS LLC, operating as AONIXX and NxX. The NxX Foundation, when formed, must license from the LLC — not hold or co-own IP. This protects equity value and government contract eligibility.',
   },
   {
     num: '07',
@@ -168,7 +168,7 @@ export default function CompliancePage() {
             Compliance &amp; Legal Standing
           </h1>
           <p className="text-gray-400 font-mono text-sm">
-            NEXXT GEN INNOVATIONS LLC · DBA AONIXX · Product: RYVYNN · April 2026
+            NEXXT GEN INNOVATIONS LLC · DBA AONIXX · Product: NxX · April 2026
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-8 pt-8 border-t border-white/5">
             {[
@@ -219,10 +219,10 @@ export default function CompliancePage() {
           </div>
           <div className="space-y-4 text-[15px] text-gray-300 leading-relaxed">
             <p>
-              HIPAA governs <strong className="text-white">covered entities</strong> — healthcare providers, health plans, and their business associates — that handle Protected Health Information (PHI). RYVYNN is none of these. It is a general-purpose anonymous emotional support tool, not a clinical provider.
+              HIPAA governs <strong className="text-white">covered entities</strong> — healthcare providers, health plans, and their business associates — that handle Protected Health Information (PHI). NxX is none of these. It is a general-purpose anonymous emotional support tool, not a clinical provider.
             </p>
             <p>
-              Because RYVYNN claims and enforces zero data retention, no conversation content is stored, transmitted on behalf of a covered entity, or linked to an identifiable individual. Without stored data, there is no PHI. Without PHI, HIPAA does not apply.
+              Because NxX claims and enforces zero data retention, no conversation content is stored, transmitted on behalf of a covered entity, or linked to an identifiable individual. Without stored data, there is no PHI. Without PHI, HIPAA does not apply.
             </p>
             <div className="bg-emerald-400/5 border border-emerald-400/20 rounded-lg p-4 text-sm text-gray-300">
               <div className="text-emerald-400 text-[10px] font-mono tracking-widest uppercase mb-2">Verdict</div>
@@ -240,7 +240,7 @@ export default function CompliancePage() {
           </div>
           <div className="space-y-4 text-[15px] text-gray-300 leading-relaxed">
             <p>
-              The Federal Trade Commission enforces Section 5 of the FTC Act against unfair or deceptive acts. RYVYNN makes prominent, specific public claims: <em className="text-white">"Nothing saved. Gone when you leave."</em> These statements are not aspirational — they are material representations that must be technically true at every layer of the stack.
+              The Federal Trade Commission enforces Section 5 of the FTC Act against unfair or deceptive acts. NxX makes prominent, specific public claims: <em className="text-white">"Nothing saved. Gone when you leave."</em> These statements are not aspirational — they are material representations that must be technically true at every layer of the stack.
             </p>
             <p>
               The FTC's 2023–2026 enforcement posture on AI products has focused specifically on gaps between public privacy claims and actual backend behavior. Enforcement actions have been issued for server logs, third-party SDKs, and analytics tools that silently retained data operators believed was discarded.
@@ -271,7 +271,7 @@ export default function CompliancePage() {
             </p>
             <div className="bg-red-400/5 border border-red-400/20 rounded-lg p-4 text-sm text-gray-300">
               <div className="text-red-400 text-[10px] font-mono tracking-widest uppercase mb-2">Fix Now — 15 Minutes</div>
-              Add a single visible line at Guardian chat entry: <em className="text-white">"RYVYNN is an AI companion — not a human therapist or licensed mental health provider."</em> This one change satisfies the primary disclosure requirement across all current state statutes. Do not delay this.
+              Add a single visible line at Guardian chat entry: <em className="text-white">"NxX is an AI companion — not a human therapist or licensed mental health provider."</em> This one change satisfies the primary disclosure requirement across all current state statutes. Do not delay this.
             </div>
             <p className="text-sm text-gray-500">
               Note: State AI legislation is moving rapidly. The statutes referenced here reflect Q1 2026 status. Engage qualified counsel for quarterly verification — particularly for any features involving minors, clinical language, or expanded data handling.
@@ -288,7 +288,7 @@ export default function CompliancePage() {
           </div>
           <div className="space-y-4 text-[15px] text-gray-300 leading-relaxed">
             <p>
-              The Children's Online Privacy Protection Act (COPPA) applies to operators of websites or online services directed at children under 13, or who have actual knowledge they are collecting data from users under 13. RYVYNN does not actively collect data — which dramatically lowers COPPA exposure.
+              The Children's Online Privacy Protection Act (COPPA) applies to operators of websites or online services directed at children under 13, or who have actual knowledge they are collecting data from users under 13. NxX does not actively collect data — which dramatically lowers COPPA exposure.
             </p>
             <p>
               However: <strong className="text-white">the age gate was removed from the current build.</strong> Anonymous access is open to all users without age verification. A minor in emotional crisis can reach the Guardian with no friction — which is compassionate by design but creates a documented COPPA-adjacent risk vector if any data collection ever occurs (even temporarily, even via third-party SDK).
@@ -329,10 +329,10 @@ export default function CompliancePage() {
           </div>
           <div className="space-y-4 text-[15px] text-gray-300 leading-relaxed">
             <p>
-              No federal license is required for non-clinical AI emotional support tools. RYVYNN does not diagnose, prescribe, treat, or bill for clinical services. Its legal classification is as a general consumer wellness application — the same category as journaling apps, meditation tools, or anonymous peer support platforms.
+              No federal license is required for non-clinical AI emotional support tools. NxX does not diagnose, prescribe, treat, or bill for clinical services. Its legal classification is as a general consumer wellness application — the same category as journaling apps, meditation tools, or anonymous peer support platforms.
             </p>
             <p>
-              RYVYNN's C-SSRS-aligned Guardian crisis detection — routing users to 988 Suicide &amp; Crisis Lifeline when escalation thresholds are met — is best practice and a significant legal asset. This feature must be maintained, documented, and tested with every Guardian model update. It is both a mission obligation and a regulatory shield.
+              NxX's C-SSRS-aligned Guardian crisis detection — routing users to 988 Suicide &amp; Crisis Lifeline when escalation thresholds are met — is best practice and a significant legal asset. This feature must be maintained, documented, and tested with every Guardian model update. It is both a mission obligation and a regulatory shield.
             </p>
             <div className="bg-yellow-400/5 border border-yellow-400/20 rounded-lg p-4 text-sm text-gray-300">
               <div className="text-yellow-400 text-[10px] font-mono tracking-widest uppercase mb-2">Standing Requirement</div>
@@ -350,13 +350,13 @@ export default function CompliancePage() {
           </div>
           <div className="space-y-4 text-[15px] text-gray-300 leading-relaxed">
             <p>
-              <strong className="text-white">Legal Structure:</strong> All intellectual property — code, brand, product, content — is owned by <strong className="text-white">NEXXT GEN INNOVATIONS LLC</strong>. The company operates under two registered DBAs: <strong className="text-white">AONIXX</strong> (umbrella brand) and <strong className="text-white">RYVYNN</strong> (consumer-facing brand). Both are styled in all capitals. Correct legal attribution: <em className="text-white">NEXXT GEN INNOVATIONS LLC, operating as AONIXX and RYVYNN.</em> The RYVYNN Foundation, when formed, must license IP from the LLC — not hold or co-own it.
+              <strong className="text-white">Legal Structure:</strong> All intellectual property — code, brand, product, content — is owned by <strong className="text-white">NEXXT GEN INNOVATIONS LLC</strong>. The company operates under two registered DBAs: <strong className="text-white">AONIXX</strong> (umbrella brand) and <strong className="text-white">NxX</strong> (consumer-facing brand). Both are styled in all capitals. Correct legal attribution: <em className="text-white">NEXXT GEN INNOVATIONS LLC, operating as AONIXX and NxX.</em> The NxX Foundation, when formed, must license IP from the LLC — not hold or co-own it.
             </p>
             <p>
               <strong className="text-white">Federal Registration:</strong> SAM.gov active. CAGE Code 0YQ06. DUNS and EIN confirmed. NAICS 621420 enables direct bidding on SAMHSA, VA, HHS, and DoD mental health contracts — a material revenue pathway that depends on the LLC remaining the sole contracting entity.
             </p>
             <p>
-              <strong className="text-white">Trademark:</strong> USPTO filing for RYVYNN is active. Trademark priority order: RYVYNN first, AONIXX second. The RYVYNN Foundation, when formed, must license from the LLC under a documented IP licensing agreement — it must not hold, co-own, or claim any ownership of the core IP.
+              <strong className="text-white">Trademark:</strong> USPTO filing for NxX is active. Trademark priority order: NxX first, AONIXX second. The NxX Foundation, when formed, must license from the LLC under a documented IP licensing agreement — it must not hold, co-own, or claim any ownership of the core IP.
             </p>
             <p>
               <strong className="text-white">Do not convert to a corporation</strong> until VC or equity fundraising is active and legal counsel has reviewed the full conversion implications. The LLC structure is correct for the current stage.
@@ -415,7 +415,7 @@ export default function CompliancePage() {
             <div className="text-[10px] font-mono tracking-widest uppercase text-[#00D9FF] mb-3">Overall Standing</div>
             <h2 className="text-xl font-bold text-white mb-4">Legal Position: Strong by Design</h2>
             <p className="text-[15px] text-gray-300 leading-relaxed mb-4">
-              The zero-retention, no-account, no-tracking architecture places RYVYNN in the lowest-risk tier for a consumer mental wellness product. HIPAA does not apply. CCPA obligations are minimal. Data breach liability is near-zero because there is no stored data to breach.
+              The zero-retention, no-account, no-tracking architecture places NxX in the lowest-risk tier for a consumer mental wellness product. HIPAA does not apply. CCPA obligations are minimal. Data breach liability is near-zero because there is no stored data to breach.
             </p>
             <p className="text-[15px] text-gray-300 leading-relaxed mb-4">
               The two open critical items — AI disclosure at chat entry, and COPPA language in ToS — are both fixable in under an hour of engineering time. They are not complex legal problems. They are copy changes and ToS clauses.
@@ -429,7 +429,7 @@ export default function CompliancePage() {
         {/* Disclaimer */}
         <section className="border-t border-white/5 pt-8">
           <p className="text-xs text-gray-600 leading-relaxed">
-            This assessment is a CFO-level strategic compliance review based on publicly available regulatory information and the disclosed technical architecture of RYVYNN as of April 2026. It does not constitute formal legal advice and does not create an attorney-client relationship. Operational compliance is determined by actual backend implementation, not claims alone. For jurisdiction-specific legal guidance — particularly regarding state AI companion statutes and COPPA — engage qualified counsel licensed in the relevant jurisdictions. This document should be reviewed and updated any time the product architecture, data handling practices, or applicable laws materially change.
+            This assessment is a CFO-level strategic compliance review based on publicly available regulatory information and the disclosed technical architecture of NxX as of April 2026. It does not constitute formal legal advice and does not create an attorney-client relationship. Operational compliance is determined by actual backend implementation, not claims alone. For jurisdiction-specific legal guidance — particularly regarding state AI companion statutes and COPPA — engage qualified counsel licensed in the relevant jurisdictions. This document should be reviewed and updated any time the product architecture, data handling practices, or applicable laws materially change.
           </p>
         </section>
 

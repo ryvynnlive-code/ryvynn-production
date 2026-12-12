@@ -55,7 +55,7 @@ export default function SafetyPage() {
             Safety & Trust
           </h1>
           <p className="text-xl text-zinc-300 leading-relaxed">
-            RYVYNN was built for the 73% of people who avoid therapy because of
+            NxX was built for the 73% of people who avoid therapy because of
             stigma, cost, and the fear that their darkest thoughts will be used
             against them. Your privacy is not a feature — it is the foundation.
           </p>

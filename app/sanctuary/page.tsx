@@ -3,9 +3,9 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 
 /* ============================================================
-   RYVYNN SANCTUARY — /sanctuary
+   NxX SANCTUARY — /sanctuary
    Pure anonymous space. No accounts. No tracking. No history.
-   Adapted from RyvynnApp.jsx v3.0 → Next.js production.
+   Adapted from NxXApp.jsx v3.0 → Next.js production.
 
    Wire-ups added:
    - Supabase Realtime presence (real anonymous count)
@@ -290,7 +290,7 @@ function UnderageRedirect({ onBack }: { onBack: () => void }) {
       </h2>
       <p style={{ color:'#cbd5e1', maxWidth:480, lineHeight:1.8, marginBottom:24,
                   fontFamily:"'Lora', Georgia, serif", fontSize:16 }}>
-        Ryvynn was built for people 14 and up. That isn't a rule meant to hurt you — it's because the things people write here can be heavy, and we want to make sure the right kind of help reaches you.
+        NxX was built for people 14 and up. That isn't a rule meant to hurt you — it's because the things people write here can be heavy, and we want to make sure the right kind of help reaches you.
       </p>
       <div style={{ background:'rgba(0,217,255,0.06)', border:'1px solid rgba(0,217,255,0.2)',
                     borderRadius:12, padding:'20px 24px', maxWidth:480, textAlign:'left', marginBottom:32 }}>
@@ -341,7 +341,7 @@ function SanctuaryNav({ presence, bookmarkCount, onShowBookmarks }: {
       <a href="/" style={{ display:'flex', alignItems:'center', gap:10, textDecoration:'none' }}>
         <FlameIcon size={22} />
         <span style={{ fontFamily:"'Cinzel', serif", fontSize:14, letterSpacing:'0.14em',
-                       color:'#e2e8f0', fontWeight:600 }}>RYVYNN</span>
+                       color:'#e2e8f0', fontWeight:600 }}>NxX</span>
       </a>
       <div style={{ display:'flex', alignItems:'center', gap:16 }}>
         {bookmarkCount > 0 && (
@@ -1014,7 +1014,7 @@ function Guardian() {
           This is not a replacement for help.
         </h2>
         <p style={{ color:'#94a3b8', lineHeight:1.8, marginBottom:24, fontFamily:"'Lora', Georgia, serif" }}>
-          Ryvynn is not a therapist, doctor, or emergency service. If you or someone else is in immediate danger, contact emergency services or a crisis line. <strong style={{ color:'#e2e8f0' }}>Call or text 988.</strong>
+          NxX is not a therapist, doctor, or emergency service. If you or someone else is in immediate danger, contact emergency services or a crisis line. <strong style={{ color:'#e2e8f0' }}>Call or text 988.</strong>
         </p>
         <p style={{ color:'#94a3b8', lineHeight:1.8, marginBottom:40, fontFamily:"'Lora', Georgia, serif" }}>
           The system watches for crisis language and changes how it responds. Safety always wins over style.
@@ -1047,7 +1047,7 @@ function SanctuaryFooter() {
                      borderTop:'1px solid rgba(255,255,255,0.05)' }}>
       <div style={{ marginBottom:16 }}><FlameIcon size={32} /></div>
       <p style={{ fontFamily:"'Cinzel', serif", fontSize:14, color:'#e2e8f0',
-                  letterSpacing:'0.15em', marginBottom:8 }}>RYVYNN.LIVE</p>
+                  letterSpacing:'0.15em', marginBottom:8 }}>NxX.LIVE</p>
       <p style={{ fontSize:13, color:'#475569', marginBottom:6, fontFamily:"'Lora', Georgia, serif" }}>Free at the core.</p>
       <p style={{ fontSize:12, color:'#334155', fontFamily:"'Lora', Georgia, serif" }}>
         Anonymous support for the moments people usually face alone.
@@ -1055,7 +1055,7 @@ function SanctuaryFooter() {
       <div style={{ marginTop:32, paddingTop:24, borderTop:'1px solid rgba(255,255,255,0.04)' }}>
         <p style={{ fontSize:11, color:'#334155', letterSpacing:'0.05em',
                     fontFamily:"'Lora', Georgia, serif" }}>
-          NEXXT GEN INNOVATIONS LLC · Operating as AONIXX and RYVYNN · Tucson, AZ
+          NEXXT GEN INNOVATIONS LLC · Operating as AONIXX and NxX · Tucson, AZ
         </p>
       </div>
     </footer>

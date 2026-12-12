@@ -160,7 +160,7 @@ export default function CrisisPage() {
           </div>
         </div>
 
-        {/* RYVYNN Guardian option — stay here, not ready to call */}
+        {/* NxX Guardian option — stay here, not ready to call */}
         <div className="bg-ryvynn-purple/10 border border-ryvynn-purple/30 rounded-lg p-6 mb-8">
           <h3 className="font-bold text-ryvynn-purple mb-2">Not ready to call or text?</h3>
           <p className="text-sm text-gray-400 mb-4">

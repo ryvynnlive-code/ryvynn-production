@@ -69,7 +69,7 @@ export default function PromoPage() {
       `}</style>
 
       <div style={{ maxWidth: 520, margin: '0 auto', textAlign: 'center' }}>
-        <Image src="/assets/dual-flame-logo.png" alt="RYVYNN" width={52} height={52}
+        <Image src="/assets/dual-flame-logo.png" alt="NxX" width={52} height={52}
           style={{ objectFit: 'contain', filter: 'drop-shadow(0 0 16px rgba(0,201,232,.4))', marginBottom: 28 }} />
 
         <h1 className="lora" style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 400,
@@ -89,7 +89,7 @@ export default function PromoPage() {
         )}
 
         <p style={{ fontSize: 15, color: 'var(--dim)', lineHeight: 1.8, marginBottom: 12 }}>
-          RYVYNN is a private AI companion for the moments you can&apos;t say
+          NxX is a private AI companion for the moments you can&apos;t say
           it out loud to anyone else. No account required. Nothing stored.
           Gone when you leave.
         </p>
