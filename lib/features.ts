@@ -66,6 +66,15 @@ export const NXX_FEATURES = {
     storage: 'ciphertext-only',
     alwaysFree: true,
   },
+
+  // Community Connection Space
+  communityConnect: {
+    purpose: 'address-loneliness',
+    storage: 'ephemeral-anonymous',
+    expiryMinutes: 45,
+    requiresAuthToPost: true,
+    alwaysFree: true,
+  },
   
   // Privacy Architecture
   privacy: {
