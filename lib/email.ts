@@ -2,7 +2,7 @@ import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const FROM = 'RYVYNN <noreply@ryvynn.live>';
+const FROM = 'NxX <noreply@ryvynn.live>';
 
 // Tier → token amounts
 export const TIER_TOKENS: Record<string, number> = {
@@ -31,7 +31,7 @@ export const TIER_PRICES: Record<string, string> = {
   lifetime: '$369.36 one-time',
 };
 
-// ─── Purchase Receipt Email ────────────────────────────────────────────────────
+// ─── Purchase Receipt Email ───────────────────────────────────────────────────────
 export async function sendPurchaseReceiptEmail({
   to,
   tier,
@@ -55,7 +55,7 @@ export async function sendPurchaseReceiptEmail({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RYVYNN Purchase Receipt</title>
+  <title>NxX Purchase Receipt</title>
 </head>
 <body style="margin:0;padding:0;background:#000000;font-family:'Courier New',monospace;">
   <div style="max-width:600px;margin:0 auto;padding:40px 20px;">
@@ -64,7 +64,7 @@ export async function sendPurchaseReceiptEmail({
     <div style="text-align:center;margin-bottom:32px;">
       <div style="font-size:48px;margin-bottom:12px;">🔥</div>
       <h1 style="color:#00D9FF;font-size:28px;font-weight:900;letter-spacing:4px;margin:0;">
-        RYVYNN
+        NxX
       </h1>
       <p style="color:#475569;font-size:11px;letter-spacing:3px;margin:8px 0 0;">
         FROM OUR DARKEST HOURS TO OUR BRIGHTEST DAYS
@@ -138,7 +138,7 @@ export async function sendPurchaseReceiptEmail({
     <!-- Footer -->
     <div style="text-align:center;border-top:1px solid #1E293B;padding-top:24px;">
       <p style="color:#334155;font-size:10px;letter-spacing:1px;margin:0 0 8px;">
-        AONIXX, a DBA of NEXXT GEN INNOVATIONS LLC · Tucson, AZ
+        NEXXT GEN INNOVATIONS LLC, operating as AONIXX and NxX · Tucson, AZ
       </p>
       <p style="color:#1E293B;font-size:10px;margin:0;">
         Questions? <a href="mailto:ryvynn.live@gmail.com" style="color:#334155;">ryvynn.live@gmail.com</a>
@@ -153,7 +153,7 @@ export async function sendPurchaseReceiptEmail({
     const { data, error } = await resend.emails.send({
       from: FROM,
       to,
-      subject: `🔥 Receipt: ${tierName} — RYVYNN`,
+      subject: `🔥 Receipt: ${tierName} — NxX`,
       html,
     });
 
@@ -169,7 +169,7 @@ export async function sendPurchaseReceiptEmail({
   }
 }
 
-// ─── Welcome Email (sent after email confirmation) ─────────────────────────
+// ─── Welcome Email (sent after email confirmation) ───────────────────────────
 export async function sendWelcomeEmail({ to }: { to: string }) {
   const html = `
 <!DOCTYPE html>
@@ -180,7 +180,7 @@ export async function sendWelcomeEmail({ to }: { to: string }) {
     <div style="text-align:center;margin-bottom:32px;">
       <div style="font-size:64px;margin-bottom:12px;">🔥</div>
       <h1 style="color:#00D9FF;font-size:28px;font-weight:900;letter-spacing:4px;margin:0;">FLAME IGNITED</h1>
-      <p style="color:#475569;font-size:11px;letter-spacing:3px;margin:8px 0 0;">WELCOME TO RYVYNN</p>
+      <p style="color:#475569;font-size:11px;letter-spacing:3px;margin:8px 0 0;">WELCOME TO NxX</p>
     </div>
 
     <div style="background:#0A0F1E;border:1px solid #1E3A5F;border-radius:12px;padding:32px;margin-bottom:24px;">
@@ -205,7 +205,7 @@ export async function sendWelcomeEmail({ to }: { to: string }) {
 
     <div style="text-align:center;border-top:1px solid #1E293B;padding-top:24px;">
       <p style="color:#334155;font-size:10px;letter-spacing:1px;margin:0;">
-        AONIXX, a DBA of NEXXT GEN INNOVATIONS LLC · Tucson, AZ
+        NEXXT GEN INNOVATIONS LLC, operating as AONIXX and NxX · Tucson, AZ
       </p>
     </div>
   </div>
@@ -216,7 +216,7 @@ export async function sendWelcomeEmail({ to }: { to: string }) {
     const { data, error } = await resend.emails.send({
       from: FROM,
       to,
-      subject: '🔥 Your Flame is Lit — Welcome to RYVYNN',
+      subject: '🔥 Your Flame is Lit — Welcome to NxX',
       html,
     });
 
