@@ -23,7 +23,7 @@ interface TokenData {
 
 export default function DashboardPage() {
   const { tf } = useI18n();
-  const { user, loading: authLoading } = useAuth();
+  const { user, session, loading: authLoading } = useAuth();
   const router = useRouter();
   const [tokenData, setTokenData] = useState<TokenData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -41,7 +41,11 @@ export default function DashboardPage() {
 
     const loadTokenData = async () => {
       try {
-        const response = await fetch(`/api/tokens?userId=${user.id}`);
+        const token = session?.access_token;
+        if (!token) throw new Error('No session');
+        const response = await fetch('/api/tokens', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
         if (!response.ok) throw new Error('Failed to load tokens');
         const data = await response.json();
         setTokenData(data);
@@ -53,17 +57,22 @@ export default function DashboardPage() {
     };
 
     loadTokenData();
-  }, [user]);
+  }, [user, session]);
 
   const handleCheckIn = async () => {
     if (!user || checkingIn) return;
     setCheckingIn(true);
 
     try {
+      const token = session?.access_token;
+      if (!token) throw new Error('No session');
       const response = await fetch('/api/tokens', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id }),
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({}),
       });
 
       if (!response.ok) throw new Error('Check-in failed');

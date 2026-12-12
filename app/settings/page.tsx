@@ -42,17 +42,19 @@ function Row({ label, desc, children }: { label: string; desc: string; children:
 export default function SettingsPage() {
   const { persona, setPersona, emotionalDepth, setEmotionalDepth,
           darkMode, setDarkMode, ratedMode, setRatedMode } = usePersona();
-  const { user } = useAuth();
+  const { user, session } = useAuth();
   const { t, tp, tf, language, setLanguage } = useI18n();
   const [profile, setProfile] = useState<ProfileData | null>(null);
 
   useEffect(() => {
     if (!user) return;
-    fetch(`/api/tokens?userId=${user.id}`)
+    fetch('/api/tokens', {
+      headers: { Authorization: `Bearer ${session?.access_token || ''}` },
+    })
       .then(r => r.json())
       .then(d => setProfile({ streak_days: d.streak ?? 0, soul_tokens: d.balance ?? 0 }))
       .catch(() => {});
-  }, [user]);
+  }, [user, session]);
 
   const PERSONAS: { id: Persona; icon: string; label: string; desc: string }[] = [
     { id: 'neutral',   icon: '◎', label: tp('neutral'),   desc: tp('neutralDesc') },

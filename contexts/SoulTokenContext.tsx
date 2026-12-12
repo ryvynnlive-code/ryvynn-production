@@ -40,7 +40,7 @@ const DEFAULT_STATE: SoulTokenState = {
 };
 
 export function SoulTokenProvider({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
+  const { user, session } = useAuth();
   const [tokens, setTokens] = useState<SoulTokenState>(DEFAULT_STATE);
   const [transactions, setTransactions] = useState<TokenTransaction[]>([]);
   const [loading, setLoading] = useState(false);
@@ -54,7 +54,11 @@ export function SoulTokenProvider({ children }: { children: ReactNode }) {
 
     setLoading(true);
     try {
-      const res = await fetch(`/api/tokens?userId=${user.id}`);
+      const token = session?.access_token;
+      if (!token) throw new Error('No session');
+      const res = await fetch('/api/tokens', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       if (!res.ok) throw new Error('Token fetch failed');
       const data = await res.json();
 
@@ -71,7 +75,7 @@ export function SoulTokenProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false);
     }
-  }, [user]);
+  }, [user, session]);
 
   useEffect(() => {
     fetchTokenData();
@@ -80,10 +84,15 @@ export function SoulTokenProvider({ children }: { children: ReactNode }) {
   const checkDailyLogin = async () => {
     if (!user) return;
     try {
+      const token = session?.access_token;
+      if (!token) throw new Error('No session');
       const res = await fetch('/api/tokens', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id }),
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({}),
       });
       if (!res.ok) throw new Error('Check-in failed');
       const data = await res.json();

@@ -1,31 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthenticatedUser } from '@/lib/auth-server';
 
-const supabaseUrl = 'https://iofkxyljwemnnbwzcrke.supabase.co';
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://iofkxyljwemnnbwzcrke.supabase.co';
 
 function getSupabase() {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key) throw new Error('SUPABASE_SERVICE_ROLE_KEY not set');
-  return createClient(supabaseUrl, key);
+  return createClient(supabaseUrl, key, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
 }
 
-// GET — token balance + streak + recent transactions
+// GET — token balance + streak + recent transactions (verified session only)
 export async function GET(req: NextRequest) {
   try {
-    const { searchParams } = new URL(req.url);
-    const userId = searchParams.get('userId');
-    if (!userId) return NextResponse.json({ error: 'userId required' }, { status: 400 });
+    const user = await getAuthenticatedUser(req);
+    if (!user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    // Ignore any client-supplied userId
 
     const supabase = getSupabase();
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
       .select('soul_tokens, streak_days, last_checkin')
-      .eq('id', userId)
+      .eq('id', user.id)
       .single();
 
     if (profileError) {
-      // Profile not found — return defaults (signup flow guarantees profile exists for real users)
       if (profileError.code === 'PGRST116') {
         return NextResponse.json({
           balance: 10,
@@ -40,7 +44,7 @@ export async function GET(req: NextRequest) {
     const { data: transactions, error: txError } = await supabase
       .from('token_transactions')
       .select('*')
-      .eq('user_id', userId)
+      .eq('user_id', user.id)
       .order('created_at', { ascending: false })
       .limit(20);
 
@@ -58,38 +62,42 @@ export async function GET(req: NextRequest) {
   }
 }
 
-// POST — daily check-in
+// POST — daily check-in (verified session only)
 export async function POST(req: NextRequest) {
   try {
-    const { userId } = await req.json();
-    if (!userId) return NextResponse.json({ error: 'userId required' }, { status: 400 });
+    const user = await getAuthenticatedUser(req);
+    if (!user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    // Ignore any client-supplied userId
 
     const supabase = getSupabase();
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
       .select('*')
-      .eq('id', userId)
+      .eq('id', user.id)
       .single();
 
     if (profileError) {
-      // Profile not found — return defaults (signup flow guarantees profile exists for real users)
       if (profileError.code === 'PGRST116') {
         return NextResponse.json({
           balance: 10,
           streak: 0,
           lastCheckIn: new Date().toISOString(),
           transactions: [],
+          tokensEarned: 0,
+          message: 'Profile not found',
         });
       }
       throw profileError;
     }
 
     const now = new Date();
-    const lastCheckin = new Date(profile.last_checkin);
-    const hoursSince = (now.getTime() - lastCheckin.getTime()) / (1000 * 60 * 60);
+    const lastCheckIn = profile.last_checkin ? new Date(profile.last_checkin) : null;
+    const hoursSince = lastCheckIn ? (now.getTime() - lastCheckIn.getTime()) / (1000 * 60 * 60) : 999;
 
-    let newStreak = profile.streak_days;
+    let newStreak = profile.streak_days || 0;
     let bonusTokens = 0;
     let message = '';
     let txType = 'daily_checkin';
@@ -97,7 +105,7 @@ export async function POST(req: NextRequest) {
     if (hoursSince < 24) {
       message = `Check back in ${Math.ceil(24 - hoursSince)}h for daily bonus`;
     } else if (hoursSince < 48) {
-      newStreak = profile.streak_days + 1;
+      newStreak = (profile.streak_days || 0) + 1;
       bonusTokens = 1;
       txType = 'daily_checkin';
 
@@ -123,7 +131,7 @@ export async function POST(req: NextRequest) {
       message = 'Streak reset. Starting fresh! +1 token';
     }
 
-    const newBalance = profile.soul_tokens + bonusTokens;
+    const newBalance = (profile.soul_tokens || 0) + bonusTokens;
 
     if (bonusTokens > 0) {
       const { error: updateError } = await supabase
@@ -133,13 +141,13 @@ export async function POST(req: NextRequest) {
           streak_days: newStreak,
           soul_tokens: newBalance,
         })
-        .eq('id', userId);
+        .eq('id', user.id);
       if (updateError) throw updateError;
 
       const { error: txError } = await supabase
         .from('token_transactions')
         .insert({
-          user_id: userId,
+          user_id: user.id,
           amount: bonusTokens,
           type: txType,
           description: message,
@@ -149,13 +157,13 @@ export async function POST(req: NextRequest) {
       await supabase
         .from('profiles')
         .update({ last_checkin: now.toISOString() })
-        .eq('id', userId);
+        .eq('id', user.id);
     }
 
     const { data: transactions } = await supabase
       .from('token_transactions')
       .select('*')
-      .eq('user_id', userId)
+      .eq('user_id', user.id)
       .order('created_at', { ascending: false })
       .limit(20);
 
