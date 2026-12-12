@@ -37,10 +37,11 @@ export const NXX_FEATURES = {
   
   // Digital Eternity
   eternity: {
-    encryption: 'user-key-only',
-    delivery: 'blockchain-timelock',
-    recipients: 'bloodline-descendants',
-    preview: 'blurred-paywall',
+    encryption: 'client-side-passphrase',
+    triggers: ['death', 'date', 'bloodline'] as const,
+    dateUnlock: 'client-visible-countdown',
+    storage: 'ciphertext-only',
+    alwaysFree: true,
   },
   
   // AI Guardian

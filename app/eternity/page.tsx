@@ -8,9 +8,9 @@ import { useI18n } from '@/contexts/I18nContext';
 
 interface EternityMessage {
   id: string;
-  encrypted_content: string;
+  encrypted_message: string;
   trigger_condition: 'death' | 'date' | 'bloodline';
-  trigger_date?: string;
+  recipient_info?: string | null;
   created_at: string;
 }
 
@@ -225,24 +225,40 @@ export default function EternityPage() {
                 </div>
               ) : (
                 <div className="space-y-3 max-h-[600px] overflow-y-auto">
-                  {messages.map((msg) => (
-                    <div
-                      key={msg.id}
-                      className="p-4 bg-gray-900/50 border border-gray-800 rounded-xl"
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-bold text-ryvynn-purple">
-                          {msg.trigger_condition === 'death' && tf('eternityTriggerDeathLabel')}
-                          {msg.trigger_condition === 'date' && `📅 ${new Date(msg.trigger_date!).toLocaleDateString()}`}
-                          {msg.trigger_condition === 'bloodline' && tf('eternityTriggerBloodlineLabel')}
-                        </span>
-                        <span className="text-xs text-gray-500">{tf('eternitySealed')}</span>
+                  {messages.map((msg) => {
+                    const isDate = msg.trigger_condition === 'date';
+                    const unlockDate = isDate && msg.recipient_info ? new Date(msg.recipient_info) : null;
+                    const daysUntil = unlockDate ? Math.ceil((unlockDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24)) : null;
+                    const isUnlocked = daysUntil !== null && daysUntil <= 0;
+
+                    return (
+                      <div
+                        key={msg.id}
+                        className="p-4 bg-gray-900/50 border border-gray-800 rounded-xl"
+                      >
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-sm font-bold text-ryvynn-purple">
+                            {msg.trigger_condition === 'death' && 'On death / unavailable'}
+                            {msg.trigger_condition === 'date' && (unlockDate ? `📅 Unlocks ${unlockDate.toLocaleDateString()}` : '📅 Date trigger')}
+                            {msg.trigger_condition === 'bloodline' && 'Bloodline / descendants'}
+                          </span>
+                          <span className={`text-xs ${isUnlocked ? 'text-green-400' : 'text-gray-500'}`}>
+                            {isDate ? (isUnlocked ? 'Unlock window open' : daysUntil !== null ? `${daysUntil} days` : 'Locked') : 'Locked'}
+                          </span>
+                        </div>
+                        <p className="text-xs text-gray-500">
+                          Sealed: {new Date(msg.created_at).toLocaleDateString()}
+                        </p>
+                        {isDate && unlockDate && (
+                          <p className="text-xs text-gray-400 mt-1">
+                            {isUnlocked 
+                              ? 'The unlock date has passed. Decrypt client-side with your passphrase when ready.' 
+                              : `Time-locked until ${unlockDate.toLocaleDateString()}. Content remains encrypted.`}
+                          </p>
+                        )}
                       </div>
-                      <p className="text-xs text-gray-500">
-                        {tf('eternityCreated')}: {new Date(msg.created_at).toLocaleDateString()}
-                      </p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
