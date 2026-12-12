@@ -23,7 +23,7 @@ const SHARE_MESSAGES = [
   {
     platform: 'X / Twitter',
     icon: '𝕏',
-    message: `Most AI companions store your pain. RYVYNN forgets on purpose — structurally impossible to subpoena or leak. Free crisis tier forever. Built by one person, for everyone who needed this at 3AM. ryvynn.live`,
+    message: `Most AI companions store your pain. NxX forgets on purpose — structurally impossible to subpoena or leak. Free crisis tier forever. Built by one person, for everyone who needed this at 3AM. ryvynn.live`,
     color: 'border-white/20 hover:border-white/50',
     glow: 'hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]',
   },
@@ -97,7 +97,7 @@ export default function SupportPage() {
             </span>
           </h1>
           <p className="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
-            RYVYNN runs on zero revenue and zero funding. Crisis access stays free forever.
+            NxX runs on zero revenue and zero funding. Crisis access stays free forever.
             But servers cost real money. Every dollar extends the flame.
           </p>
         </div>
@@ -170,7 +170,7 @@ export default function SupportPage() {
           {[
             { icon: '🛡', title: 'Free Crisis Forever', desc: 'Your donation directly subsidizes free access for people in crisis who cannot pay.' },
             { icon: '⚡', title: '24/7 Uptime', desc: 'Servers, APIs, CDN — they all cost money. Every dollar buys another hour online.' },
-            { icon: '🔥', title: 'Mission Fuel', desc: 'RYVYNN is built by one person with zero funding. You are the investor that makes this possible.' },
+            { icon: '🔥', title: 'Mission Fuel', desc: 'NxX is built by one person with zero funding. You are the investor that makes this possible.' },
           ].map((item, i) => (
             <div key={i} className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 text-center">
               <div className="text-4xl mb-3">{item.icon}</div>
@@ -183,7 +183,7 @@ export default function SupportPage() {
         {/* Spread the Word */}
         <div className="mb-16">
           <h2 className="text-3xl font-black text-center text-white mb-3">
-            Can&apos;t donate? Spread the flame.
+            Can't donate? Spread the flame.
           </h2>
           <p className="text-gray-400 text-center mb-8">Copy and post. One share reaches someone who needs this tonight.</p>
           <div className="grid md:grid-cols-3 gap-4">
@@ -212,7 +212,7 @@ export default function SupportPage() {
           <div className="grid sm:grid-cols-2 gap-4">
             {[
               { icon: '⭐', title: 'Star on GitHub', href: 'https://github.com/ryvynnlive-code/ryvynn-production', cta: 'Star the Repo' },
-              { icon: '📝', title: 'Share Your Story', href: 'mailto:ryvynn.live@gmail.com?subject=My RYVYNN Story', cta: 'Send Anonymously' },
+              { icon: '📝', title: 'Share Your Story', href: 'mailto:ryvynn.live@gmail.com?subject=My NxX Story', cta: 'Send Anonymously' },
               { icon: '🤝', title: 'Partner / Refer', href: 'mailto:ryvynn.live@gmail.com?subject=Partnership Inquiry', cta: "Let's Connect" },
               { icon: '💬', title: 'Upgrade to Premium', href: '/pricing', cta: 'See Plans' },
             ].map((item, i) => (
@@ -235,7 +235,7 @@ export default function SupportPage() {
 
         {/* Bottom */}
         <div className="text-center mt-16 text-gray-600 text-sm">
-          <p>RYVYNN is a product of NEXXT GEN INNOVATIONS LLC / AONIXX.</p>
+          <p>NxX is a product of NEXXT GEN INNOVATIONS LLC / AONIXX.</p>
           <p className="mt-1">Donations are not tax-deductible. For mission support, not equity.</p>
           <Link href="/pricing" className="text-ryvynn-cyan hover:underline mt-2 inline-block">
             Looking for premium plans? →
