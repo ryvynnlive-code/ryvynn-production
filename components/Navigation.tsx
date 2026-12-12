@@ -38,12 +38,12 @@ export function Navigation() {
             <div className="relative w-14 h-14 md:w-16 md:h-16">
               <img
                 src="/assets/dual-flame-logo.png"
-                alt="RYVYNN Dual Flame"
+                alt="NxX Dual Flame"
                 className="w-full h-full object-contain drop-shadow-[0_0_24px_rgba(0,217,255,0.7)] group-hover:drop-shadow-[0_0_36px_rgba(139,92,246,0.9)] transition-all duration-300"
               />
             </div>
             <span className="font-bold text-xl md:text-2xl bg-gradient-to-r from-ryvynn-cyan to-ryvynn-purple bg-clip-text text-transparent tracking-wide">
-              RYVYNN
+              NxX
             </span>
           </Link>
 

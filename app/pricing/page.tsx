@@ -156,12 +156,12 @@ export default function PricingPage() {
           <Link href="/">
             <img
               src="/assets/dual-flame-logo.png"
-              alt="RYVYNN"
+              alt="NxX"
               className="w-12 h-12 mx-auto mb-4 drop-shadow-[0_0_15px_rgba(0,217,255,0.4)]"
             />
           </Link>
           <h1 className="text-3xl md:text-4xl font-bold mb-4">
-            {es ? 'RYVYNN es gratis.' : 'RYVYNN is free.'}{' '}
+            {es ? 'NxX es gratis.' : 'NxX is free.'}{' '}
             <span className="bg-gradient-to-r from-ryvynn-cyan to-ryvynn-purple bg-clip-text text-transparent">
               {es ? 'Siempre.' : 'Always.'}
             </span>
@@ -295,7 +295,7 @@ export default function PricingPage() {
               : 'Cancel anytime. No questions. Powered by Stripe. Anonymous account only — no real name required.'}
           </p>
           <Link href="/" className="text-gray-600 hover:text-gray-400 text-xs transition-colors inline-block mt-2">
-            {es ? '← volver a RYVYNN' : '← back to RYVYNN'}
+            {es ? '← volver a NxX' : '← back to NxX'}
           </Link>
         </div>
       </div>

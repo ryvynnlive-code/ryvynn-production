@@ -21,8 +21,8 @@ import { PushNotifications } from "@/components/PushNotifications";
 export const metadata: Metadata = {
   metadataBase: new URL("https://ryvynn.live"),
   title: {
-    default: "RYVYNN — You're not alone right now.",
-    template: "%s | RYVYNN",
+    default: "NxX — You're not alone right now.",
+    template: "%s | NxX",
   },
   description:
     "Say what's on your mind. Anonymous by default — no real name, no surveillance. Free to start. Crisis support always free.",
@@ -42,15 +42,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://ryvynn.live",
-    siteName: "RYVYNN",
-    title: "RYVYNN — You're not alone right now.",
+    siteName: "NxX",
+    title: "NxX — You're not alone right now.",
     description:
       "Say what's on your mind. Anonymous by default — no real name, no surveillance. Free to start.",
-    images: [{ url: "/assets/dual-flame-logo.png", width: 512, height: 512, alt: "RYVYNN" }],
+    images: [{ url: "/assets/dual-flame-logo.png", width: 512, height: 512, alt: "NxX" }],
   },
   twitter: {
     card: "summary",
-    title: "RYVYNN — Anonymous AI support that forgets on purpose.",
+    title: "NxX — Anonymous AI support that forgets on purpose.",
     description: "Anonymous by default. No surveillance. Just say what you need to say.",
     images: ["/assets/dual-flame-logo.png"],
   },
