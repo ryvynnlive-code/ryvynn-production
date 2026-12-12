@@ -164,7 +164,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid md:grid-cols-4 gap-4 mb-8">
+        <div className="grid md:grid-cols-5 gap-4 mb-8">
           <Link
             href="/guardian"
             className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-6 hover:border-ryvynn-purple transition-all group text-center"
@@ -199,6 +199,15 @@ export default function DashboardPage() {
             <div className="text-5xl mb-3 group-hover:scale-110 transition-transform">✨</div>
             <h3 className="font-bold text-white mb-1">{tf('actionWall')}</h3>
             <p className="text-xs text-gray-500">{tf('actionWallSub')}</p>
+          </Link>
+
+          <Link
+            href="/connect"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-6 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-5xl mb-3 group-hover:scale-110 transition-transform">🤝</div>
+            <h3 className="font-bold text-white mb-1">Connect</h3>
+            <p className="text-xs text-gray-500">Quiet presence space</p>
           </Link>
         </div>
 
