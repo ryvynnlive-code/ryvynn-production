@@ -28,6 +28,7 @@ export function Navigation() {
       { href: '/safety-plan', label: 'Safety Plan' },
       { href: '/checkin', label: 'Check-in' },
       { href: '/notes', label: 'Notes' },
+      { href: '/recovery', label: 'Recovery' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
