@@ -1,4 +1,5 @@
 'use client';
+import PrivacyAssurance from '@/components/PrivacyAssurance';
 
 import { useState, useEffect } from 'react';
 import { useI18n } from '@/contexts/I18nContext';
@@ -107,6 +108,7 @@ export default function DashboardPage() {
   return (
     <main className="min-h-screen py-12 px-6">
       <div className="max-w-6xl mx-auto">
+        <PrivacyAssurance />
         {/* Avatar + header */}
         <div className="mb-8 flex items-start gap-6 flex-wrap">
           <GrowingAvatar

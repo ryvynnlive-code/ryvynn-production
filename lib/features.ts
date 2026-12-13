@@ -94,6 +94,7 @@ export const NXX_FEATURES = {
   
   // Dashboard Sanctuary Hub
   dashboard: {
+    privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
     featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'settings'] as const,
