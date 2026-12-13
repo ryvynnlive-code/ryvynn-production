@@ -109,12 +109,21 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Daily Check-in / Mood Anchor
+  privateCheckin: {
+    fields: ['mood', 'note', 'intention'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'settings'] as const,
   },
   
   // Privacy Architecture

@@ -26,6 +26,7 @@ export function Navigation() {
       { href: '/dashboard', label: tf('dashboard'), protected: true },
       { href: '/toolkit', label: 'Toolkit' },
       { href: '/safety-plan', label: 'Safety Plan' },
+      { href: '/checkin', label: 'Check-in' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
