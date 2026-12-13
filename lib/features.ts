@@ -92,12 +92,20 @@ export const NXX_FEATURES = {
     alwaysFree: true,
   },
   
+  // Grounding Toolkit
+  groundingToolkit: {
+    techniques: ['4-7-8-breathing', '5-4-3-2-1-sensory', 'box-breathing', 'affirmations'] as const,
+    storage: 'none',
+    alwaysFree: true,
+    privacy: 'client-only-ephemeral',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'settings'] as const,
   },
   
   // Privacy Architecture

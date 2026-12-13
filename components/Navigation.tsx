@@ -24,6 +24,7 @@ export function Navigation() {
     { href: '/crisis', label: t('crisis') },
     ...(user ? [
       { href: '/dashboard', label: tf('dashboard'), protected: true },
+      { href: '/toolkit', label: 'Toolkit' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
