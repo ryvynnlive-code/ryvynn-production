@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getAuthenticatedUser } from '@/lib/auth-server';
 
 export async function POST(req: NextRequest) {
   try {
-    const { priceId, coupon, userId, userEmail, mode: requestedMode } = await req.json();
+    // Require verified Supabase session. Ignore any client-supplied userId or userEmail.
+    const user = await getAuthenticatedUser(req);
+    if (!user) {
+      return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+    }
+
+    const { priceId, coupon, mode: requestedMode } = await req.json();
 
     if (!priceId) {
       return NextResponse.json({ error: 'Price ID is required' }, { status: 400 });
@@ -59,11 +66,11 @@ export async function POST(req: NextRequest) {
     if (coupon) {
       formBody.append('discounts[0][coupon]', coupon);
     }
-    if (userId) {
-      formBody.append('metadata[supabase_user_id]', userId);
-    }
-    if (userEmail) {
-      formBody.append('customer_email', userEmail);
+
+    // Bind exclusively to verified session user
+    formBody.append('metadata[supabase_user_id]', user.id);
+    if (user.email) {
+      formBody.append('customer_email', user.email);
     }
 
     const response = await fetch('https://api.stripe.com/v1/checkout/sessions', {

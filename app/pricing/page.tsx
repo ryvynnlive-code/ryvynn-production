@@ -6,7 +6,7 @@ import { useI18n } from '@/contexts/I18nContext';
 import Link from 'next/link';
 
 export default function PricingPage() {
-  const { user } = useAuth();
+  const { user, session } = useAuth();
   const { language } = useI18n();
   const [loading, setLoading] = useState<string | null>(null);
   const es = language === 'es';
@@ -129,7 +129,7 @@ export default function PricingPage() {
   ];
 
   const handleCheckout = async (priceId: string, tierId: string, coupon?: string | null) => {
-    if (!user) {
+    if (!user || !session?.access_token) {
       window.location.href = '/sign-up';
       return;
     }
@@ -137,11 +137,19 @@ export default function PricingPage() {
     try {
       const res = await fetch('/api/stripe/checkout', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ priceId, couponId: coupon || undefined }),
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ priceId, coupon: coupon || undefined }),
       });
-      const { url } = await res.json();
-      if (url) window.location.href = url;
+      const { url, error } = await res.json();
+      if (url) {
+        window.location.href = url;
+      } else {
+        console.error('Checkout failed:', error);
+        setLoading(null);
+      }
     } catch {
       setLoading(null);
     }

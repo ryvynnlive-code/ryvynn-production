@@ -37,7 +37,7 @@ const SHARE_MESSAGES = [
 ];
 
 export default function SupportPage() {
-  const { user } = useAuth();
+  const { user, session } = useAuth();
   const [selectedTier, setSelectedTier] = useState(DONATION_TIERS[1]);
   const [customAmount, setCustomAmount] = useState('');
   const [donating, setDonating] = useState(false);
@@ -48,16 +48,21 @@ export default function SupportPage() {
     setError('');
     const finalAmount = customAmount ? parseInt(customAmount) : selectedTier.amount;
     if (!finalAmount || finalAmount < 1) return;
+    if (!session?.access_token) {
+      setError('Please sign in to contribute.');
+      return;
+    }
     setDonating(true);
 
     try {
       const res = await fetch('/api/stripe/checkout', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`,
+        },
         body: JSON.stringify({
           priceId: selectedTier.priceId,
-          userId: user?.id ?? null,
-          userEmail: user?.email ?? null,
         }),
       });
 
