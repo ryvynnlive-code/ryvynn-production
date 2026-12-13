@@ -100,12 +100,21 @@ export const NXX_FEATURES = {
     privacy: 'client-only-ephemeral',
   },
 
+  // Private Safety Plan
+  safetyPlan: {
+    sections: ['warningSigns', 'internalCoping', 'socialDistraction', 'peopleToHelp', 'professionals', 'environmentSafe'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'settings'] as const,
   },
   
   // Privacy Architecture

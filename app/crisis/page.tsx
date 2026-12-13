@@ -170,6 +170,9 @@ export default function CrisisPage() {
           <a href="/guardian" className="inline-block px-5 py-2.5 bg-ryvynn-purple/20 border border-ryvynn-purple/40 text-ryvynn-purple rounded-lg text-sm font-medium hover:bg-ryvynn-purple/30 transition-colors">
             Talk to Guardian now →
           </a>
+          <p className="text-xs text-gray-500 mt-3">
+            Or review your private <a href="/safety-plan" className="text-ryvynn-cyan hover:underline">Safety Plan</a> (device-only, encrypted).
+          </p>
         </div>
 
         {/* Privacy Note */}
