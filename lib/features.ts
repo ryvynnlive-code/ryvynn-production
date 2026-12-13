@@ -144,12 +144,21 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Triggers & Patterns Vault
+  privateTriggers: {
+    fields: ['trigger', 'intensity', 'emotions', 'context', 'whatHelped', 'reflection'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'settings'] as const,
   },
   
   // Privacy Architecture

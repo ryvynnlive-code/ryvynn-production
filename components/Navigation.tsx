@@ -30,6 +30,7 @@ export function Navigation() {
       { href: '/notes', label: 'Notes' },
       { href: '/recovery', label: 'Recovery' },
       { href: '/gratitude', label: 'Gratitude' },
+      { href: '/triggers', label: 'Triggers' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
