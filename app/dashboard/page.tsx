@@ -172,51 +172,76 @@ export default function DashboardPage() {
           </div>
         </div>
 
+        {/* Privacy Assurance */}
+        <div className="mb-6 p-4 bg-gray-900/30 border border-gray-800 rounded-xl text-center">
+          <p className="text-xs text-gray-500 tracking-wide">
+            All personal content is encrypted client-side with your passphrase. Nothing is readable by NxX or anyone else. Your sanctuary remains private.
+          </p>
+        </div>
+
         {/* Quick Actions */}
-        <div className="grid md:grid-cols-5 gap-4 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-8">
           <Link
             href="/guardian"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-6 hover:border-ryvynn-purple transition-all group text-center"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
           >
-            <div className="text-5xl mb-3 group-hover:scale-110 transition-transform">🛡️</div>
-            <h3 className="font-bold text-white mb-1">{tf('actionGuardian')}</h3>
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🛡️</div>
+            <h3 className="font-bold text-white text-sm mb-1">{tf('actionGuardian')}</h3>
             <p className="text-xs text-gray-500">{tf('actionGuardianSub')}</p>
           </Link>
 
           <Link
             href="/journal"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-6 hover:border-ryvynn-cyan transition-all group text-center"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-cyan transition-all group text-center"
           >
-            <div className="text-5xl mb-3 group-hover:scale-110 transition-transform">📔</div>
-            <h3 className="font-bold text-white mb-1">{tf('actionJournal')}</h3>
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">📔</div>
+            <h3 className="font-bold text-white text-sm mb-1">{tf('actionJournal')}</h3>
             <p className="text-xs text-gray-500">{tf('actionJournalSub')}</p>
           </Link>
 
           <Link
             href="/eternity"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-6 hover:border-ryvynn-purple transition-all group text-center"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
           >
-            <div className="text-5xl mb-3 group-hover:scale-110 transition-transform">🌌</div>
-            <h3 className="font-bold text-white mb-1">{tf('actionEternity')}</h3>
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🌌</div>
+            <h3 className="font-bold text-white text-sm mb-1">{tf('actionEternity')}</h3>
             <p className="text-xs text-gray-500">{tf('actionEternitySub')}</p>
           </Link>
 
           <Link
             href="/wall"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-6 hover:border-ryvynn-cyan transition-all group text-center"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-cyan transition-all group text-center"
           >
-            <div className="text-5xl mb-3 group-hover:scale-110 transition-transform">✨</div>
-            <h3 className="font-bold text-white mb-1">{tf('actionWall')}</h3>
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
+            <h3 className="font-bold text-white text-sm mb-1">{tf('actionWall')}</h3>
             <p className="text-xs text-gray-500">{tf('actionWallSub')}</p>
           </Link>
 
           <Link
             href="/connect"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-6 hover:border-ryvynn-purple transition-all group text-center"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
           >
-            <div className="text-5xl mb-3 group-hover:scale-110 transition-transform">🤝</div>
-            <h3 className="font-bold text-white mb-1">Connect</h3>
-            <p className="text-xs text-gray-500">Quiet presence space</p>
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🤝</div>
+            <h3 className="font-bold text-white text-sm mb-1">Connect</h3>
+            <p className="text-xs text-gray-500">Quiet presence</p>
+          </Link>
+
+          <Link
+            href="/improvement"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-cyan transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">📈</div>
+            <h3 className="font-bold text-white text-sm mb-1">Improvement</h3>
+            <p className="text-xs text-gray-500">Private log</p>
+          </Link>
+
+          <Link
+            href="/settings"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">⚙️</div>
+            <h3 className="font-bold text-white text-sm mb-1">Settings</h3>
+            <p className="text-xs text-gray-500">Privacy & account</p>
           </Link>
         </div>
 

@@ -92,6 +92,13 @@ export const NXX_FEATURES = {
     alwaysFree: true,
   },
   
+  // Dashboard Sanctuary Hub
+  dashboard: {
+    quickAccess: true,
+    privacyAssurance: true,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'settings'] as const,
+  },
+  
   // Privacy Architecture
   privacy: {
     surveillance: 'structurally-impossible',
