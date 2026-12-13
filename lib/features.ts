@@ -98,6 +98,7 @@ export const NXX_FEATURES = {
     dataOwnership: 'user-controlled',
     encryption: 'client-side',
     deletion: 'instant-permanent',
+    accountWidePurge: true, // authenticated full data deletion via /api/account/delete
   },
 } as const;
 

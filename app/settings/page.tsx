@@ -45,6 +45,7 @@ export default function SettingsPage() {
   const { user, session } = useAuth();
   const { t, tp, tf, language, setLanguage } = useI18n();
   const [profile, setProfile] = useState<ProfileData | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -54,7 +55,38 @@ export default function SettingsPage() {
       .then(r => r.json())
       .then(d => setProfile({ streak_days: d.streak ?? 0, soul_tokens: d.balance ?? 0 }))
       .catch(() => {});
+
   }, [user, session]);
+
+  const handleDeleteAll = async () => {
+    if (!user || !session || deleting) return;
+    const first = window.confirm('This will permanently delete ALL your data from NxX (journals, eternity messages, improvement logs, tokens, conversations). This cannot be undone.');
+    if (!first) return;
+    const second = window.confirm('Final confirmation: Type is not possible here, but are you absolutely certain you want to release everything and leave no trace?');
+    if (!second) return;
+
+    setDeleting(true);
+    try {
+      const res = await fetch('/api/account/delete', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ confirmed: true }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Deletion failed');
+      alert(data.message || 'All data permanently deleted.');
+      // Optional: sign out or redirect
+      window.location.href = '/';
+    } catch (e: any) {
+      alert(e.message || 'Unable to complete deletion.');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
 
   const PERSONAS: { id: Persona; icon: string; label: string; desc: string }[] = [
     { id: 'neutral',   icon: '◎', label: tp('neutral'),   desc: tp('neutralDesc') },
@@ -175,8 +207,8 @@ export default function SettingsPage() {
                 border: '1px solid rgba(255,68,68,.3)', color: '#ff4444', fontSize: 13,
                 cursor: 'pointer', fontWeight: 500,
               }}
-              onClick={() => confirm('This cannot be undone. Delete everything?') && console.log('TODO: delete flow')}>
-                {tf('deleteAllData')}
+              onClick={handleDeleteAll} disabled={deleting}>
+                {deleting ? 'Deleting...' : tf('deleteAllData')}
               </button>
             </div>
           </section>
