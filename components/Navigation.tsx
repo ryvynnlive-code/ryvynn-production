@@ -39,6 +39,7 @@ export function Navigation() {
       { href: '/compassion', label: 'Compassion' },
       { href: '/sleep', label: 'Sleep' },
       { href: '/network', label: 'Network' },
+      { href: '/selfcare', label: 'Self-Care' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
