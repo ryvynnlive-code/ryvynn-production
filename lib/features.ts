@@ -163,12 +163,22 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Meditation & Mindfulness
+  privateMeditation: {
+    features: ['timer', 'session-log'] as const,
+    types: ['breath', 'body-scan', 'loving-kindness', 'walking', 'other'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'settings'] as const,
   },
   
   // Privacy Architecture

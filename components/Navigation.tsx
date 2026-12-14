@@ -32,6 +32,7 @@ export function Navigation() {
       { href: '/gratitude', label: 'Gratitude' },
       { href: '/triggers', label: 'Triggers' },
       { href: '/insights', label: 'Insights' },
+      { href: '/meditation', label: 'Meditation' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
