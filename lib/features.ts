@@ -153,12 +153,22 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Progress Insights
+  privateInsights: {
+    sources: ['checkins'] as const,
+    visualizations: ['mood-trend-bars', 'averages', 'encouragement'] as const,
+    storage: 'none', // derived client-side only
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'settings'] as const,
   },
   
   // Privacy Architecture
