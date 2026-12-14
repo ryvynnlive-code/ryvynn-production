@@ -173,12 +173,21 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Emotion Regulation Toolkit (DBT-inspired)
+  privateEmotionRegulation: {
+    skills: ['paced-breathing', 'pmr', 'tipp', 'urge-surfing', 'self-soothing'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'settings'] as const,
   },
   
   // Privacy Architecture
