@@ -34,6 +34,7 @@ export function Navigation() {
       { href: '/insights', label: 'Insights' },
       { href: '/meditation', label: 'Meditation' },
       { href: '/regulation', label: 'Regulation' },
+      { href: '/values', label: 'Values' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
