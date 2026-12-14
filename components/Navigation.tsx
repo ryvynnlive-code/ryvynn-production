@@ -37,6 +37,7 @@ export function Navigation() {
       { href: '/values', label: 'Values' },
       { href: '/boundaries', label: 'Boundaries' },
       { href: '/compassion', label: 'Compassion' },
+      { href: '/sleep', label: 'Sleep' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
