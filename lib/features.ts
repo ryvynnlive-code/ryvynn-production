@@ -191,12 +191,22 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Boundaries & Needs Vault
+  privateBoundaries: {
+    fields: ['boundaries', 'needs', 'reflections'] as const,
+    categories: ['emotional', 'physical', 'time', 'digital', 'social'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'settings'] as const,
   },
   
   // Privacy Architecture

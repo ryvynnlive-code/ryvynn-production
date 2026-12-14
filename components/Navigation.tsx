@@ -35,6 +35,7 @@ export function Navigation() {
       { href: '/meditation', label: 'Meditation' },
       { href: '/regulation', label: 'Regulation' },
       { href: '/values', label: 'Values' },
+      { href: '/boundaries', label: 'Boundaries' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
