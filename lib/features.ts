@@ -276,12 +276,22 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Coping Skills Vault
+  privateCopingSkills: {
+    fields: ['skillName', 'category', 'description', 'whenItHelps', 'effectiveness', 'notes', 'lastPracticed'] as const,
+    categories: ['Breathing', 'Grounding', 'Cognitive', 'Physical', 'Social / Connection', 'Distraction', 'Problem-solving', 'Self-compassion', 'Somatic / Body', 'Other'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'settings'] as const,
   },
   
   // Privacy Architecture
