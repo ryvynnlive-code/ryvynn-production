@@ -43,6 +43,7 @@ export function Navigation() {
       { href: '/goals', label: 'Goals' },
       { href: '/habits', label: 'Habits' },
       { href: '/thoughts', label: 'Thoughts' },
+      { href: '/strengths', label: 'Strengths' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
