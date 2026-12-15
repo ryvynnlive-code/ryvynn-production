@@ -41,6 +41,7 @@ export function Navigation() {
       { href: '/network', label: 'Network' },
       { href: '/selfcare', label: 'Self-Care' },
       { href: '/goals', label: 'Goals' },
+      { href: '/habits', label: 'Habits' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
