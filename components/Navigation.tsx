@@ -48,6 +48,7 @@ export function Navigation() {
       { href: '/sensations', label: 'Sensations' },
       { href: '/relapse', label: 'Relapse Prevention' },
       { href: '/forgiveness', label: 'Forgiveness' },
+      { href: '/activation', label: 'Activation' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
