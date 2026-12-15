@@ -238,12 +238,22 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Goals & Intentions Vault
+  privateGoals: {
+    fields: ['goals', 'progress'] as const,
+    statuses: ['active', 'completed', 'paused'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'settings'] as const,
   },
   
   // Privacy Architecture

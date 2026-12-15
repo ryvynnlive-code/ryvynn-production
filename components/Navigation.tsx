@@ -40,6 +40,7 @@ export function Navigation() {
       { href: '/sleep', label: 'Sleep' },
       { href: '/network', label: 'Network' },
       { href: '/selfcare', label: 'Self-Care' },
+      { href: '/goals', label: 'Goals' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
