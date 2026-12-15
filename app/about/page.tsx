@@ -2,8 +2,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About RYVYNN — Privacy-First Mental Wellness',
-  description: 'RYVYNN is a privacy-first mental wellness platform built for crisis, recovery, and anyone who needs space to breathe — anonymously.',
+  title: 'About NXX — Privacy-First Mental Wellness',
+  description: 'NXX is a privacy-first mental wellness platform built for crisis, recovery, and anyone who needs space to breathe — anonymously.',
 };
 
 export default function AboutPage() {
@@ -16,12 +16,12 @@ export default function AboutPage() {
           <Link href="/">
             <img
               src="/assets/dual-flame-logo.png"
-              alt="RYVYNN"
+              alt="NXX"
               className="w-16 h-16 mx-auto mb-4 drop-shadow-[0_0_24px_rgba(0,217,255,0.6)]"
             />
           </Link>
           <h1 className="text-3xl font-bold bg-gradient-to-r from-ryvynn-cyan to-ryvynn-purple bg-clip-text text-transparent">
-            RYVYNN
+            NXX
           </h1>
           <p className="text-gray-500 text-sm mt-1 tracking-wider uppercase">
             Privacy-First Mental Wellness
@@ -32,7 +32,7 @@ export default function AboutPage() {
         <section className="mb-10">
           <h2 className="text-xl font-semibold text-white mb-4">The Mission</h2>
           <p className="text-gray-300 leading-relaxed mb-4">
-            RYVYNN exists for the people who need space to be honest — without fear, without judgment,
+            NXX exists for the people who need space to be honest — without fear, without judgment,
             without their name attached to it.
           </p>
           <p className="text-gray-300 leading-relaxed mb-4">
@@ -71,7 +71,7 @@ export default function AboutPage() {
         <section className="mb-10 bg-ryvynn-cyan/5 border border-ryvynn-cyan/20 rounded-xl p-6">
           <h2 className="text-xl font-semibold text-white mb-3">The Origin</h2>
           <p className="text-gray-300 leading-relaxed mb-3">
-            RYVYNN was built by a former HVAC technician who pivoted into tech at 34 — no CS degree,
+            NXX was built by a former HVAC technician who pivoted into tech at 34 — no CS degree,
             no investor backing, no team. Just a mission and a phone.
           </p>
           <p className="text-gray-300 leading-relaxed">
@@ -100,7 +100,7 @@ export default function AboutPage() {
 
         {/* Legal */}
         <p className="text-center text-gray-700 text-xs mt-10">
-          NEXXT GEN INNOVATIONS LLC, operating as AONIXX and RYVYNN · Tucson, AZ
+          NEXXT GEN INNOVATIONS LLC · Tucson, AZ
         </p>
 
       </div>

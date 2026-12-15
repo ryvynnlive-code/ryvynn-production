@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { encrypt } from '@/lib/encryption';
+import { authedJsonHeaders } from '@/lib/authed-fetch';
 import { useI18n } from '@/contexts/I18nContext';
 
 interface EternityMessage {
@@ -40,7 +41,9 @@ export default function EternityPage() {
   const loadMessages = async () => {
     if (!user) return;
     try {
-      const response = await fetch(`/api/eternity?userId=${user.id}`);
+      const headers = await authedJsonHeaders();
+      if (!headers) throw new Error('Sign in is required.');
+      const response = await fetch('/api/eternity', { headers });
       if (!response.ok) throw new Error('Failed to load messages');
       const data = await response.json();
       setMessages(data.messages || []);
@@ -64,11 +67,12 @@ export default function EternityPage() {
       const encryptionKey = `ryvynn-eternity-${user.id}`;
       const encrypted = await encrypt(newMessage, encryptionKey);
 
+      const headers = await authedJsonHeaders();
+      if (!headers) throw new Error('Sign in is required.');
       const response = await fetch('/api/eternity', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
-          userId: user.id,
           encryptedMessage: encrypted,
           triggerCondition,
           recipientInfo: triggerCondition === 'date' ? triggerDate : null,

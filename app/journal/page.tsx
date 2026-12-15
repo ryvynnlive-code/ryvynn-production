@@ -5,6 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useI18n } from '@/contexts/I18nContext';
 import { useRouter } from 'next/navigation';
 import { encrypt, decrypt } from '@/lib/encryption';
+import { authedJsonHeaders } from '@/lib/authed-fetch';
 
 interface JournalEntry {
   id: string;
@@ -51,7 +52,9 @@ export default function JournalPage() {
   const loadEntries = async () => {
     if (!user) return;
     try {
-      const res = await fetch(`/api/journal?userId=${user.id}`);
+      const headers = await authedJsonHeaders();
+      if (!headers) throw new Error('Sign in is required.');
+      const res = await fetch('/api/journal', { headers });
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
       setEntries(data.entries || []);
@@ -110,10 +113,12 @@ export default function JournalPage() {
     try {
       const key = `ryvynn-journal-${user.id}`;
       const encrypted = await encrypt(newEntry, key);
+      const headers = await authedJsonHeaders();
+      if (!headers) throw new Error('Sign in is required.');
       const res = await fetch('/api/journal', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id, encryptedContent: encrypted }),
+        headers,
+        body: JSON.stringify({ encryptedContent: encrypted }),
       });
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();

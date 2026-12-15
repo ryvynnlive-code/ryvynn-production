@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { requireRecordOwner } from '@/lib/record-auth';
 
-const supabaseUrl = 'https://iofkxyljwemnnbwzcrke.supabase.co';
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://iofkxyljwemnnbwzcrke.supabase.co';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 
 // GET — generate the parting reflection (in-memory only, never stored)
@@ -56,36 +57,42 @@ export async function GET(req: NextRequest) {
 // DELETE — the purge ritual
 export async function DELETE(req: NextRequest) {
   try {
-    const { userId, isPlusUser } = await req.json();
-    if (!userId) return NextResponse.json({ error: 'userId required' }, { status: 400 });
+    const body = await req.json().catch(() => ({}));
+    const owner = await requireRecordOwner(req, body.userId);
+    if (!owner.ok) return NextResponse.json({ error: owner.error }, { status: owner.status });
+    if (!supabaseServiceKey) return NextResponse.json({ error: 'Service configuration error' }, { status: 503 });
 
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const supabase = createClient(supabaseUrl, supabaseServiceKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
     const deleted: string[] = [];
 
-    // 1. Purge guardian conversations
-    const { error: e1 } = await supabase.from('guardian_conversations').delete().eq('user_id', userId);
+    const { error: e1 } = await supabase.from('guardian_conversations').delete().eq('user_id', owner.userId);
     if (!e1) deleted.push('guardian_conversations');
 
-    // 2. Purge journal entries
-    const { error: e2 } = await supabase.from('journal_entries').delete().eq('user_id', userId);
+    const { error: e2 } = await supabase.from('journal_entries').delete().eq('user_id', owner.userId);
     if (!e2) deleted.push('journal_entries');
 
-    // 3. Free users: purge wall entries too
-    if (!isPlusUser) {
-      const { error: e3 } = await supabase.from('wall_entries').delete().eq('user_id', userId);
+    const { data: subscription, error: subError } = await supabase
+      .from('subscriptions')
+      .select('status')
+      .eq('user_id', owner.userId)
+      .maybeSingle();
+    const plus = !subError && (subscription?.status === 'active' || subscription?.status === 'trialing');
+    if (!plus) {
+      const { error: e3 } = await supabase.from('wall_entries').delete().eq('user_id', owner.userId);
       if (!e3) deleted.push('wall_entries');
     }
 
-    // 4. Purge token transactions (optional - keeps balance on profile)
-    const { error: e4 } = await supabase.from('token_transactions').delete().eq('user_id', userId);
+    const { error: e4 } = await supabase.from('token_transactions').delete().eq('user_id', owner.userId);
     if (!e4) deleted.push('token_transactions');
 
-    return NextResponse.json({ 
-      success: true, 
+    return NextResponse.json({
+      success: true,
       purged: deleted,
-      message: 'The space has been released. You are free.'
+      message: 'The space has been released. You are free.',
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Purge error:', error);
     return NextResponse.json({ error: 'Purge failed' }, { status: 500 });
   }

@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
+import { authedJsonHeaders } from '@/lib/authed-fetch'
 
 interface SanctuaryExitProps {
   userId: string
@@ -24,10 +25,12 @@ export default function SanctuaryExit({ userId, isPlusUser = false, onComplete, 
   const handleRelease = async () => {
     setPurging(true)
     try {
+      const headers = await authedJsonHeaders()
+      if (!headers) return
       await fetch('/api/sanctuary_exit', {
         method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId, isPlusUser }),
+        headers,
+        body: JSON.stringify({}),
       })
     } catch (e) { /* silent */ }
     
