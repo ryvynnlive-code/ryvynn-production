@@ -45,6 +45,7 @@ export function Navigation() {
       { href: '/thoughts', label: 'Thoughts' },
       { href: '/strengths', label: 'Strengths' },
       { href: '/coping', label: 'Coping Skills' },
+      { href: '/sensations', label: 'Sensations' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
