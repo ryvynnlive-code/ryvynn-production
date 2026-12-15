@@ -46,6 +46,7 @@ export function Navigation() {
       { href: '/strengths', label: 'Strengths' },
       { href: '/coping', label: 'Coping Skills' },
       { href: '/sensations', label: 'Sensations' },
+      { href: '/relapse', label: 'Relapse Prevention' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
