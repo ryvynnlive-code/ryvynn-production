@@ -52,6 +52,7 @@ export function Navigation() {
       { href: '/exposure', label: 'Exposure' },
       { href: '/anger', label: 'Anger & Impulse' },
       { href: '/grief', label: 'Grief & Loss' },
+      { href: '/identity', label: 'Identity' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
