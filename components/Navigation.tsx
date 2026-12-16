@@ -55,6 +55,7 @@ export function Navigation() {
       { href: '/identity', label: 'Identity' },
       { href: '/selftalk', label: 'Self-Talk' },
       { href: '/bodyimage', label: 'Body Image' },
+      { href: '/relationships', label: 'Relationships' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
