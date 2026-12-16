@@ -54,6 +54,7 @@ export function Navigation() {
       { href: '/grief', label: 'Grief & Loss' },
       { href: '/identity', label: 'Identity' },
       { href: '/selftalk', label: 'Self-Talk' },
+      { href: '/bodyimage', label: 'Body Image' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
