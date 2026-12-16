@@ -361,12 +361,22 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Self-Talk & Inner Dialogue Vault
+  privateSelfTalk: {
+    fields: ['situationOrContext', 'automaticSelfTalk', 'voiceType', 'intensityOfImpact', 'emotionsTriggered', 'originOrEvidence', 'compassionateAlternative', 'whatHelpedShift', 'reflection', 'notes'] as const,
+    voiceTypes: ['critic', 'protective', 'demanding', 'neutral', 'other'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'settings'] as const,
   },
   
   // Privacy Architecture
