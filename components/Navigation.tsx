@@ -58,6 +58,7 @@ export function Navigation() {
       { href: '/relationships', label: 'Relationships' },
       { href: '/communication', label: 'Communication' },
       { href: '/trauma', label: 'Trauma' },
+      { href: '/hope', label: 'Hope' },
       { href: '/narrative', label: 'Narrative' },
       { href: '/settings', label: tf('settings') },
     ] : []),
