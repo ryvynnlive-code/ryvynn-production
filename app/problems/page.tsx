@@ -32,7 +32,7 @@ function getOrSetPassphrase(): string | null {
   let pass = localStorage.getItem(PASSPHRASE_KEY);
   if (!pass) {
     pass = window.prompt(
-      'Set a private passphrase for your encrypted Problem-Solving vault.\n\nThis stays only on this device. Server never sees it. Choose something strong and memorable — it cannot be recovered if lost.'
+      'Set a private passphrase for your encrypted Problem-Solving & Decision vault.\n\nThis stays only on this device. Server never sees it. Choose something strong and memorable — it cannot be recovered if lost.'
     );
     if (pass && pass.trim()) {
       localStorage.setItem(PASSPHRASE_KEY, pass.trim());
@@ -43,7 +43,7 @@ function getOrSetPassphrase(): string | null {
   return pass;
 }
 
-export default function PrivateProblemSolvingPage() {
+export default function PrivateProblemsPage() {
   const { user, loading: authLoading } = useAuth();
   const { tf } = useI18n();
   const router = useRouter();
@@ -133,7 +133,7 @@ export default function PrivateProblemSolvingPage() {
       notes: '',
     });
     setSaving(false);
-    setMessage('Decision entry saved privately on this device.');
+    setMessage('Entry saved privately on this device.');
     setTimeout(() => setMessage(''), 3000);
   }
 
@@ -162,20 +162,20 @@ export default function PrivateProblemSolvingPage() {
           </Link>
           <h1 className="text-3xl font-bold mt-2 mb-1">Problem-Solving & Decisions</h1>
           <p className="text-gray-400 text-sm">
-            A private space to work through challenges, explore options, align with your values, and record decisions with clarity. Stored only on this device with client-side encryption.
+            Private space to clarify challenges, weigh options against your values, choose a path, anticipate obstacles, and reflect on outcomes. Stored only on this device with client-side encryption.
           </p>
         </div>
 
         <PrivacyAssurance />
 
-        <form onSubmit={handleSubmit} className="bg-gray-900/50 border border-gray-800 rounded-xl p-6 mb-8 space-y-4">
+        <form onSubmit={handleSubmit} className="bg-gray-900/30 border border-gray-800 rounded-xl p-6 mb-8 space-y-4">
           <div>
             <label className="block text-sm text-gray-400 mb-1">Problem or challenge</label>
-            <input
-              type="text"
+            <textarea
               value={form.problemOrChallenge}
               onChange={(e) => setForm({ ...form, problemOrChallenge: e.target.value })}
-              placeholder="What are you facing or deciding?"
+              placeholder="What is the situation or decision in front of you?"
+              rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-ryvynn-purple"
               required
             />
@@ -186,7 +186,7 @@ export default function PrivateProblemSolvingPage() {
             <textarea
               value={form.contextOrStakes}
               onChange={(e) => setForm({ ...form, contextOrStakes: e.target.value })}
-              placeholder="What is the situation? What matters about the outcome?"
+              placeholder="What is at stake? Relevant background or timing."
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-ryvynn-purple"
             />
@@ -208,7 +208,7 @@ export default function PrivateProblemSolvingPage() {
             <textarea
               value={form.optionsConsidered}
               onChange={(e) => setForm({ ...form, optionsConsidered: e.target.value })}
-              placeholder="List possible paths, including doing nothing or seeking more information."
+              placeholder="List the realistic options you are weighing."
               rows={3}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-ryvynn-purple"
             />
@@ -219,7 +219,7 @@ export default function PrivateProblemSolvingPage() {
             <textarea
               value={form.valuesAlignment}
               onChange={(e) => setForm({ ...form, valuesAlignment: e.target.value })}
-              placeholder="How does each option connect to what matters most to you?"
+              placeholder="How does each option connect (or not) to what matters most to you?"
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-ryvynn-purple"
             />
@@ -227,11 +227,11 @@ export default function PrivateProblemSolvingPage() {
 
           <div>
             <label className="block text-sm text-gray-400 mb-1">Chosen path</label>
-            <input
-              type="text"
+            <textarea
               value={form.chosenPath}
               onChange={(e) => setForm({ ...form, chosenPath: e.target.value })}
-              placeholder="What did you decide, or what feels like the next wise step?"
+              placeholder="The option you are selecting (or leaning toward)."
+              rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-ryvynn-purple"
             />
           </div>
@@ -241,7 +241,7 @@ export default function PrivateProblemSolvingPage() {
             <textarea
               value={form.whyChosen}
               onChange={(e) => setForm({ ...form, whyChosen: e.target.value })}
-              placeholder="What makes this the right direction for you right now?"
+              placeholder="The reasons this path fits best right now."
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-ryvynn-purple"
             />
@@ -252,7 +252,7 @@ export default function PrivateProblemSolvingPage() {
             <textarea
               value={form.potentialObstacles}
               onChange={(e) => setForm({ ...form, potentialObstacles: e.target.value })}
-              placeholder="What might get in the way, and how might you meet it?"
+              placeholder="What might get in the way, and how you might meet it."
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-ryvynn-purple"
             />
@@ -263,7 +263,7 @@ export default function PrivateProblemSolvingPage() {
             <textarea
               value={form.supportNeeded}
               onChange={(e) => setForm({ ...form, supportNeeded: e.target.value })}
-              placeholder="People, resources, or practices that could help."
+              placeholder="People, resources, or conditions that would help."
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-ryvynn-purple"
             />
@@ -274,7 +274,7 @@ export default function PrivateProblemSolvingPage() {
             <textarea
               value={form.outcomeOrReflection}
               onChange={(e) => setForm({ ...form, outcomeOrReflection: e.target.value })}
-              placeholder="If already acted, what happened? Or any insights from this process."
+              placeholder="Later note on how it went, or current reflection on the process."
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-ryvynn-purple"
             />
@@ -294,42 +294,59 @@ export default function PrivateProblemSolvingPage() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full py-3 bg-gradient-to-r from-ryvynn-cyan to-ryvynn-purple rounded-xl font-bold text-white hover:scale-[1.02] disabled:opacity-50 transition-all"
+            className="w-full bg-ryvynn-purple hover:bg-ryvynn-purple/90 text-white font-medium py-2.5 rounded-lg transition-colors disabled:opacity-50"
           >
-            {saving ? 'Saving privately...' : 'Save Decision Entry'}
+            {saving ? 'Saving...' : 'Save privately'}
           </button>
-          {message && <p className="text-center text-sm text-ryvynn-cyan">{message}</p>}
+          {message && <p className="text-sm text-green-400 text-center">{message}</p>}
         </form>
 
-        <div className="space-y-6">
-          <h2 className="text-xl font-semibold">Your Private Decision Log ({entries.length})</h2>
+        <div className="space-y-4">
+          <h2 className="text-xl font-semibold text-white">Your private entries</h2>
           {entries.length === 0 ? (
-            <p className="text-gray-500 text-sm">No entries yet. Use this space when a challenge or choice is present.</p>
+            <p className="text-gray-500 text-sm">No entries yet. This space is yours alone.</p>
           ) : (
             entries.map((entry) => (
-              <div key={entry.id} className="bg-gray-900/40 border border-gray-800 rounded-xl p-5 space-y-3">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <p className="text-xs text-gray-500">{entry.date}</p>
-                    <h3 className="font-semibold text-white mt-1">{entry.problemOrChallenge}</h3>
-                  </div>
-                  <button
-                    onClick={() => deleteEntry(entry.id)}
-                    className="text-xs text-red-400 hover:text-red-300"
-                  >
-                    Delete
-                  </button>
-                </div>
-                {entry.contextOrStakes && <p className="text-sm text-gray-400"><span className="text-gray-500">Context:</span> {entry.contextOrStakes}</p>}
-                {entry.emotionsInvolved && <p className="text-sm text-gray-400"><span className="text-gray-500">Emotions:</span> {entry.emotionsInvolved}</p>}
-                {entry.optionsConsidered && <p className="text-sm text-gray-400 whitespace-pre-wrap"><span className="text-gray-500">Options:</span> {entry.optionsConsidered}</p>}
-                {entry.valuesAlignment && <p className="text-sm text-gray-400"><span className="text-gray-500">Values:</span> {entry.valuesAlignment}</p>}
-                {entry.chosenPath && <p className="text-sm text-white font-medium"><span className="text-gray-500 font-normal">Chosen:</span> {entry.chosenPath}</p>}
-                {entry.whyChosen && <p className="text-sm text-gray-400"><span className="text-gray-500">Why:</span> {entry.whyChosen}</p>}
-                {entry.potentialObstacles && <p className="text-sm text-gray-400"><span className="text-gray-500">Obstacles:</span> {entry.potentialObstacles}</p>}
-                {entry.supportNeeded && <p className="text-sm text-gray-400"><span className="text-gray-500">Support:</span> {entry.supportNeeded}</p>}
-                {entry.outcomeOrReflection && <p className="text-sm text-gray-400"><span className="text-gray-500">Reflection:</span> {entry.outcomeOrReflection}</p>}
-                {entry.notes && <p className="text-sm text-gray-400"><span className="text-gray-500">Notes:</span> {entry.notes}</p>}
+              <div key={entry.id} className="bg-gray-900/40 border border-gray-800 rounded-xl p-5 relative">
+                <button
+                  onClick={() => deleteEntry(entry.id)}
+                  className="absolute top-3 right-3 text-gray-500 hover:text-red-400 text-xs"
+                  aria-label="Delete entry"
+                >
+                  Delete
+                </button>
+                <p className="text-xs text-gray-500 mb-2">{entry.date}</p>
+                <h3 className="font-medium text-white mb-3">{entry.problemOrChallenge}</h3>
+                {entry.contextOrStakes && (
+                  <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Context:</span> {entry.contextOrStakes}</p>
+                )}
+                {entry.emotionsInvolved && (
+                  <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Emotions:</span> {entry.emotionsInvolved}</p>
+                )}
+                {entry.optionsConsidered && (
+                  <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Options:</span> {entry.optionsConsidered}</p>
+                )}
+                {entry.valuesAlignment && (
+                  <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Values:</span> {entry.valuesAlignment}</p>
+                )}
+                {entry.chosenPath && (
+                  <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Chosen:</span> {entry.chosenPath}</p>
+                )}
+                {entry.whyChosen && (
+                  <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Why:</span> {entry.whyChosen}</p>
+                )}
+                {entry.potentialObstacles && (
+                  <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Obstacles:</span> {entry.potentialObstacles}</p>
+                )}
+                {entry.supportNeeded && (
+                  <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Support:</span> {entry.supportNeeded}</p>
+                )}
+                {entry.outcomeOrReflection && (
+                  <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Outcome / reflection:</span> {entry.outcomeOrReflection}</p>
+                )}
+                {entry.notes && (
+                  <p className="text-sm text-gray-300"><span className="text-gray-500">Notes:</span> {entry.notes}</p>
+                )}
               </div>
             ))
           )}
