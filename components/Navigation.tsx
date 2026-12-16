@@ -61,6 +61,7 @@ export function Navigation() {
       { href: '/hope', label: 'Hope' },
       { href: '/narrative', label: 'Narrative' },
       { href: '/letters', label: 'Unsent Letters' },
+      { href: '/problems', label: 'Problem-Solving' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
