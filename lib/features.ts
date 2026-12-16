@@ -333,12 +333,21 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Anger & Impulse Control Vault
+  privateAngerImpulse: {
+    fields: ['triggerOrSituation', 'intensity', 'bodySensations', 'thoughts', 'impulseOrUrge', 'responseTaken', 'whatHelped', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'settings'] as const,
   },
   
   // Privacy Architecture

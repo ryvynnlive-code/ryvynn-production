@@ -50,6 +50,7 @@ export function Navigation() {
       { href: '/forgiveness', label: 'Forgiveness' },
       { href: '/activation', label: 'Activation' },
       { href: '/exposure', label: 'Exposure' },
+      { href: '/anger', label: 'Anger & Impulse' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
