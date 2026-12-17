@@ -66,6 +66,7 @@ export function Navigation() {
       { href: '/evening', label: 'Evening Review' },
       { href: '/tolerance', label: 'Window of Tolerance' },
       { href: '/parts', label: 'Parts Work' },
+      { href: '/act', label: 'Acceptance & Commitment' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];

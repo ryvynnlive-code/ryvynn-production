@@ -607,6 +607,15 @@ export default function DashboardPage() {
             <h3 className="font-bold text-white text-sm mb-1">Parts Work</h3>
             <p className="text-xs text-gray-500">Private IFS-inspired inner family vault</p>
           </Link>
+          <Link
+            href="/act"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🎯</div>
+            <h3 className="font-bold text-white text-sm mb-1">Acceptance & Commitment</h3>
+            <p className="text-xs text-gray-500">Private ACT practices: defusion, acceptance, committed action</p>
+          </Link>
+
             className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
 
           <Link
