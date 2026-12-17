@@ -62,6 +62,8 @@ export function Navigation() {
       { href: '/narrative', label: 'Narrative' },
       { href: '/letters', label: 'Unsent Letters' },
       { href: '/problems', label: 'Problem-Solving' },
+      { href: '/capacity', label: 'Capacity & Energy' },
+      { href: '/evening', label: 'Evening Review' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];

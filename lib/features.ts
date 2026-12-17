@@ -444,12 +444,30 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Capacity & Energy Vault
+  privateCapacityEnergy: {
+    fields: ['energyLevel', 'capacityNotes', 'whatDrained', 'whatFilledOrRestored', 'pacingStrategies', 'bodySignals', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
+  // Private Evening Review & Integration Vault
+  privateEveningReview: {
+    fields: ['whatWentWell', 'whatWasHard', 'emotionsNoticed', 'bodySensations', 'whatILearned', 'selfCompassionNote', 'intentionForTomorrow', 'dayRating', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'settings'] as const,
   },
   
   // Privacy Architecture
