@@ -69,6 +69,7 @@ export function Navigation() {
       { href: '/act', label: 'Acceptance & Commitment' },
       { href: '/experiments', label: 'Behavioral Experiments' },
       { href: '/beliefs', label: 'Core Beliefs' },
+      { href: '/modes', label: 'Schema Modes' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
