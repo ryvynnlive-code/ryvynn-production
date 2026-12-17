@@ -70,6 +70,7 @@ export function Navigation() {
       { href: '/experiments', label: 'Behavioral Experiments' },
       { href: '/beliefs', label: 'Core Beliefs' },
       { href: '/modes', label: 'Schema Modes' },
+      { href: '/chain', label: 'Chain Analysis' },
       { href: '/healthy-adult', label: 'Healthy Adult' },
       { href: '/settings', label: tf('settings') },
     ] : []),
