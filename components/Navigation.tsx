@@ -65,6 +65,7 @@ export function Navigation() {
       { href: '/capacity', label: 'Capacity & Energy' },
       { href: '/evening', label: 'Evening Review' },
       { href: '/tolerance', label: 'Window of Tolerance' },
+      { href: '/parts', label: 'Parts Work' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
