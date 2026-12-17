@@ -67,6 +67,7 @@ export function Navigation() {
       { href: '/tolerance', label: 'Window of Tolerance' },
       { href: '/parts', label: 'Parts Work' },
       { href: '/act', label: 'Acceptance & Commitment' },
+      { href: '/experiments', label: 'Behavioral Experiments' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
