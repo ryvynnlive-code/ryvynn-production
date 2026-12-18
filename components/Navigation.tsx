@@ -77,6 +77,7 @@ export function Navigation() {
       { href: '/morning', label: 'Morning Intention' },
       { href: '/worry', label: 'Worry Containment' },
       { href: '/acceptance', label: 'Radical Acceptance' },
+      { href: '/opposite-action', label: 'Opposite Action' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];

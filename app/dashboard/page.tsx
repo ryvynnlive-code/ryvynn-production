@@ -701,6 +701,14 @@ export default function DashboardPage() {
             <p className="text-xs text-gray-500">Private practice of accepting reality & building willingness</p>
           </Link>
           <Link
+            href="/opposite-action"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🔄</div>
+            <h3 className="font-bold text-white text-sm mb-1">Opposite Action</h3>
+            <p className="text-xs text-gray-500">Private DBT skill: act opposite to emotion urges</p>
+          </Link>
+          <Link
             href="/settings"
             className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
           >
