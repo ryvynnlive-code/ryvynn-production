@@ -76,6 +76,7 @@ export function Navigation() {
       { href: '/weekly', label: 'Weekly Review' },
       { href: '/morning', label: 'Morning Intention' },
       { href: '/worry', label: 'Worry Containment' },
+      { href: '/acceptance', label: 'Radical Acceptance' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
