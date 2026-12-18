@@ -72,6 +72,7 @@ export function Navigation() {
       { href: '/modes', label: 'Schema Modes' },
       { href: '/chain', label: 'Chain Analysis' },
       { href: '/healthy-adult', label: 'Healthy Adult' },
+      { href: '/resourcing', label: 'Resourcing' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
