@@ -78,6 +78,7 @@ export function Navigation() {
       { href: '/worry', label: 'Worry Containment' },
       { href: '/acceptance', label: 'Radical Acceptance' },
       { href: '/opposite-action', label: 'Opposite Action' },
+      { href: '/interpersonal', label: 'Interpersonal Effectiveness' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
