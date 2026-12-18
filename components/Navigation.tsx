@@ -75,6 +75,7 @@ export function Navigation() {
       { href: '/resourcing', label: 'Resourcing' },
       { href: '/weekly', label: 'Weekly Review' },
       { href: '/morning', label: 'Morning Intention' },
+      { href: '/worry', label: 'Worry Containment' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
