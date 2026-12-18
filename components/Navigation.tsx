@@ -74,6 +74,7 @@ export function Navigation() {
       { href: '/healthy-adult', label: 'Healthy Adult' },
       { href: '/resourcing', label: 'Resourcing' },
       { href: '/weekly', label: 'Weekly Review' },
+      { href: '/morning', label: 'Morning Intention' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
