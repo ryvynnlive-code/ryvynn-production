@@ -587,12 +587,21 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Weekly Review & Integration Vault
+  privateWeeklyReview: {
+    fields: ['weekOf', 'highlights', 'challenges', 'patternsNoticed', 'skillsPracticed', 'emotions', 'bodySensations', 'learningOrInsight', 'selfCompassionNote', 'intentionForNextWeek', 'overallRating', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'tolerance', 'parts', 'act', 'experiments', 'beliefs', 'modes', 'healthy-adult', 'chain', 'resourcing', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'tolerance', 'parts', 'act', 'experiments', 'beliefs', 'modes', 'healthy-adult', 'chain', 'resourcing', 'weekly', 'settings'] as const,
   },
   
   // Privacy Architecture

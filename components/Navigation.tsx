@@ -73,6 +73,7 @@ export function Navigation() {
       { href: '/chain', label: 'Chain Analysis' },
       { href: '/healthy-adult', label: 'Healthy Adult' },
       { href: '/resourcing', label: 'Resourcing' },
+      { href: '/weekly', label: 'Weekly Review' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
