@@ -79,6 +79,7 @@ export function Navigation() {
       { href: '/acceptance', label: 'Radical Acceptance' },
       { href: '/opposite-action', label: 'Opposite Action' },
       { href: '/interpersonal', label: 'Interpersonal Effectiveness' },
+      { href: '/distress', label: 'Distress Tolerance' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
