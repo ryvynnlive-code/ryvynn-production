@@ -90,6 +90,7 @@ export function Navigation() {
       { href: '/rain', label: 'RAIN Practice' },
       { href: '/breath', label: 'Mindful Breathing' },
       { href: '/pmr', label: 'Progressive Muscle Relaxation' },
+      { href: '/imagery', label: 'Visualization & Imagery' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
