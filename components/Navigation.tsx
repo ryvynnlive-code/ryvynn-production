@@ -87,6 +87,7 @@ export function Navigation() {
       { href: '/soothing', label: 'Self-Soothing Kit' },
       { href: '/metta', label: 'Loving-Kindness (Metta)' },
       { href: '/bodyscan', label: 'Body Scan' },
+      { href: '/rain', label: 'RAIN Practice' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
