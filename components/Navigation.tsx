@@ -85,6 +85,7 @@ export function Navigation() {
       { href: '/validation', label: 'Validation Practice' },
       { href: '/abc', label: 'ABC Model' },
       { href: '/soothing', label: 'Self-Soothing Kit' },
+      { href: '/metta', label: 'Loving-Kindness (Metta)' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
