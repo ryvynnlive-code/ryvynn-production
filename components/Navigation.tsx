@@ -82,6 +82,8 @@ export function Navigation() {
       { href: '/distress', label: 'Distress Tolerance' },
       { href: '/wisemind', label: 'Wise Mind' },
       { href: '/checkfacts', label: 'Check the Facts' },
+      { href: '/validation', label: 'Validation Practice' },
+      { href: '/abc', label: 'ABC Model' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];

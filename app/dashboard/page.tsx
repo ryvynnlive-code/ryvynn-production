@@ -741,6 +741,22 @@ export default function DashboardPage() {
             <p className="text-xs text-gray-500">Private DBT skill: facts vs. interpretations</p>
           </Link>
           <Link
+            href="/abc"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">📊</div>
+            <h3 className="font-bold text-white text-sm mb-1">ABC Model</h3>
+            <p className="text-xs text-gray-500">Private Antecedent–Behavior–Consequence practice</p>
+          </Link>
+                    <Link
+            href="/validation"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">💬</div>
+            <h3 className="font-bold text-white text-sm mb-1">Validation Practice</h3>
+            <p className="text-xs text-gray-500">Private self- and other-validation skill</p>
+          </Link>
+<Link
             href="/settings"
             className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
           >
