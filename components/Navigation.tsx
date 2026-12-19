@@ -91,6 +91,7 @@ export function Navigation() {
       { href: '/breath', label: 'Mindful Breathing' },
       { href: '/pmr', label: 'Progressive Muscle Relaxation' },
       { href: '/imagery', label: 'Visualization & Imagery' },
+      { href: '/aftercare', label: 'Crisis Aftercare' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
