@@ -84,6 +84,7 @@ export function Navigation() {
       { href: '/checkfacts', label: 'Check the Facts' },
       { href: '/validation', label: 'Validation Practice' },
       { href: '/abc', label: 'ABC Model' },
+      { href: '/soothing', label: 'Self-Soothing Kit' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];

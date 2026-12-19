@@ -678,6 +678,15 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Self-Soothing & Five Senses Kit Vault
+  privateSelfSoothing: {
+    fields: ['title', 'sense', 'itemOrActivity', 'description', 'whenToUse', 'intensityHelped', 'notes', 'reflection'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Private ABC Model Practice Vault
   privateABCModel: {
     fields: ['titleOrSituation', 'antecedent', 'behaviorOrResponse', 'consequence', 'emotions', 'intensity', 'alternativeBehavior', 'whatHelped', 'reflection', 'notes'] as const,
@@ -692,7 +701,7 @@ export const NXX_FEATURES = {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'tolerance', 'parts', 'act', 'experiments', 'beliefs', 'modes', 'healthy-adult', 'chain', 'resourcing', 'weekly', 'morning', 'worry', 'acceptance', 'opposite-action', 'interpersonal', 'distress', 'wisemind', 'checkfacts', 'validation', 'abc', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'tolerance', 'parts', 'act', 'experiments', 'beliefs', 'modes', 'healthy-adult', 'chain', 'resourcing', 'weekly', 'morning', 'worry', 'acceptance', 'opposite-action', 'interpersonal', 'distress', 'wisemind', 'checkfacts', 'validation', 'abc', 'soothing', 'settings'] as const,
   },
   
   // Privacy Architecture
