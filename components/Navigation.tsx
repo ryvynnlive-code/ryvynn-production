@@ -81,6 +81,7 @@ export function Navigation() {
       { href: '/interpersonal', label: 'Interpersonal Effectiveness' },
       { href: '/distress', label: 'Distress Tolerance' },
       { href: '/wisemind', label: 'Wise Mind' },
+      { href: '/checkfacts', label: 'Check the Facts' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
