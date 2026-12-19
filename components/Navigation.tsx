@@ -89,6 +89,7 @@ export function Navigation() {
       { href: '/bodyscan', label: 'Body Scan' },
       { href: '/rain', label: 'RAIN Practice' },
       { href: '/breath', label: 'Mindful Breathing' },
+      { href: '/pmr', label: 'Progressive Muscle Relaxation' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
