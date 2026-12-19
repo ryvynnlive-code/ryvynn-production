@@ -80,6 +80,7 @@ export function Navigation() {
       { href: '/opposite-action', label: 'Opposite Action' },
       { href: '/interpersonal', label: 'Interpersonal Effectiveness' },
       { href: '/distress', label: 'Distress Tolerance' },
+      { href: '/wisemind', label: 'Wise Mind' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
