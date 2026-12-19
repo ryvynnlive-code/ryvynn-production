@@ -86,6 +86,7 @@ export function Navigation() {
       { href: '/abc', label: 'ABC Model' },
       { href: '/soothing', label: 'Self-Soothing Kit' },
       { href: '/metta', label: 'Loving-Kindness (Metta)' },
+      { href: '/bodyscan', label: 'Body Scan' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
