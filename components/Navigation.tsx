@@ -88,6 +88,7 @@ export function Navigation() {
       { href: '/metta', label: 'Loving-Kindness (Metta)' },
       { href: '/bodyscan', label: 'Body Scan' },
       { href: '/rain', label: 'RAIN Practice' },
+      { href: '/breath', label: 'Mindful Breathing' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
