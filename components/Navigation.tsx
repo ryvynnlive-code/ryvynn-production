@@ -95,6 +95,7 @@ export function Navigation() {
       { href: '/movement', label: 'Embodied Practices & Movement' },
       { href: '/sessions', label: 'Therapy Session Notes' },
       { href: '/anchors', label: 'Quick Anchors' },
+      { href: '/urgesurfing', label: 'Urge Surfing' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
