@@ -100,6 +100,7 @@ export function Navigation() {
       { href: '/emotions', label: 'Emotions & Feelings' },
       { href: '/defusion', label: 'Cognitive Defusion' },
       { href: '/shame', label: 'Shame Resilience' },
+      { href: '/appreciation', label: 'Self-Appreciation' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
