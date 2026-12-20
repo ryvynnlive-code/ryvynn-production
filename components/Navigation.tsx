@@ -92,7 +92,8 @@ export function Navigation() {
       { href: '/pmr', label: 'Progressive Muscle Relaxation' },
       { href: '/imagery', label: 'Visualization & Imagery' },
       { href: '/aftercare', label: 'Crisis Aftercare' },
-      { href: '/movement', label: 'Embodied Practices { href: '/aftercare', label: 'Crisis Aftercare' }, Movement' },
+      { href: '/movement', label: 'Embodied Practices & Movement' },
+      { href: '/sessions', label: 'Therapy Session Notes' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
