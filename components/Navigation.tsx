@@ -102,6 +102,7 @@ export function Navigation() {
       { href: '/shame', label: 'Shame Resilience' },
       { href: '/appreciation', label: 'Self-Appreciation' },
       { href: '/bestself', label: 'Best Possible Self' },
+      { href: '/savoring', label: 'Savoring' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
