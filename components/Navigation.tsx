@@ -104,6 +104,7 @@ export function Navigation() {
       { href: '/bestself', label: 'Best Possible Self' },
       { href: '/savoring', label: 'Savoring' },
       { href: '/curiosity', label: 'Curiosity & Learning' },
+      { href: '/awe', label: 'Awe & Wonder' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
