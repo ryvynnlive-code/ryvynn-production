@@ -99,6 +99,7 @@ export function Navigation() {
       { href: '/monitoring', label: 'Self-Monitoring' },
       { href: '/emotions', label: 'Emotions & Feelings' },
       { href: '/defusion', label: 'Cognitive Defusion' },
+      { href: '/shame', label: 'Shame Resilience' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
