@@ -97,7 +97,7 @@ export function Navigation() {
       { href: '/anchors', label: 'Quick Anchors' },
       { href: '/urgesurfing', label: 'Urge Surfing' },
       { href: '/monitoring', label: 'Self-Monitoring' },
-      { href: '/emotions', label: 'Emotion Granularity' },
+      { href: '/emotions', label: 'Emotions & Feelings' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];

@@ -806,9 +806,9 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
-  // Private Emotion Granularity & Nuanced Labeling Vault
+  // Private Emotions & Feelings Vault
   privateEmotions: {
-    fields: ['title', 'situationOrContext', 'primaryEmotion', 'intensity', 'nuancedOrSecondaryEmotions', 'bodySensations', 'associatedThoughts', 'whatThisEmotionMayBeCommunicating', 'compassionateResponse', 'reflection', 'notes'] as const,
+    fields: ['title', 'primaryEmotion', 'secondaryEmotions', 'intensity', 'bodyLocationOrSensations', 'associatedThoughts', 'contextOrTrigger', 'needOrWhatItWants', 'whatHelped', 'intensityAfter', 'selfCompassionNote', 'reflection', 'notes'] as const,
     storage: 'localStorage-encrypted',
     encryption: 'client-side-passphrase',
     alwaysFree: true,
