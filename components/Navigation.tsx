@@ -103,6 +103,7 @@ export function Navigation() {
       { href: '/appreciation', label: 'Self-Appreciation' },
       { href: '/bestself', label: 'Best Possible Self' },
       { href: '/savoring', label: 'Savoring' },
+      { href: '/curiosity', label: 'Curiosity & Learning' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
