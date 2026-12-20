@@ -138,7 +138,7 @@ export default function PrivateMonitoringPage() {
       notes: '',
     });
     setSaving(false);
-    setMessage('Urge surfing practice saved privately on this device.');
+    setMessage('Self-monitoring entry saved privately on this device.');
     setTimeout(() => setMessage(''), 3000);
   }
 

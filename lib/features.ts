@@ -806,12 +806,21 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Emotion Granularity & Nuanced Labeling Vault
+  privateEmotions: {
+    fields: ['title', 'situationOrContext', 'primaryEmotion', 'intensity', 'nuancedOrSecondaryEmotions', 'bodySensations', 'associatedThoughts', 'whatThisEmotionMayBeCommunicating', 'compassionateResponse', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'tolerance', 'parts', 'act', 'experiments', 'beliefs', 'modes', 'healthy-adult', 'chain', 'resourcing', 'weekly', 'morning', 'worry', 'acceptance', 'opposite-action', 'interpersonal', 'distress', 'wisemind', 'checkfacts', 'validation', 'abc', 'soothing', 'metta', 'bodyscan', 'rain', 'breath', 'pmr', 'imagery', 'aftercare', 'movement', 'sessions', 'anchors', 'urgesurfing', 'monitoring', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'tolerance', 'parts', 'act', 'experiments', 'beliefs', 'modes', 'healthy-adult', 'chain', 'resourcing', 'weekly', 'morning', 'worry', 'acceptance', 'opposite-action', 'interpersonal', 'distress', 'wisemind', 'checkfacts', 'validation', 'abc', 'soothing', 'metta', 'bodyscan', 'rain', 'breath', 'pmr', 'imagery', 'aftercare', 'movement', 'sessions', 'anchors', 'urgesurfing', 'monitoring', 'emotions', 'settings'] as const,
   },
   
   // Privacy Architecture
