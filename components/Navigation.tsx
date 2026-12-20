@@ -101,6 +101,7 @@ export function Navigation() {
       { href: '/defusion', label: 'Cognitive Defusion' },
       { href: '/shame', label: 'Shame Resilience' },
       { href: '/appreciation', label: 'Self-Appreciation' },
+      { href: '/bestself', label: 'Best Possible Self' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
