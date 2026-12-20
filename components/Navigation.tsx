@@ -96,6 +96,7 @@ export function Navigation() {
       { href: '/sessions', label: 'Therapy Session Notes' },
       { href: '/anchors', label: 'Quick Anchors' },
       { href: '/urgesurfing', label: 'Urge Surfing' },
+      { href: '/monitoring', label: 'Self-Monitoring' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
