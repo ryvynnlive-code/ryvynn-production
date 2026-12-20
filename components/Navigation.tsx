@@ -94,6 +94,7 @@ export function Navigation() {
       { href: '/aftercare', label: 'Crisis Aftercare' },
       { href: '/movement', label: 'Embodied Practices & Movement' },
       { href: '/sessions', label: 'Therapy Session Notes' },
+      { href: '/anchors', label: 'Quick Anchors' },
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
