@@ -111,6 +111,7 @@ export function Navigation() {
       { href: '/play', label: 'Playfulness & Spontaneity' },
       { href: '/music', label: 'Music & Sound' },
       { href: '/humor', label: 'Humor & Laughter' },
+      { href: '/kindness', label: 'Kindness & Generosity' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
