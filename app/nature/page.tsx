@@ -15,15 +15,15 @@ interface NatureEntry {
   id: string;
   date: string;
   title: string;
-  settingOrLocation: string;
+  locationOrSetting: string;
   duration: string;
-  connectionIntensity: string;
-  sensoryDetails: string;
-  whatINoticed: string;
-  emotionsDuringAfter: string;
-  bodySensations: string;
-  insightsOrPerspective: string;
-  howItServesMe: string;
+  weatherOrConditions: string;
+  sensoryExperiences: string;
+  bodySensationsBeforeAfter: string;
+  emotionsBeforeAfter: string;
+  nervousSystemShift: string;
+  insightsOrClarity: string;
+  howItSupportedMe: string;
   selfCompassionNote: string;
   reflection: string;
   notes: string;
@@ -53,15 +53,15 @@ export default function PrivateNaturePage() {
   const [entries, setEntries] = useState<NatureEntry[]>([]);
   const [form, setForm] = useState({
     title: '',
-    settingOrLocation: '',
+    locationOrSetting: '',
     duration: '',
-    connectionIntensity: '',
-    sensoryDetails: '',
-    whatINoticed: '',
-    emotionsDuringAfter: '',
-    bodySensations: '',
-    insightsOrPerspective: '',
-    howItServesMe: '',
+    weatherOrConditions: '',
+    sensoryExperiences: '',
+    bodySensationsBeforeAfter: '',
+    emotionsBeforeAfter: '',
+    nervousSystemShift: '',
+    insightsOrClarity: '',
+    howItSupportedMe: '',
     selfCompassionNote: '',
     reflection: '',
     notes: '',
@@ -113,8 +113,8 @@ export default function PrivateNaturePage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.title.trim() && !form.settingOrLocation.trim()) {
-      setMessage('Please add at least a title or the setting/location.');
+    if (!form.title.trim() && !form.locationOrSetting.trim()) {
+      setMessage('Please add at least a title or the location/setting.');
       return;
     }
     setSaving(true);
@@ -127,15 +127,15 @@ export default function PrivateNaturePage() {
     await saveEntries([newEntry, ...entries]);
     setForm({
       title: '',
-      settingOrLocation: '',
+      locationOrSetting: '',
       duration: '',
-      connectionIntensity: '',
-      sensoryDetails: '',
-      whatINoticed: '',
-      emotionsDuringAfter: '',
-      bodySensations: '',
-      insightsOrPerspective: '',
-      howItServesMe: '',
+      weatherOrConditions: '',
+      sensoryExperiences: '',
+      bodySensationsBeforeAfter: '',
+      emotionsBeforeAfter: '',
+      nervousSystemShift: '',
+      insightsOrClarity: '',
+      howItSupportedMe: '',
       selfCompassionNote: '',
       reflection: '',
       notes: '',
@@ -198,10 +198,10 @@ export default function PrivateNaturePage() {
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm text-gray-400 mb-1">Setting or location</label>
+            <label className="block text-sm text-gray-400 mb-1">Location or setting</label>
             <textarea
-              value={form.settingOrLocation}
-              onChange={(e) => setForm({ ...form, settingOrLocation: e.target.value })}
+              value={form.locationOrSetting}
+              onChange={(e) => setForm({ ...form, locationOrSetting: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
               placeholder="Where were you? Park, forest, backyard, near water..."
@@ -220,21 +220,21 @@ export default function PrivateNaturePage() {
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm text-gray-400 mb-1">Intensity of connection (1–10)</label>
+            <label className="block text-sm text-gray-400 mb-1">Weather or conditions</label>
             <input
               type="text"
-              value={form.connectionIntensity}
-              onChange={(e) => setForm({ ...form, connectionIntensity: e.target.value })}
+              value={form.weatherOrConditions}
+              onChange={(e) => setForm({ ...form, weatherOrConditions: e.target.value })}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="How connected or present with nature did you feel?"
+              placeholder="Sunny, overcast, gentle breeze, after rain..."
             />
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm text-gray-400 mb-1">Sensory details</label>
+            <label className="block text-sm text-gray-400 mb-1">Sensory experiences</label>
             <textarea
-              value={form.sensoryDetails}
-              onChange={(e) => setForm({ ...form, sensoryDetails: e.target.value })}
+              value={form.sensoryExperiences}
+              onChange={(e) => setForm({ ...form, sensoryExperiences: e.target.value })}
               rows={3}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
               placeholder="What did you see, hear, smell, touch, or feel?"
@@ -242,43 +242,43 @@ export default function PrivateNaturePage() {
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm text-gray-400 mb-1">What I noticed</label>
+            <label className="block text-sm text-gray-400 mb-1">Body sensations before / after</label>
             <textarea
-              value={form.whatINoticed}
-              onChange={(e) => setForm({ ...form, whatINoticed: e.target.value })}
+              value={form.bodySensationsBeforeAfter}
+              onChange={(e) => setForm({ ...form, bodySensationsBeforeAfter: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Patterns, wildlife, weather, your own responses..."
+              placeholder="Tension easing, more grounded, expansive, alive..."
             />
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm text-gray-400 mb-1">Emotions during / after</label>
+            <label className="block text-sm text-gray-400 mb-1">Emotions before / after</label>
             <textarea
-              value={form.emotionsDuringAfter}
-              onChange={(e) => setForm({ ...form, emotionsDuringAfter: e.target.value })}
+              value={form.emotionsBeforeAfter}
+              onChange={(e) => setForm({ ...form, emotionsBeforeAfter: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Calm, awe, joy, peace, gratitude..."
+              placeholder="From restless to calm, more present, grateful..."
             />
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm text-gray-400 mb-1">Body sensations</label>
+            <label className="block text-sm text-gray-400 mb-1">Nervous system shift</label>
             <textarea
-              value={form.bodySensations}
-              onChange={(e) => setForm({ ...form, bodySensations: e.target.value })}
+              value={form.nervousSystemShift}
+              onChange={(e) => setForm({ ...form, nervousSystemShift: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Grounded, relaxed, expansive, alive..."
+              placeholder="More regulated, settled, activated in a healthy way..."
             />
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm text-gray-400 mb-1">Insights or perspective</label>
+            <label className="block text-sm text-gray-400 mb-1">Insights or clarity</label>
             <textarea
-              value={form.insightsOrPerspective}
-              onChange={(e) => setForm({ ...form, insightsOrPerspective: e.target.value })}
+              value={form.insightsOrClarity}
+              onChange={(e) => setForm({ ...form, insightsOrClarity: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
               placeholder="What shifted in how you see things?"
@@ -286,13 +286,13 @@ export default function PrivateNaturePage() {
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm text-gray-400 mb-1">How this serves me</label>
+            <label className="block text-sm text-gray-400 mb-1">How this supported me</label>
             <textarea
-              value={form.howItServesMe}
-              onChange={(e) => setForm({ ...form, howItServesMe: e.target.value })}
+              value={form.howItSupportedMe}
+              onChange={(e) => setForm({ ...form, howItSupportedMe: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Restoration, perspective, belonging..."
+              placeholder="Restoration, perspective, belonging, regulation..."
             />
           </div>
 
@@ -358,17 +358,17 @@ export default function PrivateNaturePage() {
                       Delete
                     </button>
                   </div>
-                  {entry.settingOrLocation && (
-                    <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Setting:</span> {entry.settingOrLocation}</p>
+                  {entry.locationOrSetting && (
+                    <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Setting:</span> {entry.locationOrSetting}</p>
                   )}
-                  {entry.connectionIntensity && (
-                    <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Intensity:</span> {entry.connectionIntensity}</p>
+                  {entry.weatherOrConditions && (
+                    <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Conditions:</span> {entry.weatherOrConditions}</p>
                   )}
-                  {entry.sensoryDetails && (
-                    <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Senses:</span> {entry.sensoryDetails}</p>
+                  {entry.sensoryExperiences && (
+                    <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Senses:</span> {entry.sensoryExperiences}</p>
                   )}
-                  {entry.emotionsDuringAfter && (
-                    <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Emotions:</span> {entry.emotionsDuringAfter}</p>
+                  {entry.emotionsBeforeAfter && (
+                    <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Emotions:</span> {entry.emotionsBeforeAfter}</p>
                   )}
                   {entry.reflection && (
                     <p className="text-sm text-gray-400 mt-2 italic">{entry.reflection}</p>
