@@ -106,6 +106,8 @@ export function Navigation() {
       { href: '/curiosity', label: 'Curiosity & Learning' },
       { href: '/awe', label: 'Awe & Wonder' },
       { href: '/flow', label: 'Flow & Engagement' },
+      { href: '/nature', label: 'Nature Connection' },
+
       { href: '/settings', label: tf('settings') },
     ] : []),
   ];
