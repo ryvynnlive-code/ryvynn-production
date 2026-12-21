@@ -108,6 +108,7 @@ export function Navigation() {
       { href: '/flow', label: 'Flow & Engagement' },
       { href: '/nature', label: 'Nature Connection' },
       { href: '/creativity', label: 'Creativity & Expression' },
+      { href: '/play', label: 'Playfulness & Spontaneity' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
