@@ -109,6 +109,7 @@ export function Navigation() {
       { href: '/nature', label: 'Nature Connection' },
       { href: '/creativity', label: 'Creativity & Expression' },
       { href: '/play', label: 'Playfulness & Spontaneity' },
+      { href: '/music', label: 'Music & Sound' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
