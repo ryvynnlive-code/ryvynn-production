@@ -113,6 +113,7 @@ export function Navigation() {
       { href: '/humor', label: 'Humor & Laughter' },
       { href: '/kindness', label: 'Kindness & Generosity' },
       { href: '/meaning', label: 'Meaning-Making & Purpose' },
+      { href: '/legacy', label: 'Legacy & Contribution' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
