@@ -118,6 +118,7 @@ export function Navigation() {
       { href: '/shadow', label: 'Shadow Work & Integration' },
       { href: '/innercritic', label: 'Inner Critic Dialogue' },
       { href: '/innerchild', label: 'Inner Child Dialogue' },
+      { href: '/futureself', label: 'Future Self Dialogue' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
