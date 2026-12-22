@@ -1020,6 +1020,14 @@ export default function DashboardPage() {
             <h3 className="font-bold text-white text-sm mb-1">Inner Child Dialogue</h3>
             <p className="text-xs text-gray-500">Private device-only space to hear the younger part, meet its needs, and practice reparenting responses</p>
           </Link>
+                    <Link
+            href="/futureself"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🔮</div>
+            <h3 className="font-bold text-white text-sm mb-1">Future Self Dialogue</h3>
+            <p className="text-xs text-gray-500">Private device-only space to consult your wise future self and align present choices</p>
+          </Link>
           <Link
             href="/urgesurfing"
             className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
