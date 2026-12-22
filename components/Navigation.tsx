@@ -116,6 +116,7 @@ export function Navigation() {
       { href: '/legacy', label: 'Legacy & Contribution' },
       { href: '/dreams', label: 'Dreams & Symbols' },
       { href: '/shadow', label: 'Shadow Work & Integration' },
+      { href: '/innercritic', label: 'Inner Critic Dialogue' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
