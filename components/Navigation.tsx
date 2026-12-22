@@ -115,6 +115,7 @@ export function Navigation() {
       { href: '/meaning', label: 'Meaning-Making & Purpose' },
       { href: '/legacy', label: 'Legacy & Contribution' },
       { href: '/dreams', label: 'Dreams & Symbols' },
+      { href: '/shadow', label: 'Shadow Work & Integration' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
