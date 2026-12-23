@@ -124,7 +124,7 @@ export function Navigation() {
       { href: '/selftrust', label: 'Self-Trust & Inner Authority' },
       { href: '/leadership', label: 'Self-Leadership & Agency' },
       { href: '/efficacy', label: 'Self-Efficacy & Mastery' },
-      { href: '/efficacy', label: 'Evidence of Agency & Self-Efficacy' },
+      { href: '/dialectical', label: 'Dialectical Thinking & Both/And' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
