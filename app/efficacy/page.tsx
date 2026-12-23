@@ -15,17 +15,16 @@ interface EfficacyEntry {
   id: string;
   date: string;
   title: string;
-  situationOrChallenge: string;
-  actionOrChoiceIMade: string;
-  whatMadeThisAgency: string;
-  valuesOrNeedsServed: string;
-  outcomeOrWhatHappened: string;
-  bodySensationsOrFeelings: string;
-  whatThisShowsAboutMyCapacity: string;
-  howICanDrawOnThisNextTime: string;
-  intensityOfSelfEfficacyBefore: string;
-  intensityOfSelfEfficacyAfter: string;
-  selfCompassionOrAcknowledgment: string;
+  situationOrDomain: string;
+  masteryExperience: string;
+  whatWasDifficult: string;
+  evidenceOfCapability: string;
+  intensityOfEfficacyBefore: string;
+  intensityOfEfficacyAfter: string;
+  emotionalAndPhysicalState: string;
+  whatHelpedBuildEfficacy: string;
+  nextSmallStep: string;
+  selfCompassionNote: string;
   reflection: string;
   notes: string;
 }
@@ -35,7 +34,7 @@ function getOrSetPassphrase(): string | null {
   let pass = localStorage.getItem(PASSPHRASE_KEY);
   if (!pass) {
     pass = window.prompt(
-      'Set a private passphrase for your encrypted Evidence of Agency & Self-Efficacy vault.\n\nThis stays only on this device. Server never sees it. Choose something strong and memorable — it cannot be recovered if lost.'
+      'Set a private passphrase for your encrypted Self-Efficacy & Mastery Experiences vault.\n\nThis stays only on this device. Server never sees it. Choose something strong and memorable — it cannot be recovered if lost.'
     );
     if (pass && pass.trim()) {
       localStorage.setItem(PASSPHRASE_KEY, pass.trim());
@@ -54,17 +53,16 @@ export default function PrivateEfficacyPage() {
   const [entries, setEntries] = useState<EfficacyEntry[]>([]);
   const [form, setForm] = useState({
     title: '',
-    situationOrChallenge: '',
-    actionOrChoiceIMade: '',
-    whatMadeThisAgency: '',
-    valuesOrNeedsServed: '',
-    outcomeOrWhatHappened: '',
-    bodySensationsOrFeelings: '',
-    whatThisShowsAboutMyCapacity: '',
-    howICanDrawOnThisNextTime: '',
-    intensityOfSelfEfficacyBefore: '',
-    intensityOfSelfEfficacyAfter: '',
-    selfCompassionOrAcknowledgment: '',
+    situationOrDomain: '',
+    masteryExperience: '',
+    whatWasDifficult: '',
+    evidenceOfCapability: '',
+    intensityOfEfficacyBefore: '',
+    intensityOfEfficacyAfter: '',
+    emotionalAndPhysicalState: '',
+    whatHelpedBuildEfficacy: '',
+    nextSmallStep: '',
+    selfCompassionNote: '',
     reflection: '',
     notes: '',
   });
@@ -126,17 +124,16 @@ export default function PrivateEfficacyPage() {
       await saveEntries(next);
       setForm({
         title: '',
-        situationOrChallenge: '',
-        actionOrChoiceIMade: '',
-        whatMadeThisAgency: '',
-        valuesOrNeedsServed: '',
-        outcomeOrWhatHappened: '',
-        bodySensationsOrFeelings: '',
-        whatThisShowsAboutMyCapacity: '',
-        howICanDrawOnThisNextTime: '',
-        intensityOfSelfEfficacyBefore: '',
-        intensityOfSelfEfficacyAfter: '',
-        selfCompassionOrAcknowledgment: '',
+        situationOrDomain: '',
+        masteryExperience: '',
+        whatWasDifficult: '',
+        evidenceOfCapability: '',
+        intensityOfEfficacyBefore: '',
+        intensityOfEfficacyAfter: '',
+        emotionalAndPhysicalState: '',
+        whatHelpedBuildEfficacy: '',
+        nextSmallStep: '',
+        selfCompassionNote: '',
         reflection: '',
         notes: '',
       });
@@ -172,9 +169,9 @@ export default function PrivateEfficacyPage() {
           <Link href="/dashboard" className="text-sm text-gray-500 hover:text-ryvynn-purple">
             ← Back to Sanctuary
           </Link>
-          <h1 className="text-3xl font-bold mt-2 mb-1">Evidence of Agency & Self-Efficacy</h1>
+          <h1 className="text-3xl font-bold mt-2 mb-1">Self-Efficacy & Mastery Experiences</h1>
           <p className="text-gray-400 text-sm">
-            Private device-only space to collect real examples of times you exercised choice, took action aligned with your values, or demonstrated capacity — especially in difficult moments. Reviewing these strengthens self-efficacy for recovery, trauma healing, and daily life.
+            Private device-only space to record mastery experiences, notice evidence of your capability, track shifts in self-efficacy, and identify the next small step that builds confidence.
           </p>
         </div>
 
@@ -194,129 +191,118 @@ export default function PrivateEfficacyPage() {
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="A short name for this example of agency"
+              placeholder="A short name for this mastery experience"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Situation or challenge</label>
+            <label className="block text-sm text-gray-400 mb-1">Situation or domain</label>
+            <input
+              type="text"
+              value={form.situationOrDomain}
+              onChange={(e) => setForm({ ...form, situationOrDomain: e.target.value })}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="Recovery, relationships, skill, work, self-care, boundary..."
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm text-gray-400 mb-1">Mastery experience (what you did or accomplished)</label>
             <textarea
-              value={form.situationOrChallenge}
-              onChange={(e) => setForm({ ...form, situationOrChallenge: e.target.value })}
+              value={form.masteryExperience}
+              onChange={(e) => setForm({ ...form, masteryExperience: e.target.value })}
               rows={3}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="What difficult situation, craving, conflict, fear, or decision were you facing?"
+              placeholder="What you attempted, practiced, or completed — even a small step counts"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Action or choice I made</label>
+            <label className="block text-sm text-gray-400 mb-1">What was difficult</label>
             <textarea
-              value={form.actionOrChoiceIMade}
-              onChange={(e) => setForm({ ...form, actionOrChoiceIMade: e.target.value })}
-              rows={3}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="What did you actually do, say, choose, or refrain from doing?"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm text-gray-400 mb-1">What made this an act of agency</label>
-            <textarea
-              value={form.whatMadeThisAgency}
-              onChange={(e) => setForm({ ...form, whatMadeThisAgency: e.target.value })}
+              value={form.whatWasDifficult}
+              onChange={(e) => setForm({ ...form, whatWasDifficult: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="How did this reflect choice, ownership, or alignment with your values rather than pure reaction or external pressure?"
+              placeholder="Challenges, fears, or obstacles you faced"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Values or needs served</label>
+            <label className="block text-sm text-gray-400 mb-1">Evidence of capability (what this shows about you)</label>
             <textarea
-              value={form.valuesOrNeedsServed}
-              onChange={(e) => setForm({ ...form, valuesOrNeedsServed: e.target.value })}
+              value={form.evidenceOfCapability}
+              onChange={(e) => setForm({ ...form, evidenceOfCapability: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Which personal values, needs, or recovery goals did this action honor?"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm text-gray-400 mb-1">Outcome or what happened</label>
-            <textarea
-              value={form.outcomeOrWhatHappened}
-              onChange={(e) => setForm({ ...form, outcomeOrWhatHappened: e.target.value })}
-              rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="What resulted, even if imperfect? What did you learn?"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm text-gray-400 mb-1">Body sensations or feelings</label>
-            <textarea
-              value={form.bodySensationsOrFeelings}
-              onChange={(e) => setForm({ ...form, bodySensationsOrFeelings: e.target.value })}
-              rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="How did it feel in your body before, during, or after?"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm text-gray-400 mb-1">What this shows about my capacity</label>
-            <textarea
-              value={form.whatThisShowsAboutMyCapacity}
-              onChange={(e) => setForm({ ...form, whatThisShowsAboutMyCapacity: e.target.value })}
-              rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="What strength, skill, or resource does this example reveal that you already possess?"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm text-gray-400 mb-1">How I can draw on this next time</label>
-            <textarea
-              value={form.howICanDrawOnThisNextTime}
-              onChange={(e) => setForm({ ...form, howICanDrawOnThisNextTime: e.target.value })}
-              rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="What reminder, small step, or inner resource can you call on in a similar future moment?"
+              placeholder="What this experience reveals about your strength, skill, or resilience"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm text-gray-400 mb-1">Self-efficacy intensity before recalling (1-10)</label>
+              <label className="block text-sm text-gray-400 mb-1">Efficacy intensity before (1–10)</label>
               <input
                 type="text"
-                value={form.intensityOfSelfEfficacyBefore}
-                onChange={(e) => setForm({ ...form, intensityOfSelfEfficacyBefore: e.target.value })}
+                value={form.intensityOfEfficacyBefore}
+                onChange={(e) => setForm({ ...form, intensityOfEfficacyBefore: e.target.value })}
                 className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-                placeholder="1-10"
+                placeholder="1–10"
               />
             </div>
             <div>
-              <label className="block text-sm text-gray-400 mb-1">Self-efficacy intensity after (1-10)</label>
+              <label className="block text-sm text-gray-400 mb-1">Efficacy intensity after (1–10)</label>
               <input
                 type="text"
-                value={form.intensityOfSelfEfficacyAfter}
-                onChange={(e) => setForm({ ...form, intensityOfSelfEfficacyAfter: e.target.value })}
+                value={form.intensityOfEfficacyAfter}
+                onChange={(e) => setForm({ ...form, intensityOfEfficacyAfter: e.target.value })}
                 className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-                placeholder="1-10"
+                placeholder="1–10"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Self-compassion or acknowledgment</label>
+            <label className="block text-sm text-gray-400 mb-1">Emotional and physical state</label>
             <textarea
-              value={form.selfCompassionOrAcknowledgment}
-              onChange={(e) => setForm({ ...form, selfCompassionOrAcknowledgment: e.target.value })}
+              value={form.emotionalAndPhysicalState}
+              onChange={(e) => setForm({ ...form, emotionalAndPhysicalState: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="What would you say to yourself about this evidence of your capacity?"
+              placeholder="How your body and emotions felt before/during/after"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm text-gray-400 mb-1">What helped build efficacy</label>
+            <textarea
+              value={form.whatHelpedBuildEfficacy}
+              onChange={(e) => setForm({ ...form, whatHelpedBuildEfficacy: e.target.value })}
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="Preparation, support, self-talk, past successes, small steps..."
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm text-gray-400 mb-1">Next small step</label>
+            <textarea
+              value={form.nextSmallStep}
+              onChange={(e) => setForm({ ...form, nextSmallStep: e.target.value })}
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="One concrete next action that continues building confidence"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm text-gray-400 mb-1">Self-compassion note</label>
+            <textarea
+              value={form.selfCompassionNote}
+              onChange={(e) => setForm({ ...form, selfCompassionNote: e.target.value })}
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="A kind message to yourself about this experience"
             />
           </div>
 
@@ -327,18 +313,18 @@ export default function PrivateEfficacyPage() {
               onChange={(e) => setForm({ ...form, reflection: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Any additional insights, patterns, or gentle observations"
+              placeholder="What you notice about your growing sense of capability"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Notes</label>
+            <label className="block text-sm text-gray-400 mb-1">Additional notes</label>
             <textarea
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Anything else you want to keep private with this entry"
+              placeholder="Anything else you want to keep private here"
             />
           </div>
 
@@ -347,21 +333,21 @@ export default function PrivateEfficacyPage() {
             disabled={saving}
             className="w-full bg-ryvynn-purple hover:bg-ryvynn-purple/90 text-white font-medium py-2.5 rounded-lg transition disabled:opacity-50"
           >
-            {saving ? 'Saving privately...' : 'Save Entry Privately'}
+            {saving ? 'Saving privately...' : 'Save Efficacy Entry'}
           </button>
         </form>
 
         <div className="space-y-4">
-          <h2 className="text-xl font-semibold">Your Private Evidence of Agency</h2>
+          <h2 className="text-xl font-semibold">Your Private Entries</h2>
           {entries.length === 0 ? (
-            <p className="text-gray-500 text-sm">No entries yet. When you are ready, record one real example of your agency — even a small one.</p>
+            <p className="text-gray-500 text-sm">No entries yet. Your first mastery experience will appear here, encrypted on this device only.</p>
           ) : (
             entries.map((entry) => (
               <div key={entry.id} className="bg-gray-900/40 border border-gray-800 rounded-xl p-4">
                 <div className="flex justify-between items-start mb-2">
                   <div>
+                    <p className="font-medium">{entry.title || 'Untitled entry'}</p>
                     <p className="text-xs text-gray-500">{entry.date}</p>
-                    {entry.title && <h3 className="font-medium">{entry.title}</h3>}
                   </div>
                   <button
                     onClick={() => deleteEntry(entry.id)}
@@ -370,18 +356,16 @@ export default function PrivateEfficacyPage() {
                     Delete
                   </button>
                 </div>
-                {entry.situationOrChallenge && (
-                  <p className="text-sm mb-1"><span className="text-gray-400">Situation:</span> {entry.situationOrChallenge}</p>
-                )}
-                {entry.actionOrChoiceIMade && (
-                  <p className="text-sm mb-1"><span className="text-gray-400">Action:</span> {entry.actionOrChoiceIMade}</p>
-                )}
-                {entry.whatThisShowsAboutMyCapacity && (
-                  <p className="text-sm mb-1"><span className="text-gray-400">Capacity shown:</span> {entry.whatThisShowsAboutMyCapacity}</p>
-                )}
-                {entry.reflection && (
-                  <p className="text-sm text-gray-300 mt-2">{entry.reflection}</p>
-                )}
+                <div className="text-sm text-gray-300 space-y-1">
+                  {entry.situationOrDomain && <p><span className="text-gray-500">Domain:</span> {entry.situationOrDomain}</p>}
+                  {entry.masteryExperience && <p><span className="text-gray-500">Experience:</span> {entry.masteryExperience}</p>}
+                  {entry.evidenceOfCapability && <p><span className="text-gray-500">Evidence:</span> {entry.evidenceOfCapability}</p>}
+                  {(entry.intensityOfEfficacyBefore || entry.intensityOfEfficacyAfter) && (
+                    <p className="text-xs text-gray-500">
+                      Efficacy intensity: {entry.intensityOfEfficacyBefore || '–'} → {entry.intensityOfEfficacyAfter || '–'}
+                    </p>
+                  )}
+                </div>
               </div>
             ))
           )}

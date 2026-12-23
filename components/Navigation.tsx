@@ -123,6 +123,7 @@ export function Navigation() {
       { href: '/intuition', label: 'Intuition & Inner Wisdom' },
       { href: '/selftrust', label: 'Self-Trust & Inner Authority' },
       { href: '/leadership', label: 'Self-Leadership & Agency' },
+      { href: '/efficacy', label: 'Self-Efficacy & Mastery' },
       { href: '/efficacy', label: 'Evidence of Agency & Self-Efficacy' },
 
       { href: '/settings', label: tf('settings') },
