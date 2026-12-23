@@ -119,6 +119,7 @@ export function Navigation() {
       { href: '/innercritic', label: 'Inner Critic Dialogue' },
       { href: '/innerchild', label: 'Inner Child Dialogue' },
       { href: '/futureself', label: 'Future Self Dialogue' },
+      { href: '/pastself', label: 'Past Self Dialogue' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
