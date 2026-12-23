@@ -1013,9 +1013,9 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
-  // Private Inner Wisdom & Intuition Dialogue Vault
+  // Private Intuition & Inner Wisdom Vault
   privateIntuition: {
-    fields: ['title', 'situationOrQuestion', 'bodyOrGutSense', 'initialThought', 'whatIntuitionSays', 'evidenceOrSynchronicities', 'valuesAlignment', 'intensityOfClarity', 'actionInspired', 'whatShiftedOrFeltDifferent', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    fields: ['title', 'situationOrQuestion', 'whatIntuitionSaid', 'bodySensationsOrGutFeel', 'rationalMindPerspective', 'whatIDidOrChose', 'outcomeOrLearning', 'intensityOfClarityBefore', 'intensityOfClarityAfter', 'whatHelpedAccessIntuition', 'selfCompassionNote', 'reflection', 'notes'] as const,
     storage: 'localStorage-encrypted',
     encryption: 'client-side-passphrase',
     alwaysFree: true,

@@ -120,6 +120,7 @@ export function Navigation() {
       { href: '/innerchild', label: 'Inner Child Dialogue' },
       { href: '/futureself', label: 'Future Self Dialogue' },
       { href: '/pastself', label: 'Past Self Dialogue' },
+      { href: '/intuition', label: 'Intuition & Inner Wisdom' },
       { href: '/intuition', label: 'Inner Wisdom & Intuition' },
 
       { href: '/settings', label: tf('settings') },
