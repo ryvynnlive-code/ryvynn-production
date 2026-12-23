@@ -121,7 +121,7 @@ export function Navigation() {
       { href: '/futureself', label: 'Future Self Dialogue' },
       { href: '/pastself', label: 'Past Self Dialogue' },
       { href: '/intuition', label: 'Intuition & Inner Wisdom' },
-      { href: '/intuition', label: 'Inner Wisdom & Intuition' },
+      { href: '/selftrust', label: 'Self-Trust & Inner Authority' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
