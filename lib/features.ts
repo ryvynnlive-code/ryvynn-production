@@ -1031,12 +1031,30 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Self-Leadership & Inner Leadership Vault
+  privateSelfLeadership: {
+    fields: ['title', 'leadershipChallengeOrDecision', 'howILeadMyselfInThis', 'valuesThisServes', 'innerGuidanceOrVoice', 'fearsOrResistance', 'bodySensationsOfLeadership', 'smallCommittedAction', 'intensityOfSelfLeadershipBefore', 'intensityOfSelfLeadershipAfter', 'whatHelpedStrengthenLeadership', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
+  // Private Self-Leadership & Agency Vault
+  privateLeadership: {
+    fields: ['title', 'situationOrChallenge', 'opportunityForLeadership', 'whatAgencyMeansHere', 'valuesGuidingTheChoice', 'actionTakenOrPlanned', 'fearsOrResistance', 'bodySensationsOfAgency', 'intensityOfAgencyBefore', 'intensityOfAgencyAfter', 'whatHelpedClaimAgency', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'tolerance', 'parts', 'act', 'experiments', 'beliefs', 'modes', 'healthy-adult', 'chain', 'resourcing', 'weekly', 'morning', 'worry', 'acceptance', 'opposite-action', 'interpersonal', 'distress', 'wisemind', 'checkfacts', 'validation', 'abc', 'soothing', 'metta', 'bodyscan', 'rain', 'breath', 'pmr', 'imagery', 'aftercare', 'movement', 'sessions', 'anchors', 'urgesurfing', 'monitoring', 'emotions', 'defusion', 'shame', 'appreciation', 'bestself', 'savoring', 'curiosity', 'awe', 'flow', 'nature', 'creativity', 'play', 'music', 'humor', 'kindness', 'meaning', 'legacy', 'dreams', 'shadow', 'innercritic', 'innerchild', 'futureself', 'pastself', 'intuition', 'selftrust', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'tolerance', 'parts', 'act', 'experiments', 'beliefs', 'modes', 'healthy-adult', 'chain', 'resourcing', 'weekly', 'morning', 'worry', 'acceptance', 'opposite-action', 'interpersonal', 'distress', 'wisemind', 'checkfacts', 'validation', 'abc', 'soothing', 'metta', 'bodyscan', 'rain', 'breath', 'pmr', 'imagery', 'aftercare', 'movement', 'sessions', 'anchors', 'urgesurfing', 'monitoring', 'emotions', 'defusion', 'shame', 'appreciation', 'bestself', 'savoring', 'curiosity', 'awe', 'flow', 'nature', 'creativity', 'play', 'music', 'humor', 'kindness', 'meaning', 'legacy', 'dreams', 'shadow', 'innercritic', 'innerchild', 'futureself', 'pastself', 'intuition', 'selftrust', 'selfleadership', 'settings'] as const,
   },
   
   // Privacy Architecture

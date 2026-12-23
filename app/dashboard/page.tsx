@@ -1052,6 +1052,22 @@ export default function DashboardPage() {
             <h3 className="font-bold text-white text-sm mb-1">Self-Trust & Inner Authority</h3>
             <p className="text-xs text-gray-500">Private device-only space to strengthen trust in your own knowing and practice choosing from inner authority</p>
           </Link>
+          <Link
+            href="/leadership"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">👑</div>
+            <h3 className="font-bold text-white text-sm mb-1">Self-Leadership & Agency</h3>
+            <p className="text-xs text-gray-500">Private device-only space to claim personal agency, align actions with values, and practice leading yourself</p>
+          </Link>
+          <Link
+            href="/selfleadership"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">👑</div>
+            <h3 className="font-bold text-white text-sm mb-1">Self-Leadership & Inner Leadership</h3>
+            <p className="text-xs text-gray-500">Private device-only space to practice leading yourself with clarity, courage, and compassion</p>
+          </Link>
 
           <Link
             href="/urgesurfing"

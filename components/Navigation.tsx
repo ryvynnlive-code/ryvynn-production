@@ -122,6 +122,7 @@ export function Navigation() {
       { href: '/pastself', label: 'Past Self Dialogue' },
       { href: '/intuition', label: 'Intuition & Inner Wisdom' },
       { href: '/selftrust', label: 'Self-Trust & Inner Authority' },
+      { href: '/leadership', label: 'Self-Leadership & Agency' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
