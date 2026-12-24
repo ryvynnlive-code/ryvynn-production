@@ -128,6 +128,7 @@ export function Navigation() {
       { href: '/compassion-break', label: 'Compassion Break Practice' },
       { href: '/self-kindness', label: 'Self-Kindness Practice' },
       { href: '/self-letter', label: 'Compassionate Letter to Self' },
+      { href: '/mantra', label: 'Personal Mantra & Affirmation' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),

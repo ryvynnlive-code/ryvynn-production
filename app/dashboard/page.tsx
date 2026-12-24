@@ -1100,6 +1100,14 @@ export default function DashboardPage() {
             <h3 className="font-bold text-white text-sm mb-1">Compassionate Letter to Self</h3>
             <p className="text-xs text-gray-500">Private device-only space to write unsent letters of kindness and understanding to yourself</p>
           </Link>
+          <Link
+            href="/mantra"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
+            <h3 className="font-bold text-white text-sm mb-1">Personal Mantra & Affirmation</h3>
+            <p className="text-xs text-gray-500">Private device-only space to create and practice personal mantras and affirmations</p>
+          </Link>
 
           <Link
             href="/urgesurfing"
