@@ -125,7 +125,7 @@ export function Navigation() {
       { href: '/leadership', label: 'Self-Leadership & Agency' },
       { href: '/efficacy', label: 'Self-Efficacy & Mastery' },
       { href: '/dialectical', label: 'Dialectical Thinking & Both/And' },
-      { href: '/compassion-break', label: 'Self-Compassion Break' },
+      { href: '/compassion-break', label: 'Compassion Break Practice' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),

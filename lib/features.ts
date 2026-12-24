@@ -1067,9 +1067,9 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
-  // Private Self-Compassion Break Practice Vault
+  // Private Compassion Break Practice Vault
   privateCompassionBreak: {
-    fields: ['title', 'situationOrTrigger', 'mindfulnessOfSuffering', 'commonHumanity', 'selfKindnessPhrase', 'intensityBefore', 'intensityAfter', 'bodyResponse', 'whatHelped', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    fields: ['title', 'situationOrTrigger', 'mindfulnessOfSuffering', 'commonHumanity', 'selfKindnessPhraseOrAction', 'intensityOfSufferingBefore', 'intensityOfSufferingAfter', 'bodySensations', 'emotionsPresent', 'whatHelped', 'selfCompassionNote', 'reflection', 'notes'] as const,
     storage: 'localStorage-encrypted',
     encryption: 'client-side-passphrase',
     alwaysFree: true,

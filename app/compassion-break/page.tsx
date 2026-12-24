@@ -18,10 +18,11 @@ interface CompassionBreakEntry {
   situationOrTrigger: string;
   mindfulnessOfSuffering: string;
   commonHumanity: string;
-  selfKindnessPhrase: string;
-  intensityBefore: string;
-  intensityAfter: string;
-  bodyResponse: string;
+  selfKindnessPhraseOrAction: string;
+  intensityOfSufferingBefore: string;
+  intensityOfSufferingAfter: string;
+  bodySensations: string;
+  emotionsPresent: string;
   whatHelped: string;
   selfCompassionNote: string;
   reflection: string;
@@ -33,7 +34,7 @@ function getOrSetPassphrase(): string | null {
   let pass = localStorage.getItem(PASSPHRASE_KEY);
   if (!pass) {
     pass = window.prompt(
-      'Set a private passphrase for your encrypted Self-Compassion Break Practice vault.\n\nThis stays only on this device. Server never sees it. Choose something strong and memorable — it cannot be recovered if lost.'
+      'Set a private passphrase for your encrypted Compassion Break Practice vault.\n\nThis stays only on this device. Server never sees it. Choose something strong and memorable — it cannot be recovered if lost.'
     );
     if (pass && pass.trim()) {
       localStorage.setItem(PASSPHRASE_KEY, pass.trim());
@@ -55,10 +56,11 @@ export default function PrivateCompassionBreakPage() {
     situationOrTrigger: '',
     mindfulnessOfSuffering: '',
     commonHumanity: '',
-    selfKindnessPhrase: '',
-    intensityBefore: '',
-    intensityAfter: '',
-    bodyResponse: '',
+    selfKindnessPhraseOrAction: '',
+    intensityOfSufferingBefore: '',
+    intensityOfSufferingAfter: '',
+    bodySensations: '',
+    emotionsPresent: '',
     whatHelped: '',
     selfCompassionNote: '',
     reflection: '',
@@ -125,10 +127,11 @@ export default function PrivateCompassionBreakPage() {
         situationOrTrigger: '',
         mindfulnessOfSuffering: '',
         commonHumanity: '',
-        selfKindnessPhrase: '',
-        intensityBefore: '',
-        intensityAfter: '',
-        bodyResponse: '',
+        selfKindnessPhraseOrAction: '',
+        intensityOfSufferingBefore: '',
+        intensityOfSufferingAfter: '',
+        bodySensations: '',
+        emotionsPresent: '',
         whatHelped: '',
         selfCompassionNote: '',
         reflection: '',
@@ -142,13 +145,17 @@ export default function PrivateCompassionBreakPage() {
     }
   }
 
+  async function deleteEntry(id: string) {
+    if (!confirm('Permanently delete this private entry from this device?')) return;
+    const next = entries.filter((e) => e.id !== id);
+    await saveEntries(next);
+    setMessage('Entry deleted.');
+  }
+
   if (authLoading || loading) {
     return (
       <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ryvynn-purple mx-auto mb-4"></div>
-          <p>Loading your private vault...</p>
-        </div>
+        <p className="text-gray-400">Loading your private vault...</p>
       </div>
     );
   }
@@ -157,176 +164,220 @@ export default function PrivateCompassionBreakPage() {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="max-w-3xl mx-auto px-4 py-8">
         <div className="mb-6">
-          <Link href="/dashboard" className="text-ryvynn-purple hover:underline text-sm">
+          <Link href="/dashboard" className="text-sm text-gray-500 hover:text-ryvynn-purple">
             ← Back to Sanctuary
           </Link>
-        </div>
-
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2">Self-Compassion Break</h1>
-          <p className="text-gray-400">
-            Private device-only practice space for Kristin Neff–inspired self-compassion breaks: mindfulness of suffering, common humanity, and self-kindness.
+          <h1 className="text-3xl font-bold mt-2 mb-1">Compassion Break Practice</h1>
+          <p className="text-gray-400 text-sm">
+            Private device-only space to practice the three components of self-compassion in moments of suffering: mindfulness of pain, common humanity, and self-kindness.
           </p>
         </div>
 
         <PrivacyAssurance />
 
-        <form onSubmit={handleSubmit} className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 mb-8 space-y-4">
+        {message && (
+          <div className="mb-4 p-3 bg-green-950/50 border border-green-800 rounded-lg text-green-300 text-sm">
+            {message}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4 mb-10 bg-gray-900/30 border border-gray-800 rounded-xl p-5">
           <div>
-            <label className="block text-sm font-medium mb-1">Title (optional)</label>
+            <label className="block text-sm text-gray-400 mb-1">Title (optional)</label>
             <input
               type="text"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white"
-              placeholder="e.g., After difficult conversation"
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="A short name for this compassion break"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Situation or Trigger</label>
+            <label className="block text-sm text-gray-400 mb-1">Situation or Trigger</label>
             <textarea
               value={form.situationOrTrigger}
               onChange={(e) => setForm({ ...form, situationOrTrigger: e.target.value })}
-              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white h-24"
-              placeholder="What happened? What was the moment of difficulty or pain?"
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="What is happening or what triggered the suffering?"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Mindfulness of Suffering</label>
+            <label className="block text-sm text-gray-400 mb-1">Mindfulness of Suffering</label>
             <textarea
               value={form.mindfulnessOfSuffering}
               onChange={(e) => setForm({ ...form, mindfulnessOfSuffering: e.target.value })}
-              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white h-20"
-              placeholder="This is a moment of suffering. This hurts. I am feeling..."
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="This is a moment of suffering... (acknowledge the pain without judgment)"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Common Humanity</label>
+            <label className="block text-sm text-gray-400 mb-1">Common Humanity</label>
             <textarea
               value={form.commonHumanity}
               onChange={(e) => setForm({ ...form, commonHumanity: e.target.value })}
-              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white h-20"
-              placeholder="Suffering is part of life. Others feel this way too. I am not alone..."
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="Suffering is a part of life / I am not alone in this..."
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Self-Kindness Phrase</label>
+            <label className="block text-sm text-gray-400 mb-1">Self-Kindness Phrase or Action</label>
             <textarea
-              value={form.selfKindnessPhrase}
-              onChange={(e) => setForm({ ...form, selfKindnessPhrase: e.target.value })}
-              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white h-20"
-              placeholder="May I be kind to myself. May I give myself the compassion I need..."
+              value={form.selfKindnessPhraseOrAction}
+              onChange={(e) => setForm({ ...form, selfKindnessPhraseOrAction: e.target.value })}
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="May I be kind to myself / soothing words, touch, or action"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-1">Intensity Before (1-10)</label>
+              <label className="block text-sm text-gray-400 mb-1">Intensity of Suffering Before (1-10)</label>
               <input
                 type="text"
-                value={form.intensityBefore}
-                onChange={(e) => setForm({ ...form, intensityBefore: e.target.value })}
-                className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white"
+                value={form.intensityOfSufferingBefore}
+                onChange={(e) => setForm({ ...form, intensityOfSufferingBefore: e.target.value })}
+                className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+                placeholder="1-10"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Intensity After (1-10)</label>
+              <label className="block text-sm text-gray-400 mb-1">Intensity of Suffering After (1-10)</label>
               <input
                 type="text"
-                value={form.intensityAfter}
-                onChange={(e) => setForm({ ...form, intensityAfter: e.target.value })}
-                className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white"
+                value={form.intensityOfSufferingAfter}
+                onChange={(e) => setForm({ ...form, intensityOfSufferingAfter: e.target.value })}
+                className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+                placeholder="1-10"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Body Response</label>
+            <label className="block text-sm text-gray-400 mb-1">Body Sensations</label>
             <textarea
-              value={form.bodyResponse}
-              onChange={(e) => setForm({ ...form, bodyResponse: e.target.value })}
-              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white h-16"
-              placeholder="What did you notice in your body?"
+              value={form.bodySensations}
+              onChange={(e) => setForm({ ...form, bodySensations: e.target.value })}
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="What do you notice in your body?"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">What Helped</label>
+            <label className="block text-sm text-gray-400 mb-1">Emotions Present</label>
+            <textarea
+              value={form.emotionsPresent}
+              onChange={(e) => setForm({ ...form, emotionsPresent: e.target.value })}
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="Emotions you notice"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm text-gray-400 mb-1">What Helped</label>
             <textarea
               value={form.whatHelped}
               onChange={(e) => setForm({ ...form, whatHelped: e.target.value })}
-              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white h-16"
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="What supported you during this practice?"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Self-Compassion Note</label>
+            <label className="block text-sm text-gray-400 mb-1">Self-Compassion Note</label>
             <textarea
               value={form.selfCompassionNote}
               onChange={(e) => setForm({ ...form, selfCompassionNote: e.target.value })}
-              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white h-16"
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="A kind message to yourself"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Reflection</label>
+            <label className="block text-sm text-gray-400 mb-1">Reflection</label>
             <textarea
               value={form.reflection}
               onChange={(e) => setForm({ ...form, reflection: e.target.value })}
-              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white h-20"
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="What did you learn or notice?"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Notes</label>
+            <label className="block text-sm text-gray-400 mb-1">Notes</label>
             <textarea
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
-              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white h-16"
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="Additional notes"
             />
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="w-full bg-ryvynn-purple hover:bg-ryvynn-purple/90 text-white font-medium py-3 rounded-lg disabled:opacity-50"
+            className="w-full bg-ryvynn-purple hover:bg-ryvynn-purple/90 text-white font-medium py-2.5 rounded-lg transition-colors disabled:opacity-50"
           >
-            {saving ? 'Saving privately...' : 'Save Entry Privately'}
+            {saving ? 'Saving privately...' : 'Save Compassion Break Entry'}
           </button>
-
-          {message && <p className="text-sm text-center text-gray-300">{message}</p>}
         </form>
 
-        <div>
-          <h2 className="text-2xl font-bold mb-4">Your Private Entries</h2>
+        <div className="space-y-4">
+          <h2 className="text-xl font-semibold">Your Private Entries</h2>
           {entries.length === 0 ? (
-            <p className="text-gray-500">No entries yet. Your practice stays only on this device.</p>
+            <p className="text-gray-500 text-sm">No entries yet. Your practice stays only on this device.</p>
           ) : (
-            <div className="space-y-4">
-              {entries.map((entry) => (
-                <div key={entry.id} className="bg-gray-900/50 border border-gray-800 rounded-xl p-5">
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="font-semibold">{entry.title || 'Untitled'}</h3>
-                    <span className="text-xs text-gray-500">{entry.date}</span>
+            entries.map((entry) => (
+              <div key={entry.id} className="bg-gray-900/40 border border-gray-800 rounded-xl p-4">
+                <div className="flex justify-between items-start mb-2">
+                  <div>
+                    <p className="font-medium">{entry.title || 'Compassion Break'}</p>
+                    <p className="text-xs text-gray-500">{entry.date}</p>
                   </div>
-                  {entry.situationOrTrigger && (
-                    <p className="text-sm text-gray-300 mb-2"><strong>Situation:</strong> {entry.situationOrTrigger}</p>
-                  )}
-                  {entry.selfKindnessPhrase && (
-                    <p className="text-sm text-gray-300 mb-2"><strong>Kindness:</strong> {entry.selfKindnessPhrase}</p>
-                  )}
-                  {entry.intensityBefore && entry.intensityAfter && (
-                    <p className="text-sm text-gray-400">Intensity: {entry.intensityBefore} → {entry.intensityAfter}</p>
-                  )}
+                  <button
+                    onClick={() => deleteEntry(entry.id)}
+                    className="text-xs text-red-400 hover:text-red-300"
+                  >
+                    Delete
+                  </button>
                 </div>
-              ))}
-            </div>
+                {entry.situationOrTrigger && (
+                  <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Situation:</span> {entry.situationOrTrigger}</p>
+                )}
+                {entry.mindfulnessOfSuffering && (
+                  <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Mindfulness:</span> {entry.mindfulnessOfSuffering}</p>
+                )}
+                {entry.commonHumanity && (
+                  <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Common Humanity:</span> {entry.commonHumanity}</p>
+                )}
+                {entry.selfKindnessPhraseOrAction && (
+                  <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Self-Kindness:</span> {entry.selfKindnessPhraseOrAction}</p>
+                )}
+                {(entry.intensityOfSufferingBefore || entry.intensityOfSufferingAfter) && (
+                  <p className="text-sm text-gray-300 mb-1">
+                    <span className="text-gray-500">Intensity:</span> {entry.intensityOfSufferingBefore || '?'} → {entry.intensityOfSufferingAfter || '?'}
+                  </p>
+                )}
+                {entry.reflection && (
+                  <p className="text-sm text-gray-300 mt-2"><span className="text-gray-500">Reflection:</span> {entry.reflection}</p>
+                )}
+              </div>
+            ))
           )}
         </div>
       </div>
