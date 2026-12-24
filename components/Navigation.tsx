@@ -130,6 +130,7 @@ export function Navigation() {
       { href: '/self-letter', label: 'Compassionate Letter to Self' },
       { href: '/mantra', label: 'Personal Mantra & Affirmation' },
       { href: '/joy', label: 'Moments of Joy & Pleasure' },
+      { href: '/courage', label: 'Moments of Courage & Bravery' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
