@@ -136,6 +136,7 @@ export function Navigation() {
       { href: '/stillness', label: 'Moments of Stillness & Inner Peace' },
       { href: '/presence', label: 'Moments of Presence & Mindful Awareness' },
       { href: '/delight', label: 'Moments of Delight & Lightness' },
+      { href: '/contentment', label: 'Moments of Contentment & Fulfillment' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
