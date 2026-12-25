@@ -138,6 +138,7 @@ export function Navigation() {
       { href: '/delight', label: 'Moments of Delight & Lightness' },
       { href: '/contentment', label: 'Moments of Contentment & Fulfillment' },
       { href: '/agency', label: 'Moments of Agency & Empowerment' },
+      { href: '/growth', label: 'Moments of Growth & Learning' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
