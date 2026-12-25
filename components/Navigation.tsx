@@ -131,6 +131,7 @@ export function Navigation() {
       { href: '/mantra', label: 'Personal Mantra & Affirmation' },
       { href: '/joy', label: 'Moments of Joy & Pleasure' },
       { href: '/courage', label: 'Moments of Courage & Bravery' },
+      { href: '/vulnerability', label: 'Moments of Vulnerability & Authentic Openness' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),

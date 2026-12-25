@@ -1121,6 +1121,15 @@ export const NXX_FEATURES = {
     alwaysFree: true,
     privacy: 'device-only',
   },
+  // Private Moments of Vulnerability & Authentic Openness Vault
+  privateVulnerability: {
+    fields: ['title', 'situationOrContext', 'whatFeltVulnerable', 'intensityOfVulnerability', 'fearsOrRisksPresent', 'bodySensations', 'whatSupportedTheOpening', 'outcomeOrResponse', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
 
   // Dashboard Sanctuary Hub
   dashboard: {
