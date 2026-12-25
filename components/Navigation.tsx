@@ -132,6 +132,7 @@ export function Navigation() {
       { href: '/joy', label: 'Moments of Joy & Pleasure' },
       { href: '/courage', label: 'Moments of Courage & Bravery' },
       { href: '/vulnerability', label: 'Moments of Vulnerability & Authentic Openness' },
+      { href: '/connection', label: 'Moments of Connection & Belonging' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
