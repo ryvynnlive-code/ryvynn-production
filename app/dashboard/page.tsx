@@ -1155,11 +1155,74 @@ export default function DashboardPage() {
 
           <Link
             href="/presence"
+
+          <Link
+            href="/delight"
             className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
           >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
+            <h3 className="font-bold text-white text-sm mb-1">Moments of Delight & Lightness</h3>
+            <p className="text-xs text-gray-500">Private device-only space to notice and savor moments of delight and lightness</p>
+          </Link>
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+
+          <Link
+            href="/delight"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
+            <h3 className="font-bold text-white text-sm mb-1">Moments of Delight & Lightness</h3>
+            <p className="text-xs text-gray-500">Private device-only space to notice and savor moments of delight and lightness</p>
+          </Link>
+          >
+
+          <Link
+            href="/delight"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
+            <h3 className="font-bold text-white text-sm mb-1">Moments of Delight & Lightness</h3>
+            <p className="text-xs text-gray-500">Private device-only space to notice and savor moments of delight and lightness</p>
+          </Link>
             <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">👁️</div>
+
+          <Link
+            href="/delight"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
+            <h3 className="font-bold text-white text-sm mb-1">Moments of Delight & Lightness</h3>
+            <p className="text-xs text-gray-500">Private device-only space to notice and savor moments of delight and lightness</p>
+          </Link>
             <h3 className="font-bold text-white text-sm mb-1">Moments of Presence & Mindful Awareness</h3>
+
+          <Link
+            href="/delight"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
+            <h3 className="font-bold text-white text-sm mb-1">Moments of Delight & Lightness</h3>
+            <p className="text-xs text-gray-500">Private device-only space to notice and savor moments of delight and lightness</p>
+          </Link>
             <p className="text-xs text-gray-500">Private device-only space to notice and honor moments of presence and mindful awareness</p>
+
+          <Link
+            href="/delight"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
+            <h3 className="font-bold text-white text-sm mb-1">Moments of Delight & Lightness</h3>
+            <p className="text-xs text-gray-500">Private device-only space to notice and savor moments of delight and lightness</p>
+          </Link>
+          </Link>
+
+          <Link
+            href="/delight"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
+            <h3 className="font-bold text-white text-sm mb-1">Moments of Delight & Lightness</h3>
+            <p className="text-xs text-gray-500">Private device-only space to notice and savor moments of delight and lightness</p>
           </Link>
 
           <Link
