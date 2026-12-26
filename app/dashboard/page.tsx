@@ -1249,61 +1249,34 @@ export default function DashboardPage() {
           >
             <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🌱</div>
             <h3 className="font-bold text-white text-sm mb-1">Moments of Growth & Learning</h3>
-
-          <Link
-            href="/lettinggo"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
-          >
-            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🕊️</div>
-            <h3 className="font-bold text-white text-sm mb-1">Moments of Letting Go & Release</h3>
-            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of release, surrender, and letting go</p>
-          </Link>
             <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of learning, personal growth, and evolution</p>
-
-          <Link
-            href="/lettinggo"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
-          >
-            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🕊️</div>
-            <h3 className="font-bold text-white text-sm mb-1">Moments of Letting Go & Release</h3>
-            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of release, surrender, and letting go</p>
-          </Link>
           </Link>
 
           <Link
-            href="/lettinggo"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
-          >
-            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🕊️</div>
-            <h3 className="font-bold text-white text-sm mb-1">Moments of Letting Go & Release</h3>
-            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of release, surrender, and letting go</p>
-          </Link>
-
-
-          <Link
-            href="/lettinggo"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
-          >
-            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🕊️</div>
-            <h3 className="font-bold text-white text-sm mb-1">Moments of Letting Go & Release</h3>
-            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of release, surrender, and letting go</p>
-          </Link>
-          <Link
-
-          <Link
-            href="/lettinggo"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
-          >
-            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🕊️</div>
-            <h3 className="font-bold text-white text-sm mb-1">Moments of Letting Go & Release</h3>
-            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of release, surrender, and letting go</p>
-          </Link>
             href="/clarity"
             className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
           >
             <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
             <h3 className="font-bold text-white text-sm mb-1">Moments of Clarity & Discernment</h3>
             <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of clear seeing, wise discernment, and insight</p>
+          </Link>
+
+          <Link
+            href="/lettinggo"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🕊️</div>
+            <h3 className="font-bold text-white text-sm mb-1">Moments of Letting Go & Release</h3>
+            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of release, surrender, and letting go</p>
+          </Link>
+
+          <Link
+            href="/integration"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🧩</div>
+            <h3 className="font-bold text-white text-sm mb-1">Moments of Integration & Wholeness</h3>
+            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of integration, assimilation, and felt wholeness</p>
           </Link>
 
           <Link

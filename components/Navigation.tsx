@@ -140,6 +140,7 @@ export function Navigation() {
       { href: '/agency', label: 'Moments of Agency & Empowerment' },
       { href: '/growth', label: 'Moments of Growth & Learning' },
       { href: '/lettinggo', label: 'Moments of Letting Go & Release' },
+      { href: '/integration', label: 'Moments of Integration & Wholeness' },
       { href: '/clarity', label: 'Moments of Clarity & Discernment' },
 
       { href: '/settings', label: tf('settings') },
