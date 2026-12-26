@@ -55,6 +55,7 @@ const CATEGORIES: Category[] = [
       { href: '/selfvalidation', icon: '✅', title: 'Self-Validation & Inner Affirmation', subtitle: 'Moments of affirming your experience' },
       { href: '/selfforgiveness', icon: '🕊️', title: 'Self-Forgiveness & Release', subtitle: 'Moments of releasing self-blame' },
       { href: '/selfworth', icon: '💎', title: 'Self-Worth & Intrinsic Value', subtitle: 'Moments of inherent worth' },
+      { href: '/selflove', icon: '💖', title: 'Self-Love & Nurturing Care', subtitle: 'Moments of offering yourself love' },
       { href: '/hope-moments', icon: '🌟', title: 'Hope & Possibility', subtitle: 'Moments of forward strength' },
     ],
   },
