@@ -49,6 +49,7 @@ const CATEGORIES: Category[] = [
       { href: '/freedom', icon: '🔓', title: 'Freedom & Choice', subtitle: 'Moments of agency' },
       { href: '/belonging', icon: '🤝', title: 'Belonging & Connection', subtitle: 'Moments of connection' },
       { href: '/safety-moments', icon: '🛡️', title: 'Safety & Groundedness', subtitle: 'Moments of security' },
+      { href: '/resilience', icon: '💪', title: 'Resilience & Bounce-Back', subtitle: 'Moments of strength' },
     ],
   },
   {

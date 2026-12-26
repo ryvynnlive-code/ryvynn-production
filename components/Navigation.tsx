@@ -152,6 +152,7 @@ export function Navigation() {
       { href: '/freedom', label: 'Moments of Freedom & Choice' },
       { href: '/belonging', label: 'Moments of Belonging & Connection' },
       { href: '/safety-moments', label: 'Moments of Safety & Groundedness' },
+      { href: '/resilience', label: 'Moments of Resilience & Bounce-Back' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
