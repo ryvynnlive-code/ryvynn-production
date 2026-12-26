@@ -144,6 +144,7 @@ export function Navigation() {
       { href: '/clarity', label: 'Moments of Clarity & Discernment' },
       { href: '/rest', label: 'Moments of Rest & Restoration' },
       { href: '/wonder', label: 'Moments of Wonder & Curiosity' },
+      { href: '/openness', label: 'Moments of Openness & Receptivity' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),

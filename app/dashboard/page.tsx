@@ -1278,68 +1278,13 @@ export default function DashboardPage() {
             <h3 className="font-bold text-white text-sm mb-1">Moments of Integration & Wholeness</h3>
             <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of integration, assimilation, and felt wholeness</p>
           </Link>
-
           <Link
             href="/rest"
-
-          <Link
-            href="/wonder"
             className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
           >
-            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
-            <h3 className="font-bold text-white text-sm mb-1">Moments of Wonder & Curiosity</h3>
-            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of wonder, curiosity, and discovery</p>
-          </Link>
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
-
-          <Link
-            href="/wonder"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
-          >
-            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
-            <h3 className="font-bold text-white text-sm mb-1">Moments of Wonder & Curiosity</h3>
-            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of wonder, curiosity, and discovery</p>
-          </Link>
-          >
-
-          <Link
-            href="/wonder"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
-          >
-            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
-            <h3 className="font-bold text-white text-sm mb-1">Moments of Wonder & Curiosity</h3>
-            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of wonder, curiosity, and discovery</p>
-          </Link>
             <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🌙</div>
-
-          <Link
-            href="/wonder"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
-          >
-            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
-            <h3 className="font-bold text-white text-sm mb-1">Moments of Wonder & Curiosity</h3>
-            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of wonder, curiosity, and discovery</p>
-          </Link>
             <h3 className="font-bold text-white text-sm mb-1">Moments of Rest & Restoration</h3>
-
-          <Link
-            href="/wonder"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
-          >
-            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
-            <h3 className="font-bold text-white text-sm mb-1">Moments of Wonder & Curiosity</h3>
-            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of wonder, curiosity, and discovery</p>
-          </Link>
             <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of rest, restoration, and renewal</p>
-
-          <Link
-            href="/wonder"
-            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
-          >
-            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
-            <h3 className="font-bold text-white text-sm mb-1">Moments of Wonder & Curiosity</h3>
-            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of wonder, curiosity, and discovery</p>
-          </Link>
           </Link>
 
           <Link
@@ -1349,6 +1294,15 @@ export default function DashboardPage() {
             <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">✨</div>
             <h3 className="font-bold text-white text-sm mb-1">Moments of Wonder & Curiosity</h3>
             <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of wonder, curiosity, and discovery</p>
+          </Link>
+
+          <Link
+            href="/openness"
+            className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-purple transition-all group text-center"
+          >
+            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">🌷</div>
+            <h3 className="font-bold text-white text-sm mb-1">Moments of Openness & Receptivity</h3>
+            <p className="text-xs text-gray-500">Private device-only space to notice, honor, and record moments of openness, receptivity, and willingness to receive</p>
           </Link>
 
           <Link
