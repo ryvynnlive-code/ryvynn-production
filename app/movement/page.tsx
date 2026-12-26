@@ -156,6 +156,15 @@ export default function PrivateMovementPage() {
 
   if (authLoading || loading) {
     return (
+      <div className="min-h-screen bg-black text-white flex items-center justify-center">
+        <p className="text-gray-400">Loading private vault…</p>
+      </div>
+    );
+  }
+
+  if (!user) return null;
+
+  return (
     <div className="min-h-screen bg-black text-white">
       <div className="max-w-3xl mx-auto px-4 py-8">
         <div className="mb-6">

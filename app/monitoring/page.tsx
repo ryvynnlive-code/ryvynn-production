@@ -22,6 +22,8 @@ interface MonitoringEntry {
   bodySensations: string;
   thoughtsAndEmotions: string;
   interventionsUsed: string;
+  intensityAfter: string;
+  whatHelped: string;
   outcome: string;
   selfCompassionNote: string;
   reflection: string;
@@ -59,6 +61,8 @@ export default function PrivateMonitoringPage() {
     bodySensations: '',
     thoughtsAndEmotions: '',
     interventionsUsed: '',
+    intensityAfter: '',
+    whatHelped: '',
     outcome: '',
     selfCompassionNote: '',
     reflection: '',
@@ -132,6 +136,8 @@ export default function PrivateMonitoringPage() {
       bodySensations: '',
       thoughtsAndEmotions: '',
       interventionsUsed: '',
+      intensityAfter: '',
+      whatHelped: '',
       outcome: '',
       selfCompassionNote: '',
       reflection: '',
@@ -268,7 +274,7 @@ export default function PrivateMonitoringPage() {
               <input
                 type="text"
                 value={form.intensityAfter}
-                onChange={(e) => setForm({ ...form: e.target.value })}
+                onChange={(e) => setForm({ ...form, intensityAfter: e.target.value })}
                 className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white text-sm"
                 placeholder="e.g. 3"
               />
@@ -364,7 +370,7 @@ export default function PrivateMonitoringPage() {
                 {entry.contextOrTriggers && <p className="text-sm text-gray-300"><span className="text-gray-500">Context:</span> {entry.contextOrTriggers}</p>}
                 {entry.bodySensations && <p className="text-sm text-gray-300"><span className="text-gray-500">Body:</span> {entry.bodySensations}</p>}
                 {entry.interventionsUsed && <p className="text-sm text-gray-300"><span className="text-gray-500">Interventions:</span> {entry.interventionsUsed}</p>}
-                {entry.outcome && <p className="text-sm text-gray-300"><span className="text-gray-500">Outcome detail:</span> {entry.outcome}</p>}
+                {entry.intensityAfter && <p className="text-sm text-gray-300"><span className="text-gray-500">Change:</span> {entry.intensityAfter}</p>}
                 {entry.whatHelped && <p className="text-sm text-gray-300"><span className="text-gray-500">What helped:</span> {entry.whatHelped}</p>}
                 {entry.outcome && <p className="text-sm text-gray-300"><span className="text-gray-500">Outcome:</span> {entry.outcome}</p>}
                 {entry.selfCompassionNote && <p className="text-sm text-gray-300"><span className="text-gray-500">Self-compassion:</span> {entry.selfCompassionNote}</p>}
