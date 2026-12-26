@@ -51,6 +51,7 @@ const CATEGORIES: Category[] = [
       { href: '/safety-moments', icon: '🛡️', title: 'Safety & Groundedness', subtitle: 'Moments of security' },
       { href: '/resilience', icon: '💪', title: 'Resilience & Bounce-Back', subtitle: 'Moments of strength' },
       { href: '/selftrust', icon: '🤝', title: 'Self-Trust & Inner Confidence', subtitle: 'Moments of trusting yourself' },
+      { href: '/selfcompassion', icon: '💛', title: 'Self-Compassion & Inner Kindness', subtitle: 'Moments of offering yourself care' },
       { href: '/hope-moments', icon: '🌟', title: 'Hope & Possibility', subtitle: 'Moments of forward strength' },
     ],
   },
