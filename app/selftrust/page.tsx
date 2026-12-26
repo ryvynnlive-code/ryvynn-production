@@ -15,15 +15,16 @@ interface SelfTrustEntry {
   id: string;
   date: string;
   title: string;
-  situationOrDecision: string;
-  whatMyInnerAuthoritySays: string;
-  evidenceOfPastSelfTrust: string;
-  fearsOrDoubts: string;
-  bodySensationsOfTrustOrDoubt: string;
-  whatIChooseToHonor: string;
-  intensityOfSelfTrustBefore: string;
-  intensityOfSelfTrustAfter: string;
-  whatHelpedStrengthenTrust: string;
+  situationOrContext: string;
+  whatFeltLikeSelfTrust: string;
+  evidenceOfSelfTrust: string;
+  selfTrustExperience: string;
+  intensityOfSelfTrust: string;
+  bodySensations: string;
+  emotionsPresent: string;
+  whatSupportedTheTrust: string;
+  whatYouLearnedOrGained: string;
+  afterEffectOrInsight: string;
   selfCompassionNote: string;
   reflection: string;
   notes: string;
@@ -34,7 +35,7 @@ function getOrSetPassphrase(): string | null {
   let pass = localStorage.getItem(PASSPHRASE_KEY);
   if (!pass) {
     pass = window.prompt(
-      'Set a private passphrase for your encrypted Self-Trust & Inner Authority vault.\n\nThis stays only on this device. Server never sees it. Choose something strong and memorable — it cannot be recovered if lost.'
+      'Set a private passphrase for your encrypted Moments of Self-Trust & Inner Confidence vault.\n\nThis stays only on this device. Server never sees it. Choose something strong and memorable — it cannot be recovered if lost.'
     );
     if (pass && pass.trim()) {
       localStorage.setItem(PASSPHRASE_KEY, pass.trim());
@@ -53,15 +54,16 @@ export default function PrivateSelfTrustPage() {
   const [entries, setEntries] = useState<SelfTrustEntry[]>([]);
   const [form, setForm] = useState({
     title: '',
-    situationOrDecision: '',
-    whatMyInnerAuthoritySays: '',
-    evidenceOfPastSelfTrust: '',
-    fearsOrDoubts: '',
-    bodySensationsOfTrustOrDoubt: '',
-    whatIChooseToHonor: '',
-    intensityOfSelfTrustBefore: '',
-    intensityOfSelfTrustAfter: '',
-    whatHelpedStrengthenTrust: '',
+    situationOrContext: '',
+    whatFeltLikeSelfTrust: '',
+    evidenceOfSelfTrust: '',
+    selfTrustExperience: '',
+    intensityOfSelfTrust: '',
+    bodySensations: '',
+    emotionsPresent: '',
+    whatSupportedTheTrust: '',
+    whatYouLearnedOrGained: '',
+    afterEffectOrInsight: '',
     selfCompassionNote: '',
     reflection: '',
     notes: '',
@@ -78,7 +80,7 @@ export default function PrivateSelfTrustPage() {
 
   useEffect(() => {
     async function load() {
-      if (authLoading || !user) return;
+      if (!user) return;
       const pass = getOrSetPassphrase();
       if (!pass) {
         setLoading(false);
@@ -94,12 +96,13 @@ export default function PrivateSelfTrustPage() {
           }
         }
       } catch (e) {
-        console.error('Failed to load self-trust entries', e);
+        console.error('Failed to load selftrust entries', e);
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     }
     load();
-  }, [authLoading, user]);
+  }, [user]);
 
   async function saveEntries(next: SelfTrustEntry[]) {
     const pass = getOrSetPassphrase();
@@ -111,42 +114,59 @@ export default function PrivateSelfTrustPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!form.title.trim() && !form.selfTrustExperience.trim() && !form.whatFeltLikeSelfTrust.trim()) {
+      setMessage('Please add at least a title, self-trust experience, or what felt like self-trust.');
+      return;
+    }
     setSaving(true);
-    const newEntry: SelfTrustEntry = {
-      id: Date.now().toString(),
-      date: new Date().toISOString().split('T')[0],
-      ...form,
-    };
-    await saveEntries([newEntry, ...entries]);
-    setForm({
-      title: '',
-      situationOrDecision: '',
-      whatMyInnerAuthoritySays: '',
-      evidenceOfPastSelfTrust: '',
-      fearsOrDoubts: '',
-      bodySensationsOfTrustOrDoubt: '',
-      whatIChooseToHonor: '',
-      intensityOfSelfTrustBefore: '',
-      intensityOfSelfTrustAfter: '',
-      whatHelpedStrengthenTrust: '',
-      selfCompassionNote: '',
-      reflection: '',
-      notes: '',
-    });
-    setSaving(false);
-    setMessage('Self-Trust & Inner Authority entry saved privately on this device.');
-    setTimeout(() => setMessage(''), 4000);
+    setMessage('');
+    try {
+      const entry: SelfTrustEntry = {
+        id: crypto.randomUUID(),
+        date: new Date().toISOString().slice(0, 10),
+        ...form,
+      };
+      const next = [entry, ...entries].slice(0, 200);
+      await saveEntries(next);
+      setForm({
+        title: '',
+        situationOrContext: '',
+        whatFeltLikeSelfTrust: '',
+        evidenceOfSelfTrust: '',
+        selfTrustExperience: '',
+        intensityOfSelfTrust: '',
+        bodySensations: '',
+        emotionsPresent: '',
+        whatSupportedTheTrust: '',
+        whatYouLearnedOrGained: '',
+        afterEffectOrInsight: '',
+        selfCompassionNote: '',
+        reflection: '',
+        notes: '',
+      });
+      setMessage('Private entry saved on this device only.');
+    } catch (e) {
+      console.error(e);
+      setMessage('Failed to save. Please try again.');
+    } finally {
+      setSaving(false);
+    }
   }
 
-  async function deleteEntry(id: string) {
-    if (!confirm('Permanently delete this self-trust entry from this device?')) return;
-    await saveEntries(entries.filter((e) => e.id !== id));
+  async function handleDelete(id: string) {
+    if (!window.confirm('Permanently delete this private entry from this device? This cannot be undone.')) return;
+    const next = entries.filter((e) => e.id !== id);
+    await saveEntries(next);
+    setMessage('Entry permanently deleted from this device.');
   }
 
   if (authLoading || loading) {
     return (
       <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <p className="text-gray-400">Loading your private Self-Trust & Inner Authority vault...</p>
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ryvynn-purple mx-auto mb-4"></div>
+          <p>Loading your private vault...</p>
+        </div>
       </div>
     );
   }
@@ -155,134 +175,154 @@ export default function PrivateSelfTrustPage() {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <div className="max-w-3xl mx-auto px-4 py-8">
+      <div className="max-w-4xl mx-auto px-4 py-8">
         <div className="mb-6">
-          <Link href="/dashboard" className="text-sm text-gray-500 hover:text-ryvynn-purple">
-            ← Back to Sanctuary
+          <Link href="/dashboard" className="text-ryvynn-purple hover:underline text-sm">
+            ← Back to Dashboard
           </Link>
-          <h1 className="text-3xl font-bold mt-2 mb-1">Self-Trust & Inner Authority</h1>
-          <p className="text-gray-400 text-sm">
-            Private device-only space to strengthen trust in your own knowing, honor your inner authority, examine doubts with compassion, and practice choosing from self-trust rather than external approval or fear.
+        </div>
+
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold mb-2">Moments of Self-Trust & Inner Confidence</h1>
+          <p className="text-gray-400">
+            Private device-only space to notice, honor, and strengthen moments of self-trust, inner knowing, confidence in your judgment, and trusting yourself.
           </p>
         </div>
 
         <PrivacyAssurance />
 
-        {message && (
-          <div className="mb-4 p-3 bg-green-950/50 border border-green-800 rounded-lg text-green-300 text-sm">
-            {message}
-          </div>
-        )}
+        <form onSubmit={handleSubmit} className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 mb-10 space-y-4">
+          <h2 className="text-xl font-semibold mb-4">New Entry</h2>
 
-        <form onSubmit={handleSubmit} className="space-y-4 mb-10 bg-gray-900/30 border border-gray-800 rounded-xl p-5">
           <div>
             <label className="block text-sm text-gray-400 mb-1">Title (optional)</label>
             <input
               type="text"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="A short name for this self-trust practice"
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="A short name for this moment of self-trust"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Situation or decision</label>
+            <label className="block text-sm text-gray-400 mb-1">Situation or Context</label>
             <textarea
-              value={form.situationOrDecision}
-              onChange={(e) => setForm({ ...form, situationOrDecision: e.target.value })}
+              value={form.situationOrContext}
+              onChange={(e) => setForm({ ...form, situationOrContext: e.target.value })}
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="What situation, decision, or moment brought up self-trust?"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm text-gray-400 mb-1">What felt like self-trust</label>
+            <textarea
+              value={form.whatFeltLikeSelfTrust}
+              onChange={(e) => setForm({ ...form, whatFeltLikeSelfTrust: e.target.value })}
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="Describe the moment, choice, or inner knowing that felt like trusting yourself"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm text-gray-400 mb-1">How you bounced back or adapted</label>
+            <textarea
+              value={form.howYouBouncedBackOrAdapted}
+              onChange={(e) => setForm({ ...form, howYouBouncedBackOrAdapted: e.target.value })}
               rows={3}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="What choice, boundary, direction, or response are you considering?"
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="What did you do, feel, or choose that helped you move through or recover?"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">What my inner authority says</label>
+            <label className="block text-sm text-gray-400 mb-1">Self-trust experience</label>
             <textarea
-              value={form.whatMyInnerAuthoritySays}
-              onChange={(e) => setForm({ ...form, whatMyInnerAuthoritySays: e.target.value })}
+              value={form.selfTrustExperience}
+              onChange={(e) => setForm({ ...form, selfTrustExperience: e.target.value })}
               rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="The clear, quiet, or firm knowing that arises when you pause and listen inward"
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="Describe the felt sense of trusting yourself, your judgment, or your inner knowing"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Evidence of past self-trust</label>
+            <label className="block text-sm text-gray-400 mb-1">SelfTrust experience</label>
             <textarea
-              value={form.evidenceOfPastSelfTrust}
-              onChange={(e) => setForm({ ...form, evidenceOfPastSelfTrust: e.target.value })}
-              rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Times you trusted yourself and it served you, or moments you wish you had"
+              value={form.selftrustExperience}
+              onChange={(e) => setForm({ ...form, selftrustExperience: e.target.value })}
+              rows={3}
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="Describe the felt sense of bouncing back, adapting, or finding your strength"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Fears or doubts</label>
-            <textarea
-              value={form.fearsOrDoubts}
-              onChange={(e) => setForm({ ...form, fearsOrDoubts: e.target.value })}
-              rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="What the inner critic, past wounds, or external voices are saying"
+            <label className="block text-sm text-gray-400 mb-1">Intensity of selftrust (1–10)</label>
+            <input
+              type="text"
+              value={form.intensityOfSelfTrust}
+              onChange={(e) => setForm({ ...form, intensityOfSelfTrust: e.target.value })}
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="How strong did the selftrust feel?"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Body sensations of trust or doubt</label>
+            <label className="block text-sm text-gray-400 mb-1">Body sensations</label>
             <textarea
-              value={form.bodySensationsOfTrustOrDoubt}
-              onChange={(e) => setForm({ ...form, bodySensationsOfTrustOrDoubt: e.target.value })}
+              value={form.bodySensations}
+              onChange={(e) => setForm({ ...form, bodySensations: e.target.value })}
               rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Openness, grounding, tightness, fluttering, steadiness..."
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="Where and how did you notice this trust or confidence in your body?"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">What I choose to honor</label>
+            <label className="block text-sm text-gray-400 mb-1">Emotions present</label>
             <textarea
-              value={form.whatIChooseToHonor}
-              onChange={(e) => setForm({ ...form, whatIChooseToHonor: e.target.value })}
+              value={form.emotionsPresent}
+              onChange={(e) => setForm({ ...form, emotionsPresent: e.target.value })}
               rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="The action, boundary, or stance that aligns with your inner authority"
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="What emotions arose during or after this moment of self-trust?"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm text-gray-400 mb-1">Self-trust intensity before (1–10)</label>
-              <input
-                type="text"
-                value={form.intensityOfSelfTrustBefore}
-                onChange={(e) => setForm({ ...form, intensityOfSelfTrustBefore: e.target.value })}
-                className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-                placeholder="1–10"
-              />
-            </div>
-            <div>
-              <label className="block text-sm text-gray-400 mb-1">Self-trust intensity after (1–10)</label>
-              <input
-                type="text"
-                value={form.intensityOfSelfTrustAfter}
-                onChange={(e) => setForm({ ...form, intensityOfSelfTrustAfter: e.target.value })}
-                className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-                placeholder="1–10"
-              />
-            </div>
+          <div>
+            <label className="block text-sm text-gray-400 mb-1">What supported the self-trust</label>
+            <textarea
+              value={form.whatSupportedTheTrust}
+              onChange={(e) => setForm({ ...form, whatSupportedTheTrust: e.target.value })}
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="People, practices, past experiences, values, or inner resources that helped you trust yourself"
+            />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">What helped strengthen trust</label>
+            <label className="block text-sm text-gray-400 mb-1">What you learned or gained</label>
             <textarea
-              value={form.whatHelpedStrengthenTrust}
-              onChange={(e) => setForm({ ...form, whatHelpedStrengthenTrust: e.target.value })}
+              value={form.whatYouLearnedOrGained}
+              onChange={(e) => setForm({ ...form, whatYouLearnedOrGained: e.target.value })}
               rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Pausing, body scan, recalling evidence, compassionate self-talk..."
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="Insights about your capacity to trust yourself or what you gained"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm text-gray-400 mb-1">After-effect or insight</label>
+            <textarea
+              value={form.afterEffectOrInsight}
+              onChange={(e) => setForm({ ...form, afterEffectOrInsight: e.target.value })}
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="How has this moment of self-trust continued to affect you?"
             />
           </div>
 
@@ -292,8 +332,8 @@ export default function PrivateSelfTrustPage() {
               value={form.selfCompassionNote}
               onChange={(e) => setForm({ ...form, selfCompassionNote: e.target.value })}
               rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="A kind message to yourself about this process"
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="A kind message to yourself about this experience"
             />
           </div>
 
@@ -303,62 +343,64 @@ export default function PrivateSelfTrustPage() {
               value={form.reflection}
               onChange={(e) => setForm({ ...form, reflection: e.target.value })}
               rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="What you notice about your capacity for self-trust"
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="Any further thoughts or integration"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Additional notes</label>
+            <label className="block text-sm text-gray-400 mb-1">Notes</label>
             <textarea
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
               rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Anything else you want to keep private here"
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="w-full bg-ryvynn-purple hover:bg-ryvynn-purple/90 text-white font-medium py-2.5 rounded-lg transition disabled:opacity-50"
+            className="w-full bg-ryvynn-purple hover:bg-ryvynn-purple/90 text-white font-semibold py-3 rounded-lg transition disabled:opacity-50"
           >
-            {saving ? 'Saving privately...' : 'Save Self-Trust Entry'}
+            {saving ? 'Saving...' : 'Save Private Entry'}
           </button>
+
+          {message && <p className="text-center text-sm text-green-400">{message}</p>}
         </form>
 
-        <div className="space-y-4">
-          <h2 className="text-xl font-semibold">Your Private Entries</h2>
+        <div>
+          <h2 className="text-2xl font-bold mb-4">Your Private Entries ({entries.length})</h2>
           {entries.length === 0 ? (
-            <p className="text-gray-500 text-sm">No entries yet. Your first self-trust practice will appear here, encrypted on this device only.</p>
+            <p className="text-gray-500 text-center py-8">No entries yet. Your first moment of self-trust will appear here, encrypted on this device only.</p>
           ) : (
-            entries.map((entry) => (
-              <div key={entry.id} className="bg-gray-900/40 border border-gray-800 rounded-xl p-4">
-                <div className="flex justify-between items-start mb-2">
-                  <div>
-                    <p className="font-medium">{entry.title || 'Untitled entry'}</p>
-                    <p className="text-xs text-gray-500">{entry.date}</p>
+            <div className="space-y-4">
+              {entries.map((entry) => (
+                <div key={entry.id} className="bg-gray-900/50 border border-gray-800 rounded-xl p-5">
+                  <div className="flex justify-between items-start mb-2">
+                    <div>
+                      <h3 className="font-semibold text-lg">{entry.title || 'Untitled Moment'}</h3>
+                      <p className="text-xs text-gray-500">{entry.date}</p>
+                    </div>
+                    <button
+                      onClick={() => handleDelete(entry.id)}
+                      className="text-xs text-red-400 hover:text-red-300"
+                    >
+                      Delete
+                    </button>
                   </div>
-                  <button
-                    onClick={() => deleteEntry(entry.id)}
-                    className="text-xs text-red-400 hover:text-red-300"
-                  >
-                    Delete
-                  </button>
-                </div>
-                <div className="text-sm text-gray-300 space-y-1">
-                  {entry.situationOrDecision && <p><span className="text-gray-500">Situation:</span> {entry.situationOrDecision}</p>}
-                  {entry.whatMyInnerAuthoritySays && <p><span className="text-gray-500">Inner authority:</span> {entry.whatMyInnerAuthoritySays}</p>}
-                  {entry.whatIChooseToHonor && <p><span className="text-gray-500">Choose to honor:</span> {entry.whatIChooseToHonor}</p>}
-                  {(entry.intensityOfSelfTrustBefore || entry.intensityOfSelfTrustAfter) && (
-                    <p className="text-xs text-gray-500">
-                      Self-trust intensity: {entry.intensityOfSelfTrustBefore || '–'} → {entry.intensityOfSelfTrustAfter || '–'}
-                    </p>
+                  {entry.selfTrustExperience && (
+                    <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Experience:</span> {entry.selfTrustExperience}</p>
+                  )}
+                  {entry.whatFeltLikeSelfTrust && (
+                    <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Self-trust moment:</span> {entry.whatFeltLikeSelfTrust}</p>
+                  )}
+                  {entry.reflection && (
+                    <p className="text-sm text-gray-300"><span className="text-gray-500">Reflection:</span> {entry.reflection}</p>
                   )}
                 </div>
-              </div>
-            ))
+              ))}
+            </div>
           )}
         </div>
       </div>
