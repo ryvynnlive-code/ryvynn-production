@@ -72,12 +72,12 @@ export default function PrivateGoalsPage() {
   const router = useRouter();
 
   const [data, setData] = useState<GoalsData>({ goals: [], progress: [] });
-  const [newGoal, setNewGoal] = useState({
+  const [newGoal, setNewGoal] = useState<Omit<Goal, 'id' | 'dateAdded'>>({
     title: '',
     category: 'Healing & Recovery',
     description: '',
     whyItMatters: '',
-    status: 'active' as const,
+    status: 'active',
     targetDate: '',
     notes: '',
   });
