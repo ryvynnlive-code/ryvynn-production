@@ -158,6 +158,7 @@ export function Navigation() {
       { href: '/selfcompassion', label: 'Moments of Self-Compassion & Inner Kindness' },
       { href: '/selfvalidation', label: 'Moments of Self-Validation & Inner Affirmation' },
       { href: '/selfforgiveness', label: 'Moments of Self-Forgiveness & Release' },
+      { href: '/selfworth', label: 'Moments of Self-Worth & Intrinsic Value' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
