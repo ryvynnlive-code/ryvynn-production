@@ -156,6 +156,7 @@ export function Navigation() {
       { href: '/hope-moments', label: 'Moments of Hope & Possibility' },
       { href: '/selftrust', label: 'Moments of Self-Trust & Inner Confidence' },
       { href: '/selfcompassion', label: 'Moments of Self-Compassion & Inner Kindness' },
+      { href: '/selfvalidation', label: 'Moments of Self-Validation & Inner Affirmation' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
