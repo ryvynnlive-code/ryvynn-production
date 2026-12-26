@@ -1,0 +1,147 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+
+interface Tool {
+  href: string;
+  icon: string;
+  title: string;
+  subtitle: string;
+}
+
+interface Category {
+  id: string;
+  title: string;
+  icon: string;
+  description: string;
+  tools: Tool[];
+}
+
+const CATEGORIES: Category[] = [
+  {
+    id: 'core',
+    title: 'Immediate Support',
+    icon: '🛡️',
+    description: 'Start here when you need help now',
+    tools: [
+      { href: '/guardian', icon: '🛡️', title: 'Guardian', subtitle: 'AI support' },
+      { href: '/toolkit', icon: '🌿', title: 'Toolkit', subtitle: 'Grounding tools' },
+      { href: '/safety-plan', icon: '🛡️', title: 'Safety Plan', subtitle: 'Private crisis plan' },
+      { href: '/crisis', icon: '🚨', title: 'Crisis Resources', subtitle: 'External help' },
+    ],
+  },
+  {
+    id: 'journals',
+    title: 'Private Journals',
+    icon: '📔',
+    description: 'Daily anchors and free writing',
+    tools: [
+      { href: '/journal', icon: '📔', title: 'Journal', subtitle: 'Private entries' },
+      { href: '/notes', icon: '📝', title: 'Notes', subtitle: 'Freeform vault' },
+      { href: '/checkin', icon: '⚓', title: 'Check-in', subtitle: 'Daily mood anchor' },
+      { href: '/eternity', icon: '🌌', title: 'Eternity Vault', subtitle: 'Time-locked messages' },
+      { href: '/recovery', icon: '🌿', title: 'Recovery', subtitle: 'Day counter & coping' },
+      { href: '/gratitude', icon: '🌟', title: 'Gratitude', subtitle: 'Wins log' },
+      { href: '/evening', icon: '🌙', title: 'Evening Review', subtitle: 'Daily integration' },
+      { href: '/morning', icon: '🌅', title: 'Morning Intention', subtitle: 'Anchor the day' },
+    ],
+  },
+  {
+    id: 'regulation',
+    title: 'Regulation & Skills',
+    icon: '🌬️',
+    description: 'Breathing, mindfulness, and DBT tools',
+    tools: [
+      { href: '/meditation', icon: '🧘', title: 'Meditation', subtitle: 'Timed sessions' },
+      { href: '/breath', icon: '🌬️', title: 'Mindful Breathing', subtitle: 'Practice log' },
+      { href: '/pmr', icon: '💪', title: 'Progressive Muscle', subtitle: 'Relaxation' },
+      { href: '/bodyscan', icon: '👁️', title: 'Body Scan', subtitle: 'Awareness' },
+      { href: '/regulation', icon: '⚖️', title: 'Emotion Regulation', subtitle: 'Skills toolkit' },
+      { href: '/distress', icon: '🌊', title: 'Distress Tolerance', subtitle: 'Crisis skills' },
+      { href: '/wisemind', icon: '🧠', title: 'Wise Mind', subtitle: 'Integration practice' },
+    ],
+  },
+  {
+    id: 'reflection',
+    title: 'Reflection Vaults',
+    icon: '🪞',
+    description: 'Structured personal work',
+    tools: [
+      { href: '/thoughts', icon: '💭', title: 'Thought Records', subtitle: 'CBT style' },
+      { href: '/beliefs', icon: '🔍', title: 'Core Beliefs', subtitle: 'Schema work' },
+      { href: '/emotions', icon: '❤️', title: 'Emotions', subtitle: 'Granularity' },
+      { href: '/triggers', icon: '⚡', title: 'Triggers', subtitle: 'Patterns' },
+      { href: '/values', icon: '🎯', title: 'Values', subtitle: 'Purpose' },
+      { href: '/goals', icon: '🏆', title: 'Goals', subtitle: 'Intentions' },
+      { href: '/insights', icon: '📊', title: 'Insights', subtitle: 'From check-ins' },
+    ],
+  },
+  {
+    id: 'community',
+    title: 'Connection',
+    icon: '🤝',
+    description: 'Anonymous presence',
+    tools: [
+      { href: '/wall', icon: '✨', title: 'Wall', subtitle: 'Shared words' },
+      { href: '/connect', icon: '🤝', title: 'Connect', subtitle: 'Quiet presence' },
+    ],
+  },
+  {
+    id: 'account',
+    title: 'Account',
+    icon: '⚙️',
+    description: 'Settings and tokens',
+    tools: [
+      { href: '/settings', icon: '⚙️', title: 'Settings', subtitle: 'Privacy & account' },
+    ],
+  },
+];
+
+export default function CategorizedTools() {
+  const [expanded, setExpanded] = useState<string | null>('core');
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {CATEGORIES.map((cat) => (
+          <button
+            key={cat.id}
+            onClick={() => setExpanded(expanded === cat.id ? null : cat.id)}
+            className={`text-left p-6 rounded-2xl border-2 transition-all ${
+              expanded === cat.id
+                ? 'border-ryvynn-purple bg-gray-900/70'
+                : 'border-gray-800 bg-gray-900/50 hover:border-gray-700'
+            }`}
+          >
+            <div className="text-4xl mb-3">{cat.icon}</div>
+            <h3 className="font-bold text-white text-lg mb-1">{cat.title}</h3>
+            <p className="text-xs text-gray-400">{cat.description}</p>
+            <p className="text-xs text-gray-500 mt-2">{cat.tools.length} tools</p>
+          </button>
+        ))}
+      </div>
+
+      {expanded && (
+        <div className="mt-6">
+          <h3 className="text-xl font-bold text-white mb-4">
+            {CATEGORIES.find((c) => c.id === expanded)?.title}
+          </h3>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {CATEGORIES.find((c) => c.id === expanded)?.tools.map((tool) => (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className="bg-gray-900/50 border-2 border-gray-800 rounded-xl p-5 hover:border-ryvynn-cyan transition-all group text-center"
+              >
+                <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">{tool.icon}</div>
+                <h3 className="font-bold text-white text-sm mb-1">{tool.title}</h3>
+                <p className="text-xs text-gray-500">{tool.subtitle}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
