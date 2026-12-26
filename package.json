@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },

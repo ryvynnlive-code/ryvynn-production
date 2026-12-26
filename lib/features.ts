@@ -464,53 +464,11 @@ export const NXX_FEATURES = {
 
   // Private Window of Tolerance / Nervous System Vault
   privateWindowTolerance: {
-  privatePartsWork: {
-    fields: ['partNameOrRole', 'partType', 'ageOrOrigin', 'messageFromPart', 'whatItNeeds', 'bodyLocationOrSensation', 'intensity', 'compassionateResponse', 'howItServes', 'reflection', 'notes'] as const,
-    storage: 'localStorage-encrypted',
-    encryption: 'client-side-passphrase',
-    alwaysFree: true,
-    privacy: 'device-only',
-  },
     fields: ['zone', 'intensity', 'contextOrTrigger', 'bodySignals', 'emotionsPresent', 'whatHelpedReturn', 'resourcesUsed', 'reflection', 'notes'] as const,
-  privatePartsWork: {
-    fields: ['partNameOrRole', 'partType', 'ageOrOrigin', 'messageFromPart', 'whatItNeeds', 'bodyLocationOrSensation', 'intensity', 'compassionateResponse', 'howItServes', 'reflection', 'notes'] as const,
     storage: 'localStorage-encrypted',
     encryption: 'client-side-passphrase',
     alwaysFree: true,
     privacy: 'device-only',
-  },
-    storage: 'localStorage-encrypted',
-  privatePartsWork: {
-    fields: ['partNameOrRole', 'partType', 'ageOrOrigin', 'messageFromPart', 'whatItNeeds', 'bodyLocationOrSensation', 'intensity', 'compassionateResponse', 'howItServes', 'reflection', 'notes'] as const,
-    storage: 'localStorage-encrypted',
-    encryption: 'client-side-passphrase',
-    alwaysFree: true,
-    privacy: 'device-only',
-  },
-    encryption: 'client-side-passphrase',
-  privatePartsWork: {
-    fields: ['partNameOrRole', 'partType', 'ageOrOrigin', 'messageFromPart', 'whatItNeeds', 'bodyLocationOrSensation', 'intensity', 'compassionateResponse', 'howItServes', 'reflection', 'notes'] as const,
-    storage: 'localStorage-encrypted',
-    encryption: 'client-side-passphrase',
-    alwaysFree: true,
-    privacy: 'device-only',
-  },
-    alwaysFree: true,
-  privatePartsWork: {
-    fields: ['partNameOrRole', 'partType', 'ageOrOrigin', 'messageFromPart', 'whatItNeeds', 'bodyLocationOrSensation', 'intensity', 'compassionateResponse', 'howItServes', 'reflection', 'notes'] as const,
-    storage: 'localStorage-encrypted',
-    encryption: 'client-side-passphrase',
-    alwaysFree: true,
-    privacy: 'device-only',
-  },
-    privacy: 'device-only',
-  privatePartsWork: {
-    fields: ['partNameOrRole', 'partType', 'ageOrOrigin', 'messageFromPart', 'whatItNeeds', 'bodyLocationOrSensation', 'intensity', 'compassionateResponse', 'howItServes', 'reflection', 'notes'] as const,
-    storage: 'localStorage-encrypted',
-    encryption: 'client-side-passphrase',
-    alwaysFree: true,
-    privacy: 'device-only',
-  },
   },
   privatePartsWork: {
     fields: ['partNameOrRole', 'partType', 'ageOrOrigin', 'messageFromPart', 'whatItNeeds', 'bodyLocationOrSensation', 'intensity', 'compassionateResponse', 'howItServes', 'reflection', 'notes'] as const,

@@ -3,6 +3,8 @@
 
 export const translations = {
   en: {
+    'privacy.assurance.title': 'Privacy on this device',
+    'privacy.assurance.body': 'Device-only vaults save entries in this browser. Clearing site data can erase them. On a shared device, use a separate browser profile.',
     // Navigation
     home: 'Home',
     pricing: 'Pricing',
@@ -491,6 +493,8 @@ export const translations = {
   },
 
   es: {
+    'privacy.assurance.title': 'Privacidad en este dispositivo',
+    'privacy.assurance.body': 'Las bóvedas locales guardan tus entradas en este navegador. Borrar los datos del sitio puede eliminarlas. Si compartes el dispositivo, usa un perfil de navegador separado.',
     // Navigation
     home: 'Inicio',
     pricing: 'Precios',

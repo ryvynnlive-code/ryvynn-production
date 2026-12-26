@@ -19,11 +19,10 @@ export default function PrivacyAssurance({ compact = false }: { compact?: boolea
       }}
     >
       <strong style={{ color: '#00C9E8', fontWeight: 600 }}>
-        {t('privacy.assurance.title') || 'Privacy Assurance'}
+        {t('privacy.assurance.title')}
       </strong>
       <p style={{ margin: '6px 0 0 0' }}>
-        {t('privacy.assurance.body') ||
-          'Session-bound authentication. Client-side encryption for journals and vaults. No tracking, no third-party analytics, ephemeral options available. Your data stays yours.'}
+        {t('privacy.assurance.body')}
       </p>
     </div>
   );
