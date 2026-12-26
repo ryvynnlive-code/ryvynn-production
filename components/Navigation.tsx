@@ -143,6 +143,7 @@ export function Navigation() {
       { href: '/integration', label: 'Moments of Integration & Wholeness' },
       { href: '/clarity', label: 'Moments of Clarity & Discernment' },
       { href: '/rest', label: 'Moments of Rest & Restoration' },
+      { href: '/wonder', label: 'Moments of Wonder & Curiosity' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),

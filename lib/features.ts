@@ -1223,6 +1223,15 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Moments of Wonder & Curiosity Vault
+  privateWonder: {
+    fields: ['title', 'situationOrContext', 'whatEvokedWonder', 'whatSparkedCuriosity', 'wonderExperience', 'intensityOfWonder', 'bodySensations', 'emotionsPresent', 'whatDeepenedCuriosity', 'whatSupportedWonder', 'barriersToWonder', 'afterEffectOrInsight', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Private Moments of Rest & Restoration Vault
   privateRest: {
     fields: ['title', 'situationOrContext', 'whatNeededRest', 'whatBroughtRest', 'restorationExperience', 'intensityOfRest', 'bodySensations', 'emotionsPresent', 'howEnergyReturned', 'whatSupportedTheRest', 'resistanceToRest', 'afterEffectOrRenewal', 'selfCompassionNote', 'reflection', 'notes'] as const,
@@ -1237,7 +1246,7 @@ export const NXX_FEATURES = {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'tolerance', 'parts', 'act', 'experiments', 'beliefs', 'modes', 'healthy-adult', 'chain', 'resourcing', 'weekly', 'morning', 'worry', 'acceptance', 'opposite-action', 'interpersonal', 'distress', 'wisemind', 'checkfacts', 'validation', 'abc', 'soothing', 'metta', 'bodyscan', 'rain', 'breath', 'pmr', 'imagery', 'aftercare', 'movement', 'sessions', 'anchors', 'urgesurfing', 'monitoring', 'emotions', 'defusion', 'shame', 'appreciation', 'bestself', 'savoring', 'curiosity', 'awe', 'flow', 'nature', 'creativity', 'play', 'music', 'humor', 'kindness', 'meaning', 'legacy', 'dreams', 'shadow', 'innercritic', 'innerchild', 'futureself', 'pastself', 'intuition', 'selftrust', 'leadership', 'efficacy', 'dialectical', 'compassion-break', 'self-letter', 'self-kindness', 'mantra', 'joy', 'courage', 'connection', 'stillness', 'presence', 'delight', 'contentment', 'agency', 'growth', 'clarity', 'lettinggo', 'integration', 'rest', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'tolerance', 'parts', 'act', 'experiments', 'beliefs', 'modes', 'healthy-adult', 'chain', 'resourcing', 'weekly', 'morning', 'worry', 'acceptance', 'opposite-action', 'interpersonal', 'distress', 'wisemind', 'checkfacts', 'validation', 'abc', 'soothing', 'metta', 'bodyscan', 'rain', 'breath', 'pmr', 'imagery', 'aftercare', 'movement', 'sessions', 'anchors', 'urgesurfing', 'monitoring', 'emotions', 'defusion', 'shame', 'appreciation', 'bestself', 'savoring', 'curiosity', 'awe', 'flow', 'nature', 'creativity', 'play', 'music', 'humor', 'kindness', 'meaning', 'legacy', 'dreams', 'shadow', 'innercritic', 'innerchild', 'futureself', 'pastself', 'intuition', 'selftrust', 'leadership', 'efficacy', 'dialectical', 'compassion-break', 'self-letter', 'self-kindness', 'mantra', 'joy', 'courage', 'connection', 'stillness', 'presence', 'delight', 'contentment', 'agency', 'growth', 'clarity', 'lettinggo', 'integration', 'rest', 'wonder', 'settings'] as const,
   },
   
   // Privacy Architecture
