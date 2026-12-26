@@ -142,6 +142,7 @@ export function Navigation() {
       { href: '/lettinggo', label: 'Moments of Letting Go & Release' },
       { href: '/integration', label: 'Moments of Integration & Wholeness' },
       { href: '/clarity', label: 'Moments of Clarity & Discernment' },
+      { href: '/rest', label: 'Moments of Rest & Restoration' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
