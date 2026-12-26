@@ -148,7 +148,7 @@ export function Navigation() {
       { href: '/authenticity', label: 'Moments of Authenticity & True Expression' },
       { href: '/enoughness', label: 'Moments of Enoughness & Sufficiency' },
       { href: '/vitality', label: 'Moments of Vitality & Aliveness' },
-      { href: '/vitality', label: 'Moments of Vitality & Aliveness' },
+      { href: '/peace', label: 'Moments of Peace & Calm' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),

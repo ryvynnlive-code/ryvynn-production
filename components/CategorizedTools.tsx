@@ -45,6 +45,7 @@ const CATEGORIES: Category[] = [
       { href: '/gratitude', icon: '🌟', title: 'Gratitude', subtitle: 'Wins log' },
       { href: '/evening', icon: '🌙', title: 'Evening Review', subtitle: 'Daily integration' },
       { href: '/morning', icon: '🌅', title: 'Morning Intention', subtitle: 'Anchor the day' },
+      { href: '/peace', icon: '🕊️', title: 'Peace & Calm', subtitle: 'Moments of stillness' },
     ],
   },
   {
