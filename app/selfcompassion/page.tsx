@@ -16,14 +16,14 @@ interface SelfCompassionEntry {
   date: string;
   title: string;
   situationOrContext: string;
-  whatFeltLikeSelfCompassion: string;
-  evidenceOfSelfCompassion: string;
+  whatInvitedSelfCompassion: string;
   selfCompassionExperience: string;
-  intensityOfSelfCompassion: string;
+  intensityOfCompassion: string;
   bodySensations: string;
   emotionsPresent: string;
-  whatSupportedTheCompassion: string;
+  whatSupportedTheKindness: string;
   whatYouOfferedYourself: string;
+  criticalThoughtsOrBarriers: string;
   afterEffectOrInsight: string;
   selfCompassionNote: string;
   reflection: string;
@@ -55,14 +55,14 @@ export default function PrivateSelfCompassionPage() {
   const [form, setForm] = useState({
     title: '',
     situationOrContext: '',
-    whatFeltLikeSelfCompassion: '',
-    evidenceOfSelfCompassion: '',
+    whatInvitedSelfCompassion: '',
     selfCompassionExperience: '',
-    intensityOfSelfCompassion: '',
+    intensityOfCompassion: '',
     bodySensations: '',
     emotionsPresent: '',
-    whatSupportedTheCompassion: '',
+    whatSupportedTheKindness: '',
     whatYouOfferedYourself: '',
+    criticalThoughtsOrBarriers: '',
     afterEffectOrInsight: '',
     selfCompassionNote: '',
     reflection: '',
@@ -114,8 +114,8 @@ export default function PrivateSelfCompassionPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.title.trim() && !form.selfCompassionExperience.trim() && !form.whatFeltLikeSelfCompassion.trim()) {
-      setMessage('Please add at least a title, self-compassion experience, or what felt like self-compassion.');
+    if (!form.title.trim() && !form.selfCompassionExperience.trim() && !form.whatInvitedSelfCompassion.trim()) {
+      setMessage('Please add at least a title, self-compassion experience, or what invited the kindness.');
       return;
     }
     setSaving(true);
@@ -131,14 +131,14 @@ export default function PrivateSelfCompassionPage() {
       setForm({
         title: '',
         situationOrContext: '',
-        whatFeltLikeSelfCompassion: '',
-        evidenceOfSelfCompassion: '',
+        whatInvitedSelfCompassion: '',
         selfCompassionExperience: '',
-        intensityOfSelfCompassion: '',
+        intensityOfCompassion: '',
         bodySensations: '',
         emotionsPresent: '',
-        whatSupportedTheCompassion: '',
+        whatSupportedTheKindness: '',
         whatYouOfferedYourself: '',
+        criticalThoughtsOrBarriers: '',
         afterEffectOrInsight: '',
         selfCompassionNote: '',
         reflection: '',
@@ -185,7 +185,7 @@ export default function PrivateSelfCompassionPage() {
         <div className="mb-8">
           <h1 className="text-4xl font-bold mb-2">Moments of Self-Compassion & Inner Kindness</h1>
           <p className="text-gray-400">
-            Private device-only space to notice, honor, and strengthen moments of self-compassion, offering yourself kindness, understanding, and care in times of difficulty.
+            Private device-only space to notice, honor, and strengthen moments of self-compassion, inner kindness, self-forgiveness, and treating yourself with the same care you would offer a dear friend.
           </p>
         </div>
 
@@ -212,18 +212,18 @@ export default function PrivateSelfCompassionPage() {
               onChange={(e) => setForm({ ...form, situationOrContext: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="What situation, decision, or moment brought up self-compassion?"
+              placeholder="What situation, feeling, or moment invited self-compassion?"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">What felt like self-compassion</label>
+            <label className="block text-sm text-gray-400 mb-1">What invited self-compassion</label>
             <textarea
-              value={form.whatFeltLikeSelfCompassion}
-              onChange={(e) => setForm({ ...form, whatFeltLikeSelfCompassion: e.target.value })}
+              value={form.whatInvitedSelfCompassion}
+              onChange={(e) => setForm({ ...form, whatInvitedSelfCompassion: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Describe the moment, words, or action that felt like offering yourself kindness or understanding"
+              placeholder="Describe the moment, pain, mistake, or need that called for kindness toward yourself"
             />
           </div>
 
@@ -232,20 +232,20 @@ export default function PrivateSelfCompassionPage() {
             <textarea
               value={form.selfCompassionExperience}
               onChange={(e) => setForm({ ...form, selfCompassionExperience: e.target.value })}
-              rows={3}
+              rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Describe the felt sense of warmth, care, or gentleness toward yourself"
+              placeholder="Describe the felt sense of offering yourself kindness, understanding, or care"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Intensity of self-compassion (1–10)</label>
+            <label className="block text-sm text-gray-400 mb-1">Intensity of compassion (1-10)</label>
             <input
               type="text"
-              value={form.intensityOfSelfCompassion}
-              onChange={(e) => setForm({ ...form, intensityOfSelfCompassion: e.target.value })}
+              value={form.intensityOfCompassion}
+              onChange={(e) => setForm({ ...form, intensityOfCompassion: e.target.value })}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="How strong did the self-compassion feel?"
+              placeholder="How strong was the sense of self-compassion?"
             />
           </div>
 
@@ -256,7 +256,7 @@ export default function PrivateSelfCompassionPage() {
               onChange={(e) => setForm({ ...form, bodySensations: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Where and how did you notice this kindness or care in your body?"
+              placeholder="What did you notice in your body during or after this moment of kindness?"
             />
           </div>
 
@@ -267,29 +267,40 @@ export default function PrivateSelfCompassionPage() {
               onChange={(e) => setForm({ ...form, emotionsPresent: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="What emotions arose during or after this moment of self-compassion?"
+              placeholder="Emotions that were present alongside or after the self-compassion"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">What supported the self-compassion</label>
+            <label className="block text-sm text-gray-400 mb-1">What supported the kindness</label>
             <textarea
-              value={form.whatSupportedTheCompassion}
-              onChange={(e) => setForm({ ...form, whatSupportedTheCompassion: e.target.value })}
+              value={form.whatSupportedTheKindness}
+              onChange={(e) => setForm({ ...form, whatSupportedTheKindness: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="People, practices, past experiences, values, or inner resources that helped you trust yourself"
+              placeholder="Practices, phrases, memories, or conditions that helped you access self-compassion"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">What you learned or gained</label>
+            <label className="block text-sm text-gray-400 mb-1">What you offered yourself</label>
             <textarea
               value={form.whatYouOfferedYourself}
               onChange={(e) => setForm({ ...form, whatYouOfferedYourself: e.target.value })}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
-              placeholder="Insights about your capacity to trust yourself or what you gained"
+              placeholder="Words, gestures, rest, permission, or care you gave yourself"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm text-gray-400 mb-1">Critical thoughts or barriers</label>
+            <textarea
+              value={form.criticalThoughtsOrBarriers}
+              onChange={(e) => setForm({ ...form, criticalThoughtsOrBarriers: e.target.value })}
+              rows={2}
+              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-ryvynn-purple outline-none"
+              placeholder="Any self-criticism, guilt, or obstacles that arose, and how you met them"
             />
           </div>
 
@@ -370,8 +381,11 @@ export default function PrivateSelfCompassionPage() {
                   {entry.selfCompassionExperience && (
                     <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Experience:</span> {entry.selfCompassionExperience}</p>
                   )}
-                  {entry.whatFeltLikeSelfCompassion && (
-                    <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Self-trust moment:</span> {entry.whatFeltLikeSelfCompassion}</p>
+                  {entry.whatInvitedSelfCompassion && (
+                    <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Invited by:</span> {entry.whatInvitedSelfCompassion}</p>
+                  )}
+                  {entry.whatYouOfferedYourself && (
+                    <p className="text-sm text-gray-300 mb-2"><span className="text-gray-500">Offered:</span> {entry.whatYouOfferedYourself}</p>
                   )}
                   {entry.reflection && (
                     <p className="text-sm text-gray-300"><span className="text-gray-500">Reflection:</span> {entry.reflection}</p>

@@ -1354,7 +1354,7 @@ export const NXX_FEATURES = {
 
   // Private Moments of Self-Compassion & Inner Kindness Vault
   privateSelfCompassion: {
-    fields: ['title', 'situationOrContext', 'whatFeltLikeSelfCompassion', 'evidenceOfSelfCompassion', 'selfCompassionExperience', 'intensityOfSelfCompassion', 'bodySensations', 'emotionsPresent', 'whatSupportedTheCompassion', 'whatYouOfferedYourself', 'afterEffectOrInsight', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    fields: ['title', 'situationOrContext', 'whatInvitedSelfCompassion', 'selfCompassionExperience', 'intensityOfCompassion', 'bodySensations', 'emotionsPresent', 'whatSupportedTheKindness', 'whatYouOfferedYourself', 'criticalThoughtsOrBarriers', 'afterEffectOrInsight', 'selfCompassionNote', 'reflection', 'notes'] as const,
     storage: 'localStorage-encrypted',
     encryption: 'client-side-passphrase',
     alwaysFree: true,
