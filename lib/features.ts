@@ -1267,6 +1267,16 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+
+  // Private Moments of Vitality & Aliveness Vault
+  privateVitality: {
+    fields: ['title', 'situationOrContext', 'whatInvitedVitality', 'whatSupportedAliveness', 'vitalityExperience', 'intensityOfAliveness', 'bodySensations', 'emotionsPresent', 'whatDeepenedVitality', 'barriersOrDrains', 'afterEffectOrInsight', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
