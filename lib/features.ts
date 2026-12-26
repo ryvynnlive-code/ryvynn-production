@@ -1223,6 +1223,15 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Moments of Rest & Restoration Vault
+  privateRest: {
+    fields: ['title', 'situationOrContext', 'whatNeededRest', 'whatBroughtRest', 'restorationExperience', 'intensityOfRest', 'bodySensations', 'emotionsPresent', 'howEnergyReturned', 'whatSupportedTheRest', 'resistanceToRest', 'afterEffectOrRenewal', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
