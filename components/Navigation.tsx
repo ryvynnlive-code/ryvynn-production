@@ -150,6 +150,7 @@ export function Navigation() {
       { href: '/vitality', label: 'Moments of Vitality & Aliveness' },
       { href: '/peace', label: 'Moments of Peace & Calm' },
       { href: '/freedom', label: 'Moments of Freedom & Choice' },
+      { href: '/belonging', label: 'Moments of Belonging & Connection' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),

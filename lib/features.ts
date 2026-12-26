@@ -1305,6 +1305,16 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+
+  // Private Moments of Belonging & Connection Vault
+  privateBelonging: {
+    fields: ['title', 'situationOrContext', 'whoOrWhatConnectedWith', 'whatSupportedBelonging', 'belongingExperience', 'intensityOfBelonging', 'bodySensations', 'emotionsPresent', 'whatDeepenedConnection', 'barriersOrIsolation', 'afterEffectOrInsight', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Dashboard Sanctuary Hub
   dashboard: {
     privacyComponent: true,
