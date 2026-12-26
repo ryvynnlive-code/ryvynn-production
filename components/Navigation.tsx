@@ -153,6 +153,8 @@ export function Navigation() {
       { href: '/belonging', label: 'Moments of Belonging & Connection' },
       { href: '/safety-moments', label: 'Moments of Safety & Groundedness' },
       { href: '/resilience', label: 'Moments of Resilience & Bounce-Back' },
+      { href: '/hope-moments', label: 'Moments of Hope & Possibility' },
+      { href: '/selftrust', label: 'Moments of Self-Trust & Inner Confidence' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
