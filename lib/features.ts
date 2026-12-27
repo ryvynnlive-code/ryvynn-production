@@ -1409,7 +1409,7 @@ export const NXX_FEATURES = {
 
   // Private Moments of Self-Connection & Inner Relationship Vault
   privateSelfConnection: {
-    fields: ['title', 'situationOrContext', 'whatIConnectedWithInMyself', 'howIFeltConnected', 'selfConnectionExperience', 'intensityOfConnection', 'bodySensations', 'emotionsPresent', 'whatSupportedTheFeeling', 'resistanceOrBarriers', 'afterEffectOrInsight', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    fields: ['title', 'situationOrContext', 'whatFeltConnecting', 'howIConnectedWithMyself', 'selfConnectionExperience', 'intensityOfConnection', 'bodySensations', 'emotionsPresent', 'whatSupportedTheFeeling', 'barriersOrDisconnection', 'afterEffectOrInsight', 'selfCompassionNote', 'reflection', 'notes'] as const,
     storage: 'localStorage-encrypted',
     encryption: 'client-side-passphrase',
     alwaysFree: true,
