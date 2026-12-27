@@ -163,7 +163,7 @@ export function Navigation() {
       { href: '/selfacceptance', label: 'Moments of Self-Acceptance & Embracing the Whole' },
       { href: '/selfrespect', label: 'Moments of Self-Respect & Honoring Your Dignity' },
       { href: '/selfconnection', label: 'Moments of Self-Connection & Inner Relationship' },
-      { href: '/selfconnection', label: 'Moments of Self-Connection & Inner Relationship' },
+      { href: '/selfdiscovery', label: 'Moments of Self-Discovery & Personal Exploration' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
