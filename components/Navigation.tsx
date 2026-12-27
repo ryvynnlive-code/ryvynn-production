@@ -160,6 +160,7 @@ export function Navigation() {
       { href: '/selfforgiveness', label: 'Moments of Self-Forgiveness & Release' },
       { href: '/selfworth', label: 'Moments of Self-Worth & Intrinsic Value' },
       { href: '/selflove', label: 'Moments of Self-Love & Nurturing Care' },
+      { href: '/selfacceptance', label: 'Moments of Self-Acceptance & Embracing the Whole' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
