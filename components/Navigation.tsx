@@ -161,6 +161,7 @@ export function Navigation() {
       { href: '/selfworth', label: 'Moments of Self-Worth & Intrinsic Value' },
       { href: '/selflove', label: 'Moments of Self-Love & Nurturing Care' },
       { href: '/selfacceptance', label: 'Moments of Self-Acceptance & Embracing the Whole' },
+      { href: '/selfrespect', label: 'Moments of Self-Respect & Honoring Your Dignity' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
