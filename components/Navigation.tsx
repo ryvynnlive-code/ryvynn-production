@@ -169,7 +169,7 @@ export function Navigation() {
       { href: '/selfawareness', label: 'Moments of Self-Awareness & Insight' },
       { href: '/selfexpression', label: 'Moments of Self-Expression & Authentic Voice' },
       { href: '/selfcelebration', label: 'Moments of Self-Celebration & Honoring Wins' },
-      { href: '/selfcelebration', label: 'Moments of Self-Celebration & Honoring Wins' },
+      { href: '/selfempowerment', label: 'Moments of Self-Empowerment & Claiming Personal Power' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
