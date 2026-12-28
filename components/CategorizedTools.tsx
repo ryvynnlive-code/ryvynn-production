@@ -61,6 +61,7 @@ const CATEGORIES: Category[] = [
       { href: '/selfconnection', icon: '🔗', title: 'Self-Connection & Inner Relationship', subtitle: 'Moments of turning toward yourself' },
       { href: '/selfdiscovery', icon: '🔍', title: 'Self-Discovery & Personal Exploration', subtitle: 'Moments of noticing new insights about yourself' },
       { href: '/selfintegration', icon: '🧩', title: 'Self-Integration & Wholeness', subtitle: 'Moments of bringing parts together' },
+      { href: '/selfalignment', icon: '🎯', title: 'Self-Alignment & Congruence', subtitle: 'Moments of acting in harmony with your truth' },
       { href: '/hope-moments', icon: '🌟', title: 'Hope & Possibility', subtitle: 'Moments of forward strength' },
     ],
   },
