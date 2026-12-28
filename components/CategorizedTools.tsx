@@ -67,6 +67,7 @@ const CATEGORIES: Category[] = [
       { href: '/selfcelebration', icon: '🎉', title: 'Self-Celebration & Honoring Wins', subtitle: 'Noticing and receiving what you have done' },
       { href: '/selfempowerment', icon: '⚡', title: 'Self-Empowerment & Claiming Personal Power', subtitle: 'Moments of agency and strength' },
       { href: '/selfnurturing', icon: '🌱', title: 'Self-Nurturing & Tender Care', subtitle: 'Moments of gentle self-support' },
+      { href: '/selfpresence', icon: '👁️‍🗨️', title: 'Self-Presence & Being With Myself', subtitle: 'Moments of staying present with your experience' },
       { href: '/hope-moments', icon: '🌟', title: 'Hope & Possibility', subtitle: 'Moments of forward strength' },
     ],
   },
