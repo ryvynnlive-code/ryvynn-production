@@ -1443,6 +1443,24 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Moments of Self-Expression & Authentic Voice Vault
+  privateSelfExpression: {
+    fields: ['title', 'situationOrContext', 'whatIWantedToExpress', 'howIExpressedIt', 'whatFeltAuthentic', 'intensityOfExpression', 'bodySensations', 'emotionsPresent', 'anyFearOrResistance', 'whatSupportedExpression', 'afterEffectOrIntegration', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
+  // Private Moments of Self-Celebration & Honoring Wins Vault
+  privateSelfCelebration: {
+    fields: ['title', 'whatIAmCelebrating', 'whyItMatters', 'howICelebratedOrMarkedIt', 'intensityOfPrideOrJoy', 'bodySensations', 'emotionsPresent', 'anyResistanceOrDifficultyCelebrating', 'whatSupportedAllowingCelebration', 'afterEffectOrIntegration', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
 
   // Dashboard Sanctuary Hub
   dashboard: {
