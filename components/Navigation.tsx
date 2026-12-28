@@ -171,6 +171,7 @@ export function Navigation() {
       { href: '/selfcelebration', label: 'Moments of Self-Celebration & Honoring Wins' },
       { href: '/selfempowerment', label: 'Moments of Self-Empowerment & Claiming Personal Power' },
       { href: '/selfnurturing', label: 'Moments of Self-Nurturing & Tender Care' },
+      { href: '/selfholding', label: 'Moments of Self-Holding & Gentle Presence' },
       { href: '/selfpresence', label: 'Moments of Self-Presence & Being With Myself' },
 
       { href: '/settings', label: tf('settings') },
