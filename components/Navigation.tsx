@@ -167,6 +167,7 @@ export function Navigation() {
       { href: '/selfintegration', label: 'Moments of Self-Integration & Wholeness' },
       { href: '/selfalignment', label: 'Moments of Self-Alignment & Congruence' },
       { href: '/selfawareness', label: 'Moments of Self-Awareness & Insight' },
+      { href: '/selfexpression', label: 'Moments of Self-Expression & Authentic Voice' },
 
       { href: '/settings', label: tf('settings') },
     ] : []),
