@@ -70,6 +70,7 @@ const CATEGORIES: Category[] = [
       { href: '/selfpresence', icon: '👁️‍🗨️', title: 'Self-Presence & Being With Myself', subtitle: 'Moments of staying present with your experience' },
       { href: '/selfreassurance', icon: '🫶', title: 'Self-Reassurance & Inner Soothing Voice', subtitle: 'Moments of offering yourself gentle reassurance' },
       { href: '/selfallowance', icon: '🕊️', title: 'Self-Allowance & Inner Permission', subtitle: 'Moments of giving yourself permission' },
+      { href: '/selfjoy', icon: '✨', title: 'Self-Joy & Delight in Being Me', subtitle: 'Moments of savoring joy and pleasure in being you' },
       { href: '/selfpatience', icon: '⏳', title: 'Self-Patience & Compassionate Timing', subtitle: 'Moments of allowing time and space' },
       { href: '/hope-moments', icon: '🌟', title: 'Hope & Possibility', subtitle: 'Moments of forward strength' },
     ],
