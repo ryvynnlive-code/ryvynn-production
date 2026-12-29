@@ -175,6 +175,7 @@ export function Navigation() {
       { href: '/selfreassurance', label: 'Moments of Self-Reassurance & Inner Soothing Voice' },
       { href: '/selfallowance', label: 'Moments of Self-Allowance & Inner Permission' },
       { href: '/selfjoy', label: 'Moments of Self-Joy & Delight in Being Me' },
+      { href: '/selfgentleness', label: 'Moments of Self-Gentleness & Softening Toward Myself' },
       { href: '/selfpatience', label: 'Moments of Self-Patience & Compassionate Timing' },
 
       { href: '/settings', label: tf('settings') },
