@@ -73,6 +73,7 @@ const CATEGORIES: Category[] = [
       { href: '/selfjoy', icon: '✨', title: 'Self-Joy & Delight in Being Me', subtitle: 'Moments of savoring joy and pleasure in being you' },
       { href: '/selfgentleness', icon: '🤍', title: 'Self-Gentleness & Softening', subtitle: 'Moments of kindness and softening toward yourself' },
       { href: '/selfencouragement', icon: '💪', title: 'Self-Encouragement & Inner Cheerleading', subtitle: 'Moments of supporting and cheering yourself on' },
+      { href: '/selfgratitude', icon: '🙏', title: 'Self-Gratitude & Thanking Efforts', subtitle: 'Moments of thanking yourself for effort and being' },
       { href: '/selfpatience', icon: '⏳', title: 'Self-Patience & Compassionate Timing', subtitle: 'Moments of allowing time and space' },
       { href: '/hope-moments', icon: '🌟', title: 'Hope & Possibility', subtitle: 'Moments of forward strength' },
     ],
