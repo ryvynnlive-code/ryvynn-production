@@ -106,16 +106,17 @@ export default function PrivateSelfAdvocacyPage() {
     load();
   }, [user]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!user) return;
     const pass = getOrSetPassphrase();
     if (!pass) {
-      setMessage('Passphrase required to save privately.');
+      setMessage('Passphrase required to save privately on this device.');
       return;
     }
     setSaving(true);
@@ -123,7 +124,7 @@ export default function PrivateSelfAdvocacyPage() {
     try {
       const newEntry: SelfAdvocacyEntry = {
         id: crypto.randomUUID(),
-        date: new Date().toISOString().split('T')[0],
+        date: new Date().toISOString().slice(0, 10),
         ...form,
       };
       const updated = [newEntry, ...entries].slice(0, 200);
@@ -147,20 +148,20 @@ export default function PrivateSelfAdvocacyPage() {
         reflection: '',
         notes: '',
       });
-      setMessage('Saved privately on this device.');
+      setMessage('Saved privately on this device only.');
     } catch (e) {
       console.error(e);
       setMessage('Could not save. Please try again.');
     } finally {
       setSaving(false);
     }
-  };
+  }
 
   if (authLoading || loading) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-black text-white">
+      <div className="min-h-screen bg-black text-white flex items-center justify-center">
         <p className="text-gray-400">Loading your private vault…</p>
-      </main>
+      </div>
     );
   }
 
@@ -175,16 +176,16 @@ export default function PrivateSelfAdvocacyPage() {
           </Link>
         </div>
 
-        <h1 className="text-3xl font-bold mb-2 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+        <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent mb-2">
           Moments of Self-Advocacy & Honoring My Voice
         </h1>
-        <p className="text-gray-400 mb-6 text-sm">
-          A private, device-only space to notice and honor times you spoke up for your needs, set a boundary, or claimed your voice — even in small ways. Nothing leaves this device.
+        <p className="text-gray-400 mb-6">
+          A private, device-only space to notice and honor moments when you spoke up, held a boundary, or advocated for your needs and voice. Nothing is stored on any server.
         </p>
 
         <PrivacyAssurance />
 
-        <form onSubmit={handleSubmit} className="space-y-4 bg-gray-900/30 border border-gray-800 rounded-xl p-6 mb-10">
+        <form onSubmit={handleSubmit} className="space-y-5 bg-gray-900/50 border border-gray-800 rounded-xl p-6 mb-10">
           <div>
             <label className="block text-sm text-gray-300 mb-1">Title (optional)</label>
             <input
@@ -193,7 +194,7 @@ export default function PrivateSelfAdvocacyPage() {
               value={form.title}
               onChange={handleChange}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="A short name for this moment"
+              placeholder="A short name for this moment of self-advocacy"
             />
           </div>
 
@@ -205,7 +206,7 @@ export default function PrivateSelfAdvocacyPage() {
               onChange={handleChange}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="What was happening when you advocated for yourself?"
+              placeholder="What was happening when you had a chance to speak up or advocate?"
             />
           </div>
 
@@ -217,7 +218,7 @@ export default function PrivateSelfAdvocacyPage() {
               onChange={handleChange}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="What need, boundary, or desire were you honoring?"
+              placeholder="What need, boundary, preference, or truth wanted to be voiced?"
             />
           </div>
 
@@ -229,7 +230,7 @@ export default function PrivateSelfAdvocacyPage() {
               onChange={handleChange}
               rows={3}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="How did you stand up for yourself, speak, or act on your own behalf?"
+              placeholder="What did advocating for yourself look or feel like in the moment?"
             />
           </div>
 
@@ -241,8 +242,33 @@ export default function PrivateSelfAdvocacyPage() {
               onChange={handleChange}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="The actual words, action, or choice you made"
+              placeholder="The words, actions, or stance you took"
             />
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm text-gray-300 mb-1">Body sensations</label>
+              <input
+                type="text"
+                name="bodySensations"
+                value={form.bodySensations}
+                onChange={handleChange}
+                className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
+                placeholder="What did you notice in your body as you advocated?"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-gray-300 mb-1">Emotions present</label>
+              <input
+                type="text"
+                name="emotionsPresent"
+                value={form.emotionsPresent}
+                onChange={handleChange}
+                className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
+                placeholder="What feelings accompanied the self-advocacy?"
+              />
+            </div>
           </div>
 
           <div>
@@ -253,31 +279,7 @@ export default function PrivateSelfAdvocacyPage() {
               value={form.intensityOfAdvocacyOrCourage}
               onChange={handleChange}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="e.g. 7"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm text-gray-300 mb-1">Body sensations</label>
-            <textarea
-              name="bodySensations"
-              value={form.bodySensations}
-              onChange={handleChange}
-              rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="What did you notice in your body?"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm text-gray-300 mb-1">Emotions present</label>
-            <textarea
-              name="emotionsPresent"
-              value={form.emotionsPresent}
-              onChange={handleChange}
-              rows={2}
-              className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="What feelings were with you?"
+              placeholder="How fully did the self-advocacy or courage land?"
             />
           </div>
 
@@ -289,7 +291,7 @@ export default function PrivateSelfAdvocacyPage() {
               onChange={handleChange}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="What supported you in advocating for yourself?"
+              placeholder="What made it possible to speak up or hold the boundary?"
             />
           </div>
 
@@ -301,7 +303,7 @@ export default function PrivateSelfAdvocacyPage() {
               onChange={handleChange}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="What made it hard, or how did you almost stay silent?"
+              placeholder="What made it hard to advocate, or how did self-silencing show up?"
             />
           </div>
 
@@ -313,7 +315,7 @@ export default function PrivateSelfAdvocacyPage() {
               onChange={handleChange}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="What happened after you advocated?"
+              placeholder="What happened after you advocated? How did others or the situation respond?"
             />
           </div>
 
@@ -325,7 +327,7 @@ export default function PrivateSelfAdvocacyPage() {
               onChange={handleChange}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="What shifted or became clearer?"
+              placeholder="What shifted or became clearer afterward?"
             />
           </div>
 
@@ -337,7 +339,7 @@ export default function PrivateSelfAdvocacyPage() {
               onChange={handleChange}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="A kind note to yourself about this moment of advocacy"
+              placeholder="A kind note to yourself about this moment of speaking up"
             />
           </div>
 
@@ -349,7 +351,7 @@ export default function PrivateSelfAdvocacyPage() {
               onChange={handleChange}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="What do you want to remember about honoring your voice?"
+              placeholder="What do you want to remember about advocating for yourself and honoring your voice?"
             />
           </div>
 
@@ -390,10 +392,17 @@ export default function PrivateSelfAdvocacyPage() {
                   {entry.situationOrContext && <p className="mb-1"><span className="text-gray-400">Context:</span> {entry.situationOrContext}</p>}
                   {entry.whatINeededOrWanted && <p className="mb-1"><span className="text-gray-400">Needed/wanted:</span> {entry.whatINeededOrWanted}</p>}
                   {entry.howIAdvocatedForMyself && <p className="mb-1"><span className="text-gray-400">How I advocated:</span> {entry.howIAdvocatedForMyself}</p>}
-                  {entry.whatISaidOrDid && <p className="mb-1"><span className="text-gray-400">Said/did:</span> {entry.whatISaidOrDid}</p>}
+                  {entry.whatISaidOrDid && <p className="mb-1"><span className="text-gray-400">What I said/did:</span> {entry.whatISaidOrDid}</p>}
                   {entry.intensityOfAdvocacyOrCourage && <p className="mb-1"><span className="text-gray-400">Intensity:</span> {entry.intensityOfAdvocacyOrCourage}</p>}
-                  {entry.afterEffectOrInsight && <p className="mb-1"><span className="text-gray-400">Insight:</span> {entry.afterEffectOrInsight}</p>}
-                  {entry.selfCompassionNote && <p className="text-cyan-300/80 italic">{entry.selfCompassionNote}</p>}
+                  {entry.bodySensations && <p className="mb-1"><span className="text-gray-400">Body:</span> {entry.bodySensations}</p>}
+                  {entry.emotionsPresent && <p className="mb-1"><span className="text-gray-400">Emotions:</span> {entry.emotionsPresent}</p>}
+                  {entry.whatHelpedMeSpeakUpOrAct && <p className="mb-1"><span className="text-gray-400">What helped:</span> {entry.whatHelpedMeSpeakUpOrAct}</p>}
+                  {entry.barriersOrSelfSilencing && <p className="mb-1"><span className="text-gray-400">Barriers:</span> {entry.barriersOrSelfSilencing}</p>}
+                  {entry.outcomeOrResponse && <p className="mb-1"><span className="text-gray-400">Outcome:</span> {entry.outcomeOrResponse}</p>}
+                  {entry.afterEffectOrInsight && <p className="mb-1"><span className="text-gray-400">After-effect:</span> {entry.afterEffectOrInsight}</p>}
+                  {entry.selfCompassionNote && <p className="mb-1"><span className="text-gray-400">Self-compassion:</span> {entry.selfCompassionNote}</p>}
+                  {entry.reflection && <p className="mb-1"><span className="text-gray-400">Reflection:</span> {entry.reflection}</p>}
+                  {entry.notes && <p className="text-gray-400">{entry.notes}</p>}
                 </div>
               ))}
             </div>
