@@ -79,6 +79,7 @@ const CATEGORIES: Category[] = [
       { href: '/selfintegrity', icon: '⚖️', title: 'Self-Integrity & Keeping Promises', subtitle: 'Moments of acting in alignment with your values' },
       { href: '/selfcourage', icon: '🦁', title: 'Self-Courage & Facing Fear with Kindness', subtitle: 'Moments of moving toward what matters despite fear' },
       { href: '/selfpride', icon: '🌟', title: 'Self-Pride & Acknowledging My Growth', subtitle: 'Honoring effort, progress, and capacity' },
+      { href: '/selfwisdom', icon: '🦉', title: 'Self-Wisdom & Inner Guidance', subtitle: 'Moments of listening to and honoring your inner knowing' },
       { href: '/selfgratitude', icon: '🙏', title: 'Self-Gratitude & Thanking Efforts', subtitle: 'Moments of thanking yourself for effort and being' },
       { href: '/selfpatience', icon: '⏳', title: 'Self-Patience & Compassionate Timing', subtitle: 'Moments of allowing time and space' },
       { href: '/hope-moments', icon: '🌟', title: 'Hope & Possibility', subtitle: 'Moments of forward strength' },

@@ -1600,13 +1600,15 @@ export const NXX_FEATURES = {
   
   // Private Moments of Self-Wisdom & Inner Guidance Vault
   privateSelfWisdom: {
-    fields: ['title', 'situationOrContext', 'questionOrDilemma', 'whatMyInnerWisdomSaid', 'howIListenedOrHonoredIt', 'intensityOfClarityOrPeace', 'bodySensations', 'emotionsPresent', 'whatHelpedAccessWisdom', 'barriersOrDoubts', 'afterEffectOrInsight', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    fields: ['title', 'situationOrContext', 'questionOrDilemma', 'whatMyInnerWisdomSaid', 'howIListenedOrHonoredIt', 'intensityOfClarityOrPeace', 'whatHelpedAccessWisdom', 'barriersOrDoubts', 'bodySensations', 'emotionsPresent', 'afterEffectOrInsight', 'selfCompassionNote', 'reflection', 'notes'] as const,
     storage: 'localStorage-encrypted',
     encryption: 'client-side-passphrase',
     alwaysFree: true,
     privacy: 'device-only',
   },
-privateSelfAdvocacy: {
+
+  // Private Moments of Self-Advocacy & Honoring My Voice Vault
+  privateSelfAdvocacy: {
     fields: ['title', 'situationOrContext', 'whatINeededOrWanted', 'howIAdvocatedForMyself', 'whatISaidOrDid', 'intensityOfAdvocacyOrCourage', 'bodySensations', 'emotionsPresent', 'whatHelpedMeSpeakUpOrAct', 'barriersOrSelfSilencing', 'outcomeOrResponse', 'afterEffectOrInsight', 'selfCompassionNote', 'reflection', 'notes'] as const,
     storage: 'localStorage-encrypted',
     encryption: 'client-side-passphrase',
