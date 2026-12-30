@@ -74,6 +74,7 @@ const CATEGORIES: Category[] = [
       { href: '/selfgentleness', icon: '🤍', title: 'Self-Gentleness & Softening', subtitle: 'Moments of kindness and softening toward yourself' },
       { href: '/selfencouragement', icon: '💪', title: 'Self-Encouragement & Inner Cheerleading', subtitle: 'Moments of supporting and cheering yourself on' },
       { href: '/selfsupport', icon: '🤝', title: 'Self-Support & Inner Ally', subtitle: 'Moments of being your own ally' },
+      { href: '/selfadvocacy', icon: '📢', title: 'Self-Advocacy & Honoring My Voice', subtitle: 'Moments of speaking up for your needs and boundaries' },
       { href: '/selfgratitude', icon: '🙏', title: 'Self-Gratitude & Thanking Efforts', subtitle: 'Moments of thanking yourself for effort and being' },
       { href: '/selfpatience', icon: '⏳', title: 'Self-Patience & Compassionate Timing', subtitle: 'Moments of allowing time and space' },
       { href: '/hope-moments', icon: '🌟', title: 'Hope & Possibility', subtitle: 'Moments of forward strength' },

@@ -178,6 +178,7 @@ export function Navigation() {
       { href: '/selfgentleness', label: 'Moments of Self-Gentleness & Softening Toward Myself' },
       { href: '/selfencouragement', label: 'Moments of Self-Encouragement & Inner Cheerleading' },
       { href: '/selfsupport', label: 'Moments of Self-Support & Inner Ally' },
+      { href: '/selfadvocacy', label: 'Moments of Self-Advocacy & Honoring My Voice' },
       { href: '/selfgratitude', label: 'Moments of Self-Gratitude & Thanking My Own Efforts' },
       { href: '/selfpatience', label: 'Moments of Self-Patience & Compassionate Timing' },
 
