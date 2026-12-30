@@ -87,7 +87,7 @@ export default function PrivateSelfIntegrityPage() {
         return;
       }
       try {
-        const raw = localStorage.getItem(SELF_ADVOCACY_KEY);
+        const raw = localStorage.getItem(SELF_INTEGRITY_KEY);
         if (raw) {
           const decrypted = await decrypt(raw, pass);
           if (decrypted) {
