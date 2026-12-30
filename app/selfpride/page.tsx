@@ -375,15 +375,19 @@ export default function PrivateSelfPridePage() {
                     <h3 className="font-medium text-cyan-300">{entry.title || 'Untitled moment'}</h3>
                     <span className="text-xs text-gray-500">{entry.date}</span>
                   </div>
-                  {entry.whatIAccomplishedOrGrew && (
-                    <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Growth:</span> {entry.whatIAccomplishedOrGrew}</p>
-                  )}
-                  {entry.howIAcknowledgedMyself && (
-                    <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Acknowledged:</span> {entry.howIAcknowledgedMyself}</p>
-                  )}
-                  {entry.intensityOfPrideOrSatisfaction && (
-                    <p className="text-sm text-gray-400">Intensity: {entry.intensityOfPrideOrSatisfaction}/10</p>
-                  )}
+                  {entry.situationOrContext && <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Context:</span> {entry.situationOrContext}</p>}
+                  {entry.whatIAccomplishedOrGrew && <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Accomplished/grew:</span> {entry.whatIAccomplishedOrGrew}</p>}
+                  {entry.effortOrCourageInvolved && <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Effort/courage:</span> {entry.effortOrCourageInvolved}</p>}
+                  {entry.howIAcknowledgedMyself && <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Acknowledged:</span> {entry.howIAcknowledgedMyself}</p>}
+                  {entry.intensityOfPrideOrSatisfaction && <p className="text-sm text-gray-400 mb-1">Intensity of pride/satisfaction: {entry.intensityOfPrideOrSatisfaction}</p>}
+                  {entry.bodySensations && <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Body:</span> {entry.bodySensations}</p>}
+                  {entry.emotionsPresent && <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Emotions:</span> {entry.emotionsPresent}</p>}
+                  {entry.whatHelpedMeOwnIt && <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">What helped own it:</span> {entry.whatHelpedMeOwnIt}</p>}
+                  {entry.barriersOrSelfMinimizing && <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Barriers/self-minimizing:</span> {entry.barriersOrSelfMinimizing}</p>}
+                  {entry.afterEffectOrInsight && <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">After-effect/insight:</span> {entry.afterEffectOrInsight}</p>}
+                  {entry.selfCompassionNote && <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Self-compassion:</span> {entry.selfCompassionNote}</p>}
+                  {entry.reflection && <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Reflection:</span> {entry.reflection}</p>}
+                  {entry.notes && <p className="text-sm text-gray-400">{entry.notes}</p>}
                 </div>
               ))}
             </div>
