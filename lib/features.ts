@@ -1607,9 +1607,27 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Moments of Self-Restoration & Returning to My Center Vault
+  privateSelfRestoration: {
+    fields: ['title', 'situationOrContext', 'whatFeltOutOfBalanceOrDepleted', 'howIRestoredMyself', 'typeOfRestoration', 'intensityBeforeAfter', 'whatHelpedRestore', 'barriersOrResistance', 'bodySensations', 'emotionsPresent', 'afterEffectOrReturnToCenter', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Private Moments of Self-Nourishment & Filling My Cup Vault
   privateSelfNourishment: {
     fields: ['title', 'situationOrContext', 'whatFeltDepletedOrEmpty', 'howINourishedMyself', 'typeOfNourishment', 'intensityOfDepletionBeforeAfter', 'whatHelpedReceiveNourishment', 'barriersOrGuilt', 'bodySensations', 'emotionsPresent', 'afterEffectOrReplenishment', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
+  // Private Moments of Self-Forgiveness & Releasing Self-Blame Vault
+  privateSelfForgivenessPractice: {
+    fields: ['title', 'situationOrContext', 'whatIAmForgivingMyselfFor', 'selfBlameOrHarshNarrative', 'intensityOfShameOrGuilt', 'compassionatePerspective', 'whatINeedToHearOrOfferMyself', 'stepsTowardRelease', 'bodySensations', 'emotionsPresent', 'afterEffectOrRelief', 'selfCompassionNote', 'reflection', 'notes'] as const,
     storage: 'localStorage-encrypted',
     encryption: 'client-side-passphrase',
     alwaysFree: true,
@@ -1630,7 +1648,7 @@ export const NXX_FEATURES = {
     privacyComponent: true,
     quickAccess: true,
     privacyAssurance: true,
-    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'tolerance', 'parts', 'act', 'experiments', 'beliefs', 'modes', 'healthy-adult', 'chain', 'resourcing', 'weekly', 'morning', 'worry', 'acceptance', 'opposite-action', 'interpersonal', 'distress', 'wisemind', 'checkfacts', 'validation', 'abc', 'soothing', 'metta', 'bodyscan', 'rain', 'breath', 'pmr', 'imagery', 'aftercare', 'movement', 'sessions', 'anchors', 'urgesurfing', 'monitoring', 'emotions', 'defusion', 'shame', 'appreciation', 'bestself', 'savoring', 'curiosity', 'awe', 'flow', 'nature', 'creativity', 'play', 'music', 'humor', 'kindness', 'meaning', 'legacy', 'dreams', 'shadow', 'innercritic', 'innerchild', 'futureself', 'pastself', 'intuition', 'selftrust', 'leadership', 'efficacy', 'dialectical', 'compassion-break', 'self-letter', 'self-kindness', 'mantra', 'joy', 'courage', 'connection', 'stillness', 'presence', 'delight', 'contentment', 'agency', 'growth', 'clarity', 'lettinggo', 'integration', 'rest', 'wonder', 'openness', 'authenticity', 'vitality', 'enoughness', 'peace', 'freedom', 'belonging', 'safety-moments', 'resilience', 'hope-moments', 'selftrust', 'selfcompassion', 'selfvalidation', 'selfforgiveness', 'selfworth', 'selflove', 'selfacceptance', 'selfrespect', 'selfconnection', 'selfdiscovery', 'selfintegration', 'selfalignment', 'selfawareness', 'selfexpression', 'selfcelebration', 'selfempowerment', 'selfnurturing', 'selfpresence', 'selfpatience', 'selfreassurance', 'selfjoy', 'selfallowance', 'selfgentleness', 'selfencouragement', 'selfgratitude', 'selfsupport', 'selfadvocacy', 'selfintegrity', 'selfconfidence', 'selfcourage', 'selfpride', 'selfwisdom', 'selfnourishment', 'settings'] as const,
+    featuresLinked: ['guardian', 'journal', 'eternity', 'wall', 'connect', 'improvement', 'toolkit', 'safety-plan', 'checkin', 'notes', 'recovery', 'gratitude', 'triggers', 'insights', 'meditation', 'regulation', 'values', 'boundaries', 'compassion', 'sleep', 'network', 'selfcare', 'goals', 'habits', 'thoughts', 'strengths', 'coping', 'sensations', 'relapse', 'forgiveness', 'activation', 'exposure', 'anger', 'grief', 'identity', 'selftalk', 'bodyimage', 'relationships', 'communication', 'trauma', 'narrative', 'hope', 'letters', 'problems', 'capacity', 'evening', 'tolerance', 'parts', 'act', 'experiments', 'beliefs', 'modes', 'healthy-adult', 'chain', 'resourcing', 'weekly', 'morning', 'worry', 'acceptance', 'opposite-action', 'interpersonal', 'distress', 'wisemind', 'checkfacts', 'validation', 'abc', 'soothing', 'metta', 'bodyscan', 'rain', 'breath', 'pmr', 'imagery', 'aftercare', 'movement', 'sessions', 'anchors', 'urgesurfing', 'monitoring', 'emotions', 'defusion', 'shame', 'appreciation', 'bestself', 'savoring', 'curiosity', 'awe', 'flow', 'nature', 'creativity', 'play', 'music', 'humor', 'kindness', 'meaning', 'legacy', 'dreams', 'shadow', 'innercritic', 'innerchild', 'futureself', 'pastself', 'intuition', 'selftrust', 'leadership', 'efficacy', 'dialectical', 'compassion-break', 'self-letter', 'self-kindness', 'mantra', 'joy', 'courage', 'connection', 'stillness', 'presence', 'delight', 'contentment', 'agency', 'growth', 'clarity', 'lettinggo', 'integration', 'rest', 'wonder', 'openness', 'authenticity', 'vitality', 'enoughness', 'peace', 'freedom', 'belonging', 'safety-moments', 'resilience', 'hope-moments', 'selftrust', 'selfcompassion', 'selfvalidation', 'selfforgiveness', 'selfworth', 'selflove', 'selfacceptance', 'selfrespect', 'selfconnection', 'selfdiscovery', 'selfintegration', 'selfalignment', 'selfawareness', 'selfexpression', 'selfcelebration', 'selfempowerment', 'selfnurturing', 'selfpresence', 'selfpatience', 'selfreassurance', 'selfjoy', 'selfallowance', 'selfgentleness', 'selfencouragement', 'selfgratitude', 'selfsupport', 'selfadvocacy', 'selfintegrity', 'selfconfidence', 'selfcourage', 'selfpride', 'selfwisdom', 'selfnourishment', 'selfforgiveness-practice', 'settings'] as const,
   },
   
   // Privacy Architecture
