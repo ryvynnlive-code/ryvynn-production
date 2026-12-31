@@ -1616,6 +1616,15 @@ export const NXX_FEATURES = {
     privacy: 'device-only',
   },
 
+  // Private Moments of Self-Restoration & Returning to My Center Vault
+  privateSelfRestoration: {
+    fields: ['title', 'situationOrContext', 'whatFeltOutOfBalanceOrDepleted', 'howIRestoredMyself', 'typeOfRestoration', 'intensityBeforeAfter', 'whatHelpedRestore', 'barriersOrResistance', 'bodySensations', 'emotionsPresent', 'afterEffectOrReturnToCenter', 'selfCompassionNote', 'reflection', 'notes'] as const,
+    storage: 'localStorage-encrypted',
+    encryption: 'client-side-passphrase',
+    alwaysFree: true,
+    privacy: 'device-only',
+  },
+
   // Private Moments of Self-Nourishment & Filling My Cup Vault
   privateSelfNourishment: {
     fields: ['title', 'situationOrContext', 'whatFeltDepletedOrEmpty', 'howINourishedMyself', 'typeOfNourishment', 'intensityOfDepletionBeforeAfter', 'whatHelpedReceiveNourishment', 'barriersOrGuilt', 'bodySensations', 'emotionsPresent', 'afterEffectOrReplenishment', 'selfCompassionNote', 'reflection', 'notes'] as const,
