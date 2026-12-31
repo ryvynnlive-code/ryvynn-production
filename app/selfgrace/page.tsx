@@ -9,22 +9,22 @@ import PrivacyAssurance from '@/components/PrivacyAssurance';
 import { encrypt, decrypt } from '@/lib/encryption';
 
 const PASSPHRASE_KEY = 'nxx-private-passphrase';
-const SELF_WHOLENESS_KEY = 'nxx-private-selfwholeness-encrypted';
+const SELF_GRACE_KEY = 'nxx-private-selfgrace-encrypted';
 
-interface SelfWholenessEntry {
+interface SelfGraceEntry {
   id: string;
   date: string;
   title: string;
   situationOrContext: string;
-  whatFeltFragmentedOrIncomplete: string;
-  howIEmbracedWholeness: string;
-  partsOrAspectsIncluded: string;
+  whatFeltHarshOrJudgmentalTowardMyself: string;
+  howIExtendedGraceToMyself: string;
+  whatGraceLookedLikeOrSaid: string;
   intensityBeforeAfter: string;
-  whatHelpedFeelWhole: string;
+  whatHelpedReceiveGrace: string;
   barriersOrResistance: string;
   bodySensations: string;
   emotionsPresent: string;
-  afterEffectOrSenseOfWholeness: string;
+  afterEffectOrSoftening: string;
   selfCompassionNote: string;
   reflection: string;
   notes: string;
@@ -35,7 +35,7 @@ function getOrSetPassphrase(): string | null {
   let pass = localStorage.getItem(PASSPHRASE_KEY);
   if (!pass) {
     pass = window.prompt(
-      'Set a private passphrase for your encrypted Moments of Self-Wholeness & Embracing My Fullness vault.\n\nThis stays only on this device. Server never sees it. Choose something strong and memorable — it cannot be recovered if lost.'
+      'Set a private passphrase for your encrypted Moments of Self-Grace & Meeting Myself with Mercy vault.\n\nThis stays only on this device. Server never sees it. Choose something strong and memorable — it cannot be recovered if lost.'
     );
     if (pass && pass.trim()) {
       localStorage.setItem(PASSPHRASE_KEY, pass.trim());
@@ -46,24 +46,24 @@ function getOrSetPassphrase(): string | null {
   return pass;
 }
 
-export default function PrivateSelfWholenessPage() {
+export default function PrivateSelfGracePage() {
   const { user, loading: authLoading } = useAuth();
   const { tf } = useI18n();
   const router = useRouter();
 
-  const [entries, setEntries] = useState<SelfWholenessEntry[]>([]);
+  const [entries, setEntries] = useState<SelfGraceEntry[]>([]);
   const [form, setForm] = useState({
     title: '',
     situationOrContext: '',
-    whatFeltFragmentedOrIncomplete: '',
-    howIEmbracedWholeness: '',
-    partsOrAspectsIncluded: '',
+    whatFeltHarshOrJudgmentalTowardMyself: '',
+    howIExtendedGraceToMyself: '',
+    whatGraceLookedLikeOrSaid: '',
     intensityBeforeAfter: '',
-    whatHelpedFeelWhole: '',
+    whatHelpedReceiveGrace: '',
     barriersOrResistance: '',
     bodySensations: '',
     emotionsPresent: '',
-    afterEffectOrSenseOfWholeness: '',
+    afterEffectOrSoftening: '',
     selfCompassionNote: '',
     reflection: '',
     notes: '',
@@ -87,7 +87,7 @@ export default function PrivateSelfWholenessPage() {
         return;
       }
       try {
-        const raw = localStorage.getItem(SELF_WHOLENESS_KEY);
+        const raw = localStorage.getItem(SELF_GRACE_KEY);
         if (raw) {
           const decrypted = await decrypt(raw, pass);
           if (decrypted) {
@@ -96,7 +96,7 @@ export default function PrivateSelfWholenessPage() {
           }
         }
       } catch (e) {
-        console.error('Failed to load selfwholeness entries', e);
+        console.error('Failed to load selfgrace entries', e);
       } finally {
         setLoading(false);
       }
@@ -120,27 +120,27 @@ export default function PrivateSelfWholenessPage() {
     setSaving(true);
     setMessage('');
     try {
-      const newEntry: SelfWholenessEntry = {
+      const newEntry: SelfGraceEntry = {
         id: crypto.randomUUID(),
         date: new Date().toISOString().slice(0, 10),
         ...form,
       };
       const updated = [newEntry, ...entries].slice(0, 200);
       const encrypted = await encrypt(JSON.stringify(updated), pass);
-      localStorage.setItem(SELF_WHOLENESS_KEY, encrypted);
+      localStorage.setItem(SELF_GRACE_KEY, encrypted);
       setEntries(updated);
       setForm({
         title: '',
         situationOrContext: '',
-        whatFeltFragmentedOrIncomplete: '',
-        howIEmbracedWholeness: '',
-        partsOrAspectsIncluded: '',
+        whatFeltHarshOrJudgmentalTowardMyself: '',
+        howIExtendedGraceToMyself: '',
+        whatGraceLookedLikeOrSaid: '',
         intensityBeforeAfter: '',
-        whatHelpedFeelWhole: '',
+        whatHelpedReceiveGrace: '',
         barriersOrResistance: '',
         bodySensations: '',
         emotionsPresent: '',
-        afterEffectOrSenseOfWholeness: '',
+        afterEffectOrSoftening: '',
         selfCompassionNote: '',
         reflection: '',
         notes: '',
@@ -174,10 +174,10 @@ export default function PrivateSelfWholenessPage() {
         </div>
 
         <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent mb-2">
-          Moments of Self-Wholeness & Embracing My Fullness
+          Moments of Self-Grace & Meeting Myself with Mercy
         </h1>
         <p className="text-gray-400 mb-6">
-          A private, device-only space to notice and honor the moments when you embrace all parts of yourself, feel complete, and rest in your inherent wholeness.
+          A private, device-only space to notice and honor the moments when you meet yourself with grace and mercy instead of harsh judgment.
         </p>
 
         <PrivacyAssurance />
@@ -191,7 +191,7 @@ export default function PrivateSelfWholenessPage() {
               value={form.title}
               onChange={handleChange}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="A short name for this moment of self-wholeness"
+              placeholder="A short name for this moment of self-grace"
             />
           </div>
 
@@ -208,38 +208,38 @@ export default function PrivateSelfWholenessPage() {
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1">What felt fragmented or incomplete</label>
+            <label className="block text-sm text-gray-300 mb-1">What felt harsh or judgmental toward myself</label>
             <textarea
-              name="whatFeltFragmentedOrIncomplete"
-              value={form.whatFeltFragmentedOrIncomplete}
+              name="whatFeltHarshOrJudgmentalTowardMyself"
+              value={form.whatFeltHarshOrJudgmentalTowardMyself}
               onChange={handleChange}
               rows={3}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="What felt fragmented, incomplete, or not enough?"
+              placeholder="What harsh thought, judgment, or self-criticism was present?"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1">How I embraced wholeness</label>
+            <label className="block text-sm text-gray-300 mb-1">How I extended grace to myself</label>
             <textarea
-              name="howIEmbracedWholeness"
-              value={form.howIEmbracedWholeness}
+              name="howIExtendedGraceToMyself"
+              value={form.howIExtendedGraceToMyself}
               onChange={handleChange}
               rows={3}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="How did you embrace or experience your wholeness?"
+              placeholder="How did you extend grace, mercy, or understanding to yourself?"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1">Parts or aspects included</label>
+            <label className="block text-sm text-gray-300 mb-1">What grace looked like or said</label>
             <input
               type="text"
-              name="partsOrAspectsIncluded"
-              value={form.partsOrAspectsIncluded}
+              name="whatGraceLookedLikeOrSaid"
+              value={form.whatGraceLookedLikeOrSaid}
               onChange={handleChange}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="Which parts of yourself did you include or welcome?"
+              placeholder="What did the grace sound like or look like in practice?"
             />
           </div>
 
@@ -252,18 +252,18 @@ export default function PrivateSelfWholenessPage() {
                 value={form.intensityBeforeAfter}
                 onChange={handleChange}
                 className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-                placeholder="e.g., 7 → 2"
+                placeholder="e.g., 8 → 3"
               />
             </div>
             <div>
-              <label className="block text-sm text-gray-300 mb-1">What helped feel whole</label>
+              <label className="block text-sm text-gray-300 mb-1">What helped receive grace</label>
               <input
                 type="text"
-                name="whatHelpedFeelWhole"
-                value={form.whatHelpedFeelWhole}
+                name="whatHelpedReceiveGrace"
+                value={form.whatHelpedReceiveGrace}
                 onChange={handleChange}
                 className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-                placeholder="What supported you in feeling whole?"
+                placeholder="What supported you in receiving grace?"
               />
             </div>
           </div>
@@ -276,7 +276,7 @@ export default function PrivateSelfWholenessPage() {
               onChange={handleChange}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="Any barriers, resistance, or old stories that arose?"
+              placeholder="What made it hard to extend or receive grace?"
             />
           </div>
 
@@ -306,14 +306,14 @@ export default function PrivateSelfWholenessPage() {
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1">After-effect or sense of wholeness</label>
+            <label className="block text-sm text-gray-300 mb-1">After-effect or softening</label>
             <textarea
-              name="afterEffectOrSenseOfWholeness"
-              value={form.afterEffectOrSenseOfWholeness}
+              name="afterEffectOrSoftening"
+              value={form.afterEffectOrSoftening}
               onChange={handleChange}
               rows={2}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="How did it feel afterward? Any sense of wholeness or completeness?"
+              placeholder="How did it feel afterward? Any softening or relief?"
             />
           </div>
 
@@ -337,7 +337,7 @@ export default function PrivateSelfWholenessPage() {
               onChange={handleChange}
               rows={3}
               className="w-full bg-black border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"
-              placeholder="What are you taking from this moment of wholeness?"
+              placeholder="What are you taking from this moment of self-grace?"
             />
           </div>
 
@@ -380,14 +380,14 @@ export default function PrivateSelfWholenessPage() {
                 {entry.situationOrContext && (
                   <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Context:</span> {entry.situationOrContext}</p>
                 )}
-                {entry.whatFeltFragmentedOrIncomplete && (
-                  <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Fragmented/incomplete:</span> {entry.whatFeltFragmentedOrIncomplete}</p>
+                {entry.whatFeltHarshOrJudgmentalTowardMyself && (
+                  <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Harsh/judgmental:</span> {entry.whatFeltHarshOrJudgmentalTowardMyself}</p>
                 )}
-                {entry.howIEmbracedWholeness && (
-                  <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Embraced wholeness:</span> {entry.howIEmbracedWholeness}</p>
+                {entry.howIExtendedGraceToMyself && (
+                  <p className="text-sm text-gray-300 mb-1"><span className="text-gray-500">Extended grace:</span> {entry.howIExtendedGraceToMyself}</p>
                 )}
-                {entry.afterEffectOrSenseOfWholeness && (
-                  <p className="text-sm text-gray-300"><span className="text-gray-500">Sense of wholeness:</span> {entry.afterEffectOrSenseOfWholeness}</p>
+                {entry.afterEffectOrSoftening && (
+                  <p className="text-sm text-gray-300"><span className="text-gray-500">Softening:</span> {entry.afterEffectOrSoftening}</p>
                 )}
               </div>
             ))}
