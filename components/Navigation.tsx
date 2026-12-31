@@ -184,6 +184,7 @@ export function Navigation() {
       { href: '/selfcourage', label: 'Moments of Self-Courage & Facing Fear with Kindness' },
       { href: '/selfpride', label: 'Moments of Self-Pride & Acknowledging My Growth' },
       { href: '/selfwisdom', label: 'Moments of Self-Wisdom & Inner Guidance' },
+      { href: '/selfnourishment', label: 'Moments of Self-Nourishment & Filling My Cup' },
       { href: '/selfgratitude', label: 'Moments of Self-Gratitude & Thanking My Own Efforts' },
       { href: '/selfpatience', label: 'Moments of Self-Patience & Compassionate Timing' },
 
