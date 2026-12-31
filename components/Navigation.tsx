@@ -186,7 +186,7 @@ export function Navigation() {
       { href: '/selfwisdom', label: 'Moments of Self-Wisdom & Inner Guidance' },
       { href: '/selfnourishment', label: 'Moments of Self-Nourishment & Filling My Cup' },
       { href: '/selfrestoration', label: 'Moments of Self-Restoration & Returning to My Center' },
-      { href: '/selfrestoration', label: 'Moments of Self-Restoration & Returning to My Center' },
+      { href: '/selfwholeness', label: 'Moments of Self-Wholeness & Embracing My Fullness' },
       { href: '/selfforgiveness-practice', label: 'Moments of Self-Forgiveness & Releasing Self-Blame' },
       { href: '/selfgratitude', label: 'Moments of Self-Gratitude & Thanking My Own Efforts' },
       { href: '/selfpatience', label: 'Moments of Self-Patience & Compassionate Timing' },
