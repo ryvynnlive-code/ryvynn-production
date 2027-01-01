@@ -190,6 +190,8 @@ export function Navigation() {
       { href: '/selfgrace', label: 'Moments of Self-Grace & Meeting Myself with Mercy' },
       { href: '/selfloyalty', label: 'Moments of Self-Loyalty & Remaining Faithful to My Own Well-Being' },
       { href: '/selfsovereignty', label: 'Moments of Self-Sovereignty & Claiming My Inner Authority' },
+      { href: '/selfstewardship', label: 'Moments of Self-Stewardship & Taking Care of My Inner Life' },
+      { href: '/selfdevotion', label: 'Moments of Self-Devotion & Tender Dedication to My Own Becoming' },
       { href: '/selfforgiveness-practice', label: 'Moments of Self-Forgiveness & Releasing Self-Blame' },
       { href: '/selfgratitude', label: 'Moments of Self-Gratitude & Thanking My Own Efforts' },
       { href: '/selfpatience', label: 'Moments of Self-Patience & Compassionate Timing' },
