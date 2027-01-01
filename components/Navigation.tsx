@@ -196,6 +196,7 @@ export function Navigation() {
       { href: '/selfinquiry', label: 'Moments of Self-Inquiry & Honest Looking into My Experience' },
       { href: '/selfwitnessing', label: 'Moments of Self-Witnessing & Being Present with My Experience' },
       { href: '/selfcompassionresponse', label: 'Moments of Self-Compassion Response & Meeting What I Witness with Kindness' },
+      { href: '/selfcomforting', label: 'Moments of Self-Comforting & Offering Care to Myself When I Need It' },
       { href: '/selfforgiveness-practice', label: 'Moments of Self-Forgiveness & Releasing Self-Blame' },
       { href: '/selfgratitude', label: 'Moments of Self-Gratitude & Thanking My Own Efforts' },
       { href: '/selfpatience', label: 'Moments of Self-Patience & Compassionate Timing' },
