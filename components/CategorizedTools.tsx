@@ -91,6 +91,7 @@ const CATEGORIES: Category[] = [
       { href: '/selfcuriosity', icon: '🔍', title: 'Self-Curiosity & Gentle Inquiry', subtitle: 'Moments of meeting your experience with open, non-judgmental curiosity' },
       { href: '/selfinquiry', icon: '🔎', title: 'Self-Inquiry & Honest Looking', subtitle: 'Moments of gently turning toward your experience with honesty and openness' },
       { href: '/selfwitnessing', icon: '👁️', title: 'Self-Witnessing & Being Present', subtitle: 'Moments of staying with your experience as it is, without fixing or escaping' },
+      { href: '/selfcompassionresponse', icon: '💚', title: 'Self-Compassion Response', subtitle: 'Moments of meeting what you witness with kindness and tenderness' },
       { href: '/selfgratitude', icon: '🙏', title: 'Self-Gratitude & Thanking Efforts', subtitle: 'Moments of thanking yourself for effort and being' },
       { href: '/selfpatience', icon: '⏳', title: 'Self-Patience & Compassionate Timing', subtitle: 'Moments of allowing time and space' },
       { href: '/hope-moments', icon: '🌟', title: 'Hope & Possibility', subtitle: 'Moments of forward strength' },
