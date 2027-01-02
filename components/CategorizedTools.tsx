@@ -102,6 +102,8 @@ const CATEGORIES: Category[] = [
       { href: '/selfprotection', icon: '🛡️', title: 'Self-Protection', subtitle: 'Moments of honoring your need for safety, boundaries, and care' },
       { href: '/selfsufficiency', icon: '💪', title: 'Self-Sufficiency', subtitle: 'Moments of trusting your own capacity to meet your needs' },
       { href: '/selfhealing', icon: '🌿', title: 'Self-Healing', subtitle: 'Moments of supporting your innate capacity to recover and restore' },
+      { href: '/selfrest', icon: '😴', title: 'Self-Rest', subtitle: 'Moments of allowing rest and recovery without guilt' },
+      { href: '/selfstabilization', icon: '⚓', title: 'Self-Stabilization', subtitle: 'Moments of returning to ground when the nervous system is activated' },
       { href: '/selfgratitude', icon: '🙏', title: 'Self-Gratitude & Thanking Efforts', subtitle: 'Moments of thanking yourself for effort and being' },
       { href: '/selfpatience', icon: '⏳', title: 'Self-Patience & Compassionate Timing', subtitle: 'Moments of allowing time and space' },
       { href: '/hope-moments', icon: '🌟', title: 'Hope & Possibility', subtitle: 'Moments of forward strength' },
