@@ -198,6 +198,8 @@ export function Navigation() {
       { href: '/selfcompassionresponse', label: 'Moments of Self-Compassion Response & Meeting What I Witness with Kindness' },
       { href: '/selfcomforting', label: 'Moments of Self-Comforting & Offering Care to Myself When I Need It' },
       { href: '/selfsoothingresponse', label: 'Moments of Self-Soothing Response & Offering Comfort When I Need It Most' },
+      { href: '/selftenderness', label: 'Moments of Self-Tenderness & Softening Toward My Own Experience' },
+      { href: '/selfholding', label: 'Moments of Self-Holding & Staying With Myself in Difficulty' },
       { href: '/selfforgiveness-practice', label: 'Moments of Self-Forgiveness & Releasing Self-Blame' },
       { href: '/selfgratitude', label: 'Moments of Self-Gratitude & Thanking My Own Efforts' },
       { href: '/selfpatience', label: 'Moments of Self-Patience & Compassionate Timing' },
