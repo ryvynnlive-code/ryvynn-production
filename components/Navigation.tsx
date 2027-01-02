@@ -208,6 +208,8 @@ export function Navigation() {
       { href: '/selfhealing', label: 'Moments of Self-Healing & Supporting My Innate Capacity to Recover and Restore' },
       { href: '/selfrest', label: 'Moments of Self-Rest & Allowing Rest and Recovery Without Guilt' },
       { href: '/selfstabilization', label: 'Moments of Self-Stabilization & Returning to Ground When the Nervous System is Activated' },
+      { href: '/selfattunement', label: 'Moments of Self-Attunement & Gently Tuning Into My Inner Signals, Needs, and Body Wisdom' },
+
       { href: '/selfforgiveness-practice', label: 'Moments of Self-Forgiveness & Releasing Self-Blame' },
       { href: '/selfgratitude', label: 'Moments of Self-Gratitude & Thanking My Own Efforts' },
       { href: '/selfpatience', label: 'Moments of Self-Patience & Compassionate Timing' },
