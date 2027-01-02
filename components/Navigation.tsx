@@ -209,6 +209,7 @@ export function Navigation() {
       { href: '/selfrest', label: 'Moments of Self-Rest & Allowing Rest and Recovery Without Guilt' },
       { href: '/selfstabilization', label: 'Moments of Self-Stabilization & Returning to Ground When the Nervous System is Activated' },
       { href: '/selfattunement', label: 'Moments of Self-Attunement & Gently Tuning Into My Inner Signals, Needs, and Body Wisdom' },
+      { href: '/selfregulation', label: 'Moments of Self-Regulation & Returning to Nervous System Balance' },
 
       { href: '/selfforgiveness-practice', label: 'Moments of Self-Forgiveness & Releasing Self-Blame' },
       { href: '/selfgratitude', label: 'Moments of Self-Gratitude & Thanking My Own Efforts' },
