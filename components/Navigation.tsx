@@ -202,6 +202,7 @@ export function Navigation() {
       { href: '/selfholding', label: 'Moments of Self-Holding & Staying With Myself in Difficulty' },
       { href: '/selfpermission', label: 'Moments of Self-Permission & Full Allowance for My Needs and Desires' },
       { href: '/selfhonoring', label: 'Moments of Self-Honoring & Treating Myself with Honor, Dignity, and Respect' },
+      { href: '/selfcherishing', label: 'Moments of Self-Cherishing & Holding Myself as Precious' },
       { href: '/selfforgiveness-practice', label: 'Moments of Self-Forgiveness & Releasing Self-Blame' },
       { href: '/selfgratitude', label: 'Moments of Self-Gratitude & Thanking My Own Efforts' },
       { href: '/selfpatience', label: 'Moments of Self-Patience & Compassionate Timing' },
