@@ -205,6 +205,7 @@ export function Navigation() {
       { href: '/selfcherishing', label: 'Moments of Self-Cherishing & Holding Myself as Precious' },
       { href: '/selfprotection', label: 'Moments of Self-Protection & Honoring My Need for Safety and Care' },
       { href: '/selfsufficiency', label: 'Moments of Self-Sufficiency & Trusting My Own Capacity to Meet My Needs' },
+      { href: '/selfrest', label: 'Moments of Self-Rest & Allowing Rest and Recovery Without Guilt' },
       { href: '/selfforgiveness-practice', label: 'Moments of Self-Forgiveness & Releasing Self-Blame' },
       { href: '/selfgratitude', label: 'Moments of Self-Gratitude & Thanking My Own Efforts' },
       { href: '/selfpatience', label: 'Moments of Self-Patience & Compassionate Timing' },
